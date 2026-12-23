@@ -1,675 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Member Detail - JKT48</title>
+<title>Member Detail | Visioner48</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
-}
-
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:
-    radial-gradient(
-        circle at top,
-        #5c0a0a 0%,
-        #1a0505 35%,
-        #050505 75%,
-        #000000 100%
-    );
-    color:white;
-    min-height:100vh;
-}
-
-header{
-    padding:30px 20px 35px;
-    text-align:center;
-    background:
-    linear-gradient(
-        135deg,
-        rgba(120,0,0,.75),
-        rgba(10,10,10,.95)
-    );
-    border-bottom:2px solid rgba(220,20,20,.65);
-    box-shadow:0 8px 30px rgba(120,0,0,.35);
-}
-
-header h1{
-    margin:0;
-    color:white;
-    font-size:28px;
-    font-weight:700;
-    letter-spacing:1px;
-    text-shadow:0 0 12px rgba(255,0,0,.55);
-}
-
-header p{
-    margin:8px 0 0;
-    color:rgba(255,255,255,.7);
-    font-size:14px;
-}
-
-.detail{
-    max-width:600px;
-    margin:30px auto;
-    background:rgba(0,0,0,.55);
-    border:1px solid rgba(220,20,20,.35);
-    padding:25px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 10px 35px rgba(0,0,0,.45);
-}
-
-.member-frame {
-    position: relative;
-
-    width: 100%;
-    aspect-ratio: 3 / 4;
-
-    max-width: 00px;
-
-    padding: 5px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #ff526b,
-            #b90022,
-            #65000e
-        );
-
-    border-radius: 8px;
-
-    box-shadow:
-        0 7px 18px rgba(0, 0, 0, 0.55);
-
-    overflow: hidden;
-
-    margin: 0 auto 35px;
-
+* {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.member-star {
-    position: absolute;
-    color: #fff36a;
-    font-size: 25px;
-    line-height: 1;
-    z-index: 10;
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 18px;
+    color: white;
+    background:
+        radial-gradient(ellipse at 10% 5%, #482080 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 40%, #063b80 0%, transparent 35%),
+        #080812;
 }
 
-.star-top {
-    top: 18px;
-    left: 18px;
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
 }
 
-.star-bottom {
-    right: 18px;
-    bottom: 18px;
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
-@media (max-width: 600px) {
-    .member-frame {
-        width: calc(100vw - 30px);
-        height: calc((100vw - 30px) * 1.183);
-        max-width: none;
-        padding: 10px;
-        border-radius: 6px;
+.logo span {
+    color: #9b70ff;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    max-width: 850px;
+    margin: 0 auto 22px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.breadcrumb a {
+    color: #a98aff;
+    text-decoration: none;
+}
+
+.breadcrumb .separator {
+    color: #77748e;
+}
+
+#breadcrumbName {
+    color: white;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.profile {
+    overflow: hidden;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(116,65,210,.20),
+        rgba(20,70,150,.15)
+    );
+    border: 1px solid rgba(170,140,255,.25);
+    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+    backdrop-filter: blur(20px);
+}
+
+.photo-box {
+    padding: 22px;
+    display: flex;
+    justify-content: center;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 360px;
+    height: 430px;
+    padding: 5px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#a855f7,#287bff);
+    box-shadow: 0 0 30px rgba(125,80,255,.25);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    display: block;
+}
+
+.profile-info {
+    padding: 10px 22px 25px;
+    text-align: center;
+}
+
+.team {
+    display: inline-block;
+    padding: 8px 17px;
+    border-radius: 30px;
+    background: rgba(145,90,255,.2);
+    border: 1px solid rgba(170,130,255,.3);
+    color: #c9aaff;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 13px;
+}
+
+.name {
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.nickname {
+    color: #aaa6c8;
+    font-size: 14px;
+}
+
+.section {
+    margin-top: 20px;
+    padding: 20px;
+    text-align: left;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 18px;
+}
+
+.section h3 {
+    font-size: 15px;
+    margin-bottom: 17px;
+    color: #b99aff;
+    letter-spacing: 1px;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.bio-item {
+    min-width: 0;
+    background: rgba(0,0,0,.22);
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.bio-item small {
+    display: block;
+    color: #9995b4;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.bio-item strong {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.jiko {
+    color: #ded5ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.socials a {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    background: linear-gradient(135deg,#542a91,#174c9c);
+    border: 1px solid rgba(255,255,255,.15);
+    transition: .2s;
+}
+
+.socials a:active {
+    transform: scale(.9);
+}
+
+.footer {
+    text-align: center;
+    color: #77748e;
+    font-size: 11px;
+    margin: 25px 0 10px;
+}
+
+@media(max-width:480px) {
+    body {
+        padding: 14px;
     }
 
-    #fotoMember {
-        border-radius: 9px;
+    .photo-frame {
+        height: 390px;
     }
 
-    .member-star {
+    .name {
         font-size: 25px;
     }
 
-    .star-top {
-        top: 18px;
-        left: 18px;
+    .bio-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    .star-bottom {
-        right: 18px;
-        bottom: 18px;
+    .section {
+        padding: 16px;
     }
 }
-
-
-/* HP */
-@media (max-width: 700px) {
-
-    .member-frame {
-        width: 330px;
-        height: 390px;
-        max-width: calc(100vw - 40px);
-    }
-
-}
-
-/* NAMA LENGKAP */
-
-.nama-lengkap{
-    margin-top:22px;
-    padding:18px;
-    background:
-    linear-gradient(
-        135deg,
-        rgba(130,0,0,.35),
-        rgba(30,0,0,.55)
-    );
-    border:1px solid rgba(220,20,20,.35);
-    border-radius:15px;
-}
-
-.nama-lengkap h2{
-    margin:0 0 8px;
-    font-size:14px;
-    color:#ff5a5a;
-    text-transform:uppercase;
-    letter-spacing:1px;
-}
-
-.nama-lengkap p{
-    margin:0;
-    font-size:21px;
-    font-weight:bold;
-}
-
-/* BAGIAN */
-
-.section{
-    margin-top:20px;
-    padding:18px;
-    background:rgba(255,255,255,.045);
-    border:1px solid rgba(220,20,20,.3);
-    border-radius:15px;
-    text-align:left;
-}
-
-.section-title{
-    margin:0 0 15px;
-    padding-bottom:10px;
-    border-bottom:1px solid rgba(220,20,20,.3);
-    color:#ff4d4d;
-    font-size:18px;
-}
-
-/* BIODATA */
-
-.biodata{
-    text-align:left;
-    line-height:1.8;
-    color:white;
-}
-
-.biodata p{
-    margin:8px 0;
-}
-
-.biodata b{
-    color:#ff5a5a;
-}
-
-/* SOCIAL MEDIA */
-
-.social{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-}
-
-.social-button{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:13px;
-    border-radius:12px;
-    background:
-    linear-gradient(
-        135deg,
-        rgba(100,0,0,.5),
-        rgba(20,20,20,.8)
-    );
-    border:1px solid rgba(220,20,20,.35);
-    color:white;
-    text-decoration:none;
-    transition:.2s;
-    min-height:55px;
-}
-
-.social-button:hover{
-    background:
-    linear-gradient(
-        135deg,
-        #b00000,
-        #250000
-    );
-    transform:translateY(-2px);
-    box-shadow:0 5px 15px rgba(150,0,0,.35);
-}
-
-.social-icon{
-    width:34px;
-    height:34px;
-    min-width:34px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:9px;
-    background:#b00000;
-    color:white;
-    font-size:19px;
-    font-weight:bold;
-}
-
-.social-name{
-    font-size:14px;
-    font-weight:bold;
-}
-
-.social-username{
-    display:block;
-    margin-top:3px;
-    font-size:11px;
-    color:#aaa;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-}
-
-/* JIKO */
-
-.jiko{
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(220,20,20,.3);
-    color:white;
-    padding:15px;
-    border-radius:15px;
-    margin-top:20px;
-    line-height:1.7;
-}
-
-.jiko h3{
-    margin-top:0;
-    color:#ff4d4d;
-}
-
-/* KEMBALI */
-
-.kembali{
-    display:inline-block;
-    margin-top:20px;
-    background:
-    linear-gradient(
-        135deg,
-        #8b0000,
-        #d00000
-    );
-    color:white;
-    text-decoration:none;
-    padding:12px 22px;
-    border-radius:12px;
-    transition:.2s;
-}
-
-.kembali:hover{
-    background:
-    linear-gradient(
-        135deg,
-        #b00000,
-        #ef0000
-    );
-    transform:translateY(-2px);
-}
-
-@media(max-width:700px){
-
-    header{
-        padding:25px 15px 30px;
-    }
-
-    header h1{
-        font-size:24px;
-    }
-
-    .detail{
-        width:calc(100% - 20px);
-        margin:20px auto;
-        padding:20px;
-    }
-
-    #fotoMember{
-        width:100%;
-        max-width:300px;
-        height:360px;
-    }
-
-    .social{
-        grid-template-columns:1fr;
-    }
-}
-
 </style>
 </head>
 
-
 <body>
 
-<header>
-
-    <h1>Member JKT48</h1>
-
-    <p>Profil lengkap member JKT48</p>
-
+<header class="header">
+    <div class="logo">VISIONER<span>48</span></div>
 </header>
 
+<nav class="breadcrumb">
+    <a href="index.html">HOME</a>
+    <span class="separator">/</span>
+    <a href="member.html">MEMBER</a>
+    <span class="separator">/</span>
+    <span id="breadcrumbName">MEMBER</span>
+</nav>
 
-<div class="detail">
+<main class="container">
 
-   <!-- FOTO MEMBER -->
-<div class="member-frame">
+    <div class="profile">
 
-    <span class="member-star star-top">★</span>
-
-    <img
-        id="fotoMember"
-        src="images/members/member1.jpg"
-        alt="Foto Member"
-    >
-
-</div>
-
-
-    <!-- NAMA -->
-
-    <div class="nama-lengkap">
-
-        <h2>Nama member</h2>
-
-        <p id="namaLengkap">
-            -
-        </p>
-
-    </div>
-
-
-    <!-- BIODATA -->
-
-    <div class="section">
-
-        <h3 class="section-title">
-            📋 Biodata Lengkap
-        </h3>
-
-        <div class="biodata">
-
-            <p>
-                <b>Nama lengkap:</b>
-                <span id="namaMember">-</span>
-            </p>
-
-            <p>
-                <b>Generasi:</b>
-                <span id="generasi">-</span>
-            </p>
-
-            <p>
-                <b>Tanggal lahir:</b>
-                <span id="tanggalLahir">-</span>
-            </p>
-
-            <p>
-                <b>Asal:</b>
-                <span id="asal">-</span>
-            </p>
-
-            <p>
-                <b>Golongan darah:</b>
-                <span id="golonganDarah">-</span>
-            </p>
-
-            <p>
-                <b>Tinggi badan:</b>
-                <span id="tinggiBadan">-</span>
-            </p>
-
-            <p>
-                <b>Zodiac:</b>
-                <span id="zodiac">-</span>
-            </p>
-
+        <div class="photo-box">
+            <div class="photo-frame">
+                <img id="memberPhoto" src="images/default.jpg" alt="Foto Member">
+            </div>
         </div>
 
-    </div>
+        <div class="profile-info">
 
+            <div class="team" id="team">GENERASI MEMBER</div>
 
-    <!-- SOSIAL MEDIA -->
+            <h1 class="name" id="memberName">Nama Member</h1>
 
-    <div class="section">
+            <p class="nickname" id="nickname"></p>
 
-        <h3 class="section-title">
-            📱 Sosial Media
-        </h3>
+            <div class="section">
+                <h3>BIODATA MEMBER</h3>
+                <div class="bio-grid" id="bioGrid"></div>
+            </div>
 
-        <div class="social">
+            <div class="section">
+                <h3>JIKO</h3>
+                <p class="jiko" id="jiko"></p>
+            </div>
 
-            <!-- INSTAGRAM -->
-
-            <a
-                id="instagramLink"
-                class="social-button"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-
-                <span class="social-icon">
-                    ◎
-                </span>
-
-                <span>
-                    <span class="social-name">
-                        Instagram
-                    </span>
-
-                    <span
-                        class="social-username"
-                        id="instagram"
-                    >
-                        -
-                    </span>
-                </span>
-
-            </a>
-
-
-            <!-- TIKTOK -->
-
-            <a
-                id="tiktokLink"
-                class="social-button"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-
-                <span class="social-icon">
-                    ♪
-                </span>
-
-                <span>
-                    <span class="social-name">
-                        TikTok
-                    </span>
-
-                    <span
-                        class="social-username"
-                        id="tiktok"
-                    >
-                        -
-                    </span>
-                </span>
-
-            </a>
-
-
-            <!-- X -->
-
-            <a
-                id="twitterLink"
-                class="social-button"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-
-                <span class="social-icon">
-                    𝕏
-                </span>
-
-                <span>
-                    <span class="social-name">
-                        X / Twitter
-                    </span>
-
-                    <span
-                        class="social-username"
-                        id="twitter"
-                    >
-                        -
-                    </span>
-                </span>
-
-            </a>
-
-
-            <!-- SHOWROOM -->
-
-            <a
-                id="showroomLink"
-                class="social-button"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-
-                <span class="social-icon">
-                    ▣
-                </span>
-
-                <span>
-                    <span class="social-name">
-                        Showroom
-                    </span>
-
-                    <span
-                        class="social-username"
-                        id="showroom"
-                    >
-                        -
-                    </span>
-                </span>
-
-            </a>
-
-
-            <!-- IDN -->
-
-            <a
-                id="idnLink"
-                class="social-button"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-
-                <span class="social-icon">
-                    IDN
-                </span>
-
-                <span>
-                    <span class="social-name">
-                        IDN
-                    </span>
-
-                    <span
-                        class="social-username"
-                        id="idn"
-                    >
-                        -
-                    </span>
-                </span>
-
-            </a>
+            <div class="section">
+                <h3>MEDIA SOSIAL</h3>
+                <div class="socials" id="socials"></div>
+            </div>
 
         </div>
-
     </div>
 
+</main>
 
-    <!-- JIKO -->
-
-    <div class="jiko">
-
-        <h3>
-            🎤 Jiko
-        </h3>
-
-        <p id="jikoMember">
-            -
-        </p>
-
-    </div>
-
-
-    <!-- KEMBALI -->
-
-    <a
-        class="kembali"
-        href="member.html "
-    >
-        ← Kembali ke Member
-    </a>
-
-</div>
-
+<footer class="footer">
+    VISIONER48 · JKT48 FAN WEBSITE
+</footer>
 
 <script>
-
-/* ==================================================
-   DATA MEMBER
-   ==================================================
-
-   Link sosial tinggal diganti.
-
-   Contoh:
-
-   instagram:
-   "https://www.instagram.com/username/"
-
-   tiktok:
-   "https://www.tiktok.com/@username"
-
-   twitter:
-   "https://x.com/username"
-
-   showroom:
-   "https://www.showroom-live.com/username"
-
-   idn:
-   "https://www.idn.app/username"
-
-   ================================================== */
-
 
 const members = {
 
@@ -1197,7 +824,7 @@ const members = {
     nama:"Angelina Christy",
     namaLengkap:"Angelina Christy",
     foto:"images/members/member27.jpg",
-    generasi:"12",
+    generasi:"7",
     tanggalLahir:"05 Desember 2005",
     asal:"Jakarta",
     golonganDarah:"O",
@@ -1831,197 +1458,90 @@ const members = {
     idn:"https://idn.onelink.me/VKUf/SonaJKT48",
 
     jiko:"Hip!Hop Aku Sona Membuat Kamu Terpesona"
-}
+}, 
+
+// TAMBAHKAN MEMBER 2–58 DI SINI
 
 };
 
+const socialIcons = {
+    instagram:"📸",
+    tiktok:"♪",
+    twitter:"𝕏",
+    showroom:"🎥",
+    idn:"▶"
+};
 
-/* ==================================================
-   AMBIL ID MEMBER
-   ================================================== */
+const id = new URLSearchParams(location.search).get("id");
+const member = members[id];
 
-const url =
-    new URLSearchParams(
-        window.location.search
-    );
+if(member){
 
-let id =
-    url.get("id");
+    document.title = member.nama + " | Visioner48";
 
-if(!id){
-    id="1";
-}
+    document.getElementById("memberName").textContent = member.nama;
+    document.getElementById("breadcrumbName").textContent = member.nama;
+    document.getElementById("nickname").textContent = member.namaLengkap || "";
+    document.getElementById("memberPhoto").src = member.foto;
+    document.getElementById("team").textContent = "GENERASI " + member.generasi;
 
+    const bio = {
+        "Nama Lengkap":member.namaLengkap,
+        "Generasi":member.generasi,
+        "Tanggal Lahir":member.tanggalLahir,
+        "Asal":member.asal,
+        "Golongan Darah":member.golonganDarah,
+        "Tinggi Badan":member.tinggiBadan ? member.tinggiBadan + " cm" : "-",
+        "Zodiak":member.zodiac
+    };
 
-/* ==================================================
-   FUNGSI SOSIAL MEDIA
-   ================================================== */
+    const bioGrid = document.getElementById("bioGrid");
 
-function setSocial(linkId, textId, url) {
+    Object.entries(bio).forEach(([label,value]) => {
 
-    const link = document.getElementById(linkId);
-    const text = document.getElementById(textId);
+        const item = document.createElement("div");
+        item.className = "bio-item";
 
-    if (!url || url === "#") {
-        link.style.display = "none";
-        return;
-    }
+        const small = document.createElement("small");
+        small.textContent = label;
 
-    link.style.display = "flex";
-    text.textContent = url;
-    link.href = url;
-}
+        const strong = document.createElement("strong");
+        strong.textContent = value || "-";
 
+        item.append(small,strong);
+        bioGrid.appendChild(item);
 
-/* ==================================================
-   TAMPILKAN DATA
-   ================================================== */
+    });
 
-if(members[id]){
+    document.getElementById("jiko").textContent = member.jiko || "-";
 
-    const member =
-        members[id];
+    const socials = document.getElementById("socials");
 
+    Object.entries(socialIcons).forEach(([key,icon]) => {
 
-    /* FOTO */
+        if(member[key]){
 
-    document.getElementById(
-        "fotoMember"
-    ).src =
-        member.foto;
+            const a = document.createElement("a");
 
+            a.href = member[key];
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.title = key;
+            a.textContent = icon;
 
-    /* NAMA LENGKAP */
+            socials.appendChild(a);
 
-    document.getElementById(
-        "namaLengkap"
-    ).textContent =
-        member.namaLengkap;
+        }
 
+    });
 
-    /* NAMA PANGGILAN */
+} else {
 
-    document.getElementById(
-        "namaMember"
-    ).textContent =
-        member.nama;
+    document.querySelector(".profile").innerHTML =
+        "<h2 style='padding:40px;text-align:center'>Member tidak ditemukan</h2>";
 
-
-    /* BIODATA */
-
-    document.getElementById(
-        "generasi"
-    ).textContent =
-        member.generasi;
-
-
-    document.getElementById(
-        "tanggalLahir"
-    ).textContent =
-        member.tanggalLahir;
-
-
-    document.getElementById(
-        "asal"
-    ).textContent =
-        member.asal;
-
-
-    document.getElementById(
-        "golonganDarah"
-    ).textContent =
-        member.golonganDarah;
-
-
-    /* TINGGI BADAN */
-
-    document.getElementById(
-        "tinggiBadan"
-    ).textContent =
-        member.tinggiBadan || "-";
-
-
-    /* ZODIAC */
-
-    document.getElementById(
-        "zodiac"
-    ).textContent =
-        member.zodiac || "-";
-
-
-    /* SOCIAL MEDIA */
-
-    setSocial(
-        "instagramLink",
-        "instagram",
-        member.instagram
-    );
-
-
-    setSocial(
-        "tiktokLink",
-        "tiktok",
-        member.tiktok
-    );
-
-
-    setSocial(
-        "twitterLink",
-        "twitter",
-        member.twitter
-    );
-
-
-    setSocial(
-        "showroomLink",
-        "showroom",
-        member.showroom
-    );
-
-
-    setSocial(
-        "idnLink",
-        "idn",
-        member.idn
-    );
-
-
-    /* JIKO */
-
-    document.getElementById(
-        "jikoMember"
-    ).textContent =
-        member.jiko;
-
-}
-
-
-/* ==================================================
-   MEMBER TIDAK DITEMUKAN
-   ================================================== */
-
-else{
-
-    document.querySelector(
-        ".detail"
-    ).innerHTML = `
-
-        <h2>
-            Member tidak ditemukan
-        </h2>
-
-        <p>
-            Data member tidak tersedia.
-        </p>
-
-        <a
-            class="kembali"
-            href="member.html"
-        >
-            ← Kembali ke Member
-        </a>
-
-    `;
+    document.getElementById("breadcrumbName").textContent =
+        "TIDAK DITEMUKAN";
 
 }
 

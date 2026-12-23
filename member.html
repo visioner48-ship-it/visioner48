@@ -1,507 +1,438 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Visioner48 - All Member JKT48</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member - Visioner48</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;
-  background:radial-gradient(circle at 50% 0%,#3a0000 0%,#160000 35%,#050505 75%);
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,#392080,transparent 40%),
+    radial-gradient(ellipse at 90% 30%,#063c80,transparent 40%),
+    #070914;
+  color:white;
+  min-height:100vh;
+  padding-bottom:90px;
 }
+
 header{
-  text-align:center;padding:25px 15px 22px;
-  background:linear-gradient(135deg,#000,#180000,#9b0000);
-  border-bottom:2px solid #d00000;box-shadow:0 5px 20px rgba(255,0,0,.25)
+  padding:20px;
+  background:rgba(10,12,30,.65);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid #ffffff18;
 }
-.logo{font-size:34px;font-weight:900;letter-spacing:1px}
-.logo span{color:#ff1d35}
-.subtitle{margin-top:7px;color:#d8d8d8;font-size:13px}
-.home{
-  display:inline-block;margin-top:15px;padding:9px 20px;border-radius:25px;
-  border:1px solid #ff2945;background:linear-gradient(90deg,#7d0000,#d00000);
-  color:#fff;text-decoration:none;font-size:13px;font-weight:bold;transition:.25s
+
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#9a7bff}
+
+.heading{padding:25px 17px 15px}
+.heading h1{font-size:27px}
+.heading p{color:#a5a7c5;font-size:13px;margin-top:7px}
+
+.team-nav{
+  display:flex;
+  overflow-x:auto;
+  gap:9px;
+  padding:12px 15px;
+  scrollbar-width:none;
 }
-.home:hover{transform:translateY(-2px);background:#f00020}
-.title{text-align:center;padding:30px 15px 20px}
-.title small{display:block;color:#d0d0d0;letter-spacing:4px;font-size:11px;margin-bottom:8px}
-.title h2{
-  margin:0;font-size:32px;background:linear-gradient(90deg,#ff3155,#ff8a9b,#ff3155);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+.team-nav::-webkit-scrollbar{display:none}
+
+.team-btn{
+  flex-shrink:0;
+  padding:12px 17px;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  background:rgba(255,255,255,.07);
+  color:#c4c5df;
+  font-weight:bold;
+  font-size:11px;
+  cursor:pointer;
+  backdrop-filter:blur(15px);
 }
-.title p{margin-top:8px;color:#aaa;font-size:13px}
-.pages{
-  max-width:1200px;margin:0 auto 25px;padding:0 15px;display:flex;
-  justify-content:center;gap:10px;overflow-x:auto;scrollbar-width:none
+
+.team-btn.active{
+  background:linear-gradient(120deg,#713cff,#167bff);
+  color:white;
+  border-color:#a18aff;
+  box-shadow:0 0 18px #6545ff70;
 }
-.pages::-webkit-scrollbar{display:none}
-.pages button{
-  flex:0 0 auto;min-width:145px;padding:10px 22px;border-radius:30px;
-  border:1.5px solid #d00030;background:#080808;color:#fff;text-align:center;
-  font-size:14px;font-weight:bold;cursor:pointer;transition:.25s
+
+.section{
+  padding:17px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.pages button.active,.pages button:hover{
-  background:linear-gradient(90deg,#e40035,#c50025);
-  border-color:#ff6b82;transform:translateY(-2px)
+
+.section h2{font-size:19px}
+.count{color:#a5a7c5;font-size:12px}
+
+.member-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px 11px;
+  padding:0 12px 30px;
 }
-.count{text-align:center;color:#aaa;font-size:12px;margin:-8px 0 18px}
-.members{
-  max-width:1200px;margin:0 auto;padding:10px 20px 40px;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:28px 18px
+
+.member-card{
+  background:linear-gradient(145deg,#ffffff12,#ffffff04);
+  border:1px solid #ffffff17;
+  padding:6px;
+  border-radius:14px;
+  backdrop-filter:blur(15px);
+  cursor:pointer;
+  animation:fade .35s ease;
+  min-width:0;
 }
-.member{display:block;color:#fff;text-decoration:none;text-align:center;transition:.25s}
-.member:hover{transform:translateY(-5px)}
-.photo-frame{
-  position:relative;width:100%;aspect-ratio:3/4;padding:5px;
-  background:linear-gradient(145deg,#ff526b,#b90022,#65000e);
-  border-radius:8px;box-shadow:0 7px 18px rgba(0,0,0,.55);overflow:hidden
+
+.member-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:10px;
+  background:#15172b;
 }
-.photo-frame:before{
-  content:"✦";position:absolute;top:7px;left:8px;z-index:3;color:#ffe66d;font-size:15px
+
+.member-name{
+  font-size:12px;
+  text-align:center;
+  font-weight:bold;
+  padding:10px 2px 5px;
 }
-.photo-frame:after{
-  content:"✦";position:absolute;right:8px;bottom:6px;z-index:3;color:#ffe66d;font-size:15px
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.photo-frame img{
-  width:100%;height:100%;object-fit:cover;display:block;border-radius:4px;background:#eee
+
+
+
+
+@media(min-width:700px){
+  .member-grid{
+    grid-template-columns:repeat(5,1fr);
+    gap:22px;
+    padding:0 25px 35px;
+  }
+  .member-name{font-size:14px}
 }
-.member h3{margin:9px 2px 0;font-size:14px;line-height:1.25;color:#fff;font-weight:bold}
-.member:hover .photo-frame{box-shadow:0 10px 25px rgba(255,0,40,.35);transform:scale(1.02)}
-footer{
-  margin-top:20px;padding:30px 20px 40px;text-align:center;border-top:1px solid #610000;
-  background:linear-gradient(135deg,#080000,#1b0000,#050505);color:#777;font-size:12px;letter-spacing:3px
+.team-group {
+  display: block;
+  width: 100%;
+  margin-bottom: 30px;
 }
-@media(max-width:900px){
-  .members{grid-template-columns:repeat(4,1fr);gap:22px 14px}
+
+.team-group-title {
+  display: block;
+  width: 100%;
+  margin: 20px 0 15px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #a995ff;
 }
-@media(max-width:700px){
-  .logo{font-size:29px}
-  .title{padding-top:25px}
-  .title h2{font-size:30px}
-  .pages{justify-content:flex-start;gap:8px;padding-left:15px;padding-right:15px}
-  .pages button{min-width:auto;padding:9px 17px;font-size:13px}
-  .members{grid-template-columns:repeat(2,1fr);padding:8px 15px 35px;gap:25px 22px}
-  .member h3{font-size:14px}
+
+.team-member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 10px;
+  width: 100%;
 }
-@media(max-width:380px){
-  .pages button{padding:8px 13px;font-size:12px}
-  .members{gap:20px 12px}
-  .member h3{font-size:13px}
+ #memberGrid {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 25px !important;
 }
+
+#memberGrid .team-group {
+  display: block !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+}
+
+#memberGrid .team-group-title {
+  display: block !important;
+  width: 100% !important;
+}
+
+#memberGrid .team-member-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100% !important;
+}
+ #memberGrid .team-group-title {
+  margin-top: 5px !important;
+  margin-bottom: 12px !important;
+}
+
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">Visioner<span>48</span></div>
-  <div class="subtitle">Jelajahi dunia JKT48 dalam satu aplikasi</div>
-  <a href="index.html" class="home">🏠 HOME</a>
+  <div class="logo">VISIONER<span>48</span></div>
 </header>
 
-<section class="title">
-  <small>MEMBER JKT48</small>
-  <h2 id="title">Semua Member</h2>
-  <p id="subtitle">58 Member</p>
-</section>
-
-<div class="pages">
-  <button class="active" data-filter="all">All Member</button>
-  <button data-filter="Tim Love">Team Love</button>
-  <button data-filter="Tim Dream">Team Dream</button>
-  <button data-filter="Tim Passion">Team Passion</button>
-  <button data-filter="Trainee">Trainee</button>
+<div class="heading">
+  <h1>MEMBER JKT48</h1>
+  <p>Discover your favorite members</p>
 </div>
 
-<div class="count" id="count"></div>
+<div class="team-nav">
+  <button class="team-btn active" onclick="changeTeam('all',this)">ALL MEMBER</button>
+  <button class="team-btn" onclick="changeTeam('love',this)">TEAM LOVE</button>
+  <button class="team-btn" onclick="changeTeam('dream',this)">TEAM DREAM</button>
+  <button class="team-btn" onclick="changeTeam('passion',this)">TEAM PASSION</button>
+  <button class="team-btn" onclick="changeTeam('trainee',this)">TRAINEE</button>
+</div>
 
-<section class="members">
-      <a class="member" href="member-detail.html?id=1" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member1.jpg" alt="Anindya Ramadhani" loading="lazy">
-        </div>
-        <h3>Anindya Ramadhani</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=2" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member2.jpg" alt="Aurellia" loading="lazy">
-        </div>
-        <h3>Aurellia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=3" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member3.jpg" alt="Aurhel Alana" loading="lazy">
-        </div>
-        <h3>Aurhel Alana</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=4" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member4.jpg" alt="Celline Thefani" loading="lazy">
-        </div>
-        <h3>Celline Thefani</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=5" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member5.jpg" alt="Cynthia Yaputera" loading="lazy">
-        </div>
-        <h3>Cynthia Yaputera</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=6" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member6.jpg" alt="Fiony Alveria" loading="lazy">
-        </div>
-        <h3>Fiony Alveria</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=7" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member7.jpg" alt="Fritzy Rosmerian" loading="lazy">
-        </div>
-        <h3>Fritzy Rosmerian</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=8" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member8.jpg" alt="Grace Octaviani" loading="lazy">
-        </div>
-        <h3>Grace Octaviani</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=9" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member9.jpg" alt="Hillary Abigail" loading="lazy">
-        </div>
-        <h3>Hillary Abigail</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=10" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member10.jpg" alt="Indah Cahya" loading="lazy">
-        </div>
-        <h3>Indah Cahya</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=11" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member11.jpg" alt="Jazzlyn Trisha" loading="lazy">
-        </div>
-        <h3>Jazzlyn Trisha</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=12" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member12.jpg" alt="Michelle Alexandra" loading="lazy">
-        </div>
-        <h3>Michelle Alexandra</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=13" data-team="Tim Love">
-        <div class="photo-frame">
-          <img src="images/members/member13.jpg" alt="Nayla Suji" loading="lazy">
-        </div>
-        <h3>Nayla Suji</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=14" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member14.jpg" alt="Adeline Wijaya" loading="lazy">
-        </div>
-        <h3>Adeline Wijaya</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=15" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member15.jpg" alt="Febriola Sinambela" loading="lazy">
-        </div>
-        <h3>Febriola Sinambela</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=16" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member16.jpg" alt="Freya Jayawardana" loading="lazy">
-        </div>
-        <h3>Freya Jayawardana</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=17" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member17.jpg" alt="Gabriella Abigail" loading="lazy">
-        </div>
-        <h3>Gabriella Abigail</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=18" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member18.jpg" alt="Gita Sekar" loading="lazy">
-        </div>
-        <h3>Gita Sekar</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=19" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member19.jpg" alt="Greesella Adhalia" loading="lazy">
-        </div>
-        <h3>Greesella Adhalia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=20" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member20.jpg" alt="Helisma Putri" loading="lazy">
-        </div>
-        <h3>Helisma Putri</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=21" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member21.jpg" alt="Jesslyn Elly" loading="lazy">
-        </div>
-        <h3>Jesslyn Elly</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=22" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member22.jpg" alt="Marsha Lenathea" loading="lazy">
-        </div>
-        <h3>Marsha Lenathea</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=23" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member23.jpg" alt="Nina Tutachia" loading="lazy">
-        </div>
-        <h3>Nina Tutachia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=24" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member24.jpg" alt="Oline Manuel" loading="lazy">
-        </div>
-        <h3>Oline Manuel</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=25" data-team="Tim Dream">
-        <div class="photo-frame">
-          <img src="images/members/member25.jpg" alt="Shabilqis Naila" loading="lazy">
-        </div>
-        <h3>Shabilqis Naila</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=26" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member26.jpg" alt="Abigail Rachel" loading="lazy">
-        </div>
-        <h3>Abigail Rachel</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=27" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member27.jpg" alt="Angelina Christy" loading="lazy">
-        </div>
-        <h3>Angelina Christy</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=28" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member28.jpg" alt="Catherina Vallencia" loading="lazy">
-        </div>
-        <h3>Catherina Vallencia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=29" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member29.jpg" alt="Cornelia Vanisa" loading="lazy">
-        </div>
-        <h3>Cornelia Vanisa</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=30" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member30.jpg" alt="Dena Natalia" loading="lazy">
-        </div>
-        <h3>Dena Natalia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=31" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member31.jpg" alt="Desy Natalia" loading="lazy">
-        </div>
-        <h3>Desy Natalia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=32" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member32.jpg" alt="Feni Fitriyanti" loading="lazy">
-        </div>
-        <h3>Feni Fitriyanti</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=33" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member33.jpg" alt="Jessica Chandra" loading="lazy">
-        </div>
-        <h3>Jessica Chandra</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=34" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member34.jpg" alt="Kathrina Irene" loading="lazy">
-        </div>
-        <h3>Kathrina Irene</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=35" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member35.jpg" alt="Lulu Salsabila" loading="lazy">
-        </div>
-        <h3>Lulu Salsabila</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=36" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member36.jpg" alt="Michelle Levia" loading="lazy">
-        </div>
-        <h3>Michelle Levia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=37" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member37.jpg" alt="Mutiara Azzahra" loading="lazy">
-        </div>
-        <h3>Mutiara Azzahra</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=38" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member38.jpg" alt="Raisha Syifa" loading="lazy">
-        </div>
-        <h3>Raisha Syifa</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=39" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member39.jpg" alt="Ribka Budiman" loading="lazy">
-        </div>
-        <h3>Ribka Budiman</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=40" data-team="Tim Passion">
-        <div class="photo-frame">
-          <img src="images/members/member40.jpg" alt="Victoria Kimberly" loading="lazy">
-        </div>
-        <h3>Victoria Kimberly</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=41" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member41.jpg" alt="Afera Thalia" loading="lazy">
-        </div>
-        <h3>Afera Thalia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=42" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member42.jpg" alt="Bong Aprilli" loading="lazy">
-        </div>
-        <h3>Astrella Virgiananda</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=43" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member43.jpg" alt="Hagia Sopia" loading="lazy">
-        </div>
-        <h3>Bong Aprilli</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=44" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member44.jpg" alt="Humaira Ramadhani" loading="lazy">
-        </div>
-        <h3>Carissa Dini</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=45" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member45.jpg" alt="Jacqueline Immanuela" loading="lazy">
-        </div>
-        <h3>Christabella Bonita</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=46" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member46.jpg" alt="Jemima Evodie" loading="lazy">
-        </div>
-        <h3>Fahira Putri</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=47" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member47.jpg" alt="Mikaela Kusjanto" loading="lazy">
-        </div>
-        <h3>Fatimah Azzahra</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=48" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member48.jpg" alt="Nur Intan" loading="lazy">
-        </div>
-        <h3>Hagia Sophia</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=49" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member49.jpg" alt="Afera Thalia" loading="lazy">
-        </div>
-        <h3>Heidi Suyangga</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=50" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member50.jpg" alt="Carissa Dini" loading="lazy">
-        </div>
-        <h3>Humairah Rmadhani</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=51" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member51.jpg" alt="Christabella Bonita" loading="lazy">
-        </div>
-        <h3>Jacqueline Imanuela</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=52" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member52.jpg" alt="Fahira Putri" loading="lazy">
-        </div>
-        <h3>Jemima Evodie</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=53" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member53.jpg" alt="Fatimah Azzahra" loading="lazy">
-        </div>
-        <h3>Maxine Fayee</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=54" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member54.jpg" alt="Heidi Suyangga" loading="lazy">
-        </div>
-        <h3>Mikaela Kusjanto</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=55" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member55.jpg" alt="Maxine Faye Lee" loading="lazy">
-        </div>
-        <h3>Nur Intan</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=56" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member56.jpg" alt="Putry Jazyta" loading="lazy">
-        </div>
-        <h3>Putry Jazyta</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=57" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member57.jpg" alt="Ralyne Van Irwan" loading="lazy">
-        </div>
-        <h3>Ralyne Van Irwan</h3>
-      </a>
-      <a class="member" href="member-detail.html?id=58" data-team="Trainee">
-        <div class="photo-frame">
-          <img src="images/members/member58.jpg" alt="Sona Kalyana" loading="lazy">
-        </div>
-        <h3>Sona Kalyana</h3>
-      </a>
-</section>
+<div class="section">
+  <h2 id="teamTitle">ALL MEMBER</h2>
+  <span class="count" id="memberCount">58 MEMBERS</span>
+</div>
 
-<footer>Visioner48</footer>
+<div class="member-grid" id="memberGrid"></div>
 
 <script>
-const buttons = document.querySelectorAll(".pages button");
-const members = document.querySelectorAll(".member");
-const title = document.getElementById("title");
-const subtitle = document.getElementById("subtitle");
-const count = document.getElementById("count");
-
-const labels = {
-  all: ["Semua Member","58 Member"],
-  "Tim Love": ["Tim Love","13 Member"],
-  "Tim Dream": ["Tim Dream","12 Member"],
-  "Tim Passion": ["Tim Passion","15 Member"],
-  "Trainee": ["Trainee","18 Member"]
+const members = [
+  {id:1, name:"Anindya Ramadhani", team:"love"},
+  {id:2, name:"Aurellia", team:"love"},
+  {id:3, name:"Aurhel Alana", team:"love"},
+  {id:4, name:"Celline Thefani", team:"love"},
+  {id:5, name:"Cynthia Yaputera", team:"love"},
+  {id:6, name:"Fiony Alveria", team:"love"},
+  {id:7, name:"Fritzy Rosmerian", team:"love"},
+  {id:8, name:"Grace Octaviani", team:"love"},
+  {id:9, name:"Hillary Abgail", team:"love"},
+  {id:10, name:"Indah Cahya Nabila", team:"love"},
+  {id:11, name:"Jazzlyn Trisha", team:"love"},
+  {id:12, name:"Michelle Alexandra", team:"love"},
+  {id:13, name:"Nayla Suji", team:"love"}, 
+  
+    {id:14, name:"Adeline Wijaya", team:"dream"},
+  {id:15, name:"Febriola Sinambela", team:"dream"},
+  {id:16, name:"Freya Jayawardana", team:"dream"},
+  {id:17, name:"Gabriella Abigail", team:"dream"},
+  {id:18, name:"Gita Sekar Andarini", team:"dream"},
+  {id:19, name:"Greesella Adhalia", team:"dream"},
+  {id:20, name:"Helisma Putri", team:"dream"},
+  {id:21, name:"Jesslyn Elly", team:"dream"},
+  {id:22, name:"Marsha Lenathea", team:"dream"},
+  {id:23, name:"Nina Tutachia", team:"dream"},
+  {id:24, name:"Oline Manuel", team:"dream"},
+  {id:25, name:"Shabilqis Naila", team:"dream"}, 
+  
+    {id:26, name:"Abigail Rachel", team:"passion"},
+  {id:27, name:"Angelina Christy", team:"passion"},
+  {id:28, name:"Catherina Vallencia", team:"passion"},
+  {id:29, name:"Cornelia Vanisa", team:"passion"},
+  {id:30, name:"Dena Natalia", team:"passion"},
+  {id:31, name:"Desy Natalia", team:"passion"},
+  {id:32, name:"Feni Fitriyanti", team:"passion"},
+  {id:33, name:"Jessica Chandra", team:"passion"},
+  {id:34, name:"Kathrina Irene", team:"passion"},
+  {id:35, name:"Lulu Salsabila", team:"passion"},
+  {id:36, name:"Michelle Levia", team:"passion"},
+  {id:37, name:"Mutiara Azzahra", team:"passion"},
+  {id:38, name:"Raisha Syifa", team:"passion"},
+  {id:39, name:"Ribka Budiman", team:"passion"},
+  {id:40, name:"Victoria Kimberly", team:"passion"},
+    // TEAM TRAINEE
+  {id:41, name:"Afera Thalia", team:"trainee"},
+  {id:42, name:"Astrella Virgiananda", team:"trainee"},
+  {id:43, name:"Bong Aprilli", team:"trainee"},
+  {id:44, name:"Carissa Dini", team:"trainee"},
+  {id:45, name:"Christabella Bonita", team:"trainee"},
+  {id:46, name:"Fahira Putri", team:"trainee"},
+  {id:47, name:"Fatimah Azzahra", team:"trainee"},
+  {id:48, name:"Hagia Sophia", team:"trainee"},
+  {id:49, name:"Heidi Suyangga", team:"trainee"},
+  {id:50, name:"Humairah Ramadhani", team:"trainee"},
+  {id:51, name:"Jacqueline Imanuel", team:"trainee"},
+  {id:52, name:"Jemima Evodie", team:"trainee"},
+  {id:53, name:"Maxine Fayee", team:"trainee"},
+  {id:54, name:"Mikaela Kusjanto", team:"trainee"},
+  {id:55, name:"Nur Intan", team:"trainee"},
+  {id:56, name:"Putry Jazzyta", team:"trainee"},
+  {id:57, name:"Ralyne Van Irwan", team:"trainee"},
+  {id:58, name:"Sona Kalyana", team:"trainee"}
+  
+  
+];
+const teamNames={
+  all:"ALL MEMBER",
+  love:"TEAM LOVE",
+  dream:"TEAM DREAM",
+  passion:"TEAM PASSION",
+  trainee:"TRAINEE"
 };
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    buttons.forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
+function renderMembers(team) {
+  const grid = document.getElementById("memberGrid");
+  
+  const teamLabels = {
+  all: "ALL MEMBER",
+  love: "TEAM LOVE",
+  dream: "TEAM DREAM",
+  passion: "TEAM PASSION",
+  trainee: "TRAINEE"
+};
 
-    const filter = button.dataset.filter;
-    let total = 0;
+document.getElementById("teamTitle").textContent =
+  teamLabels[team] || "ALL MEMBER";
 
-    members.forEach(member => {
-      const show = filter === "all" || member.dataset.team === filter;
-      member.style.display = show ? "block" : "none";
-      if (show) total++;
-    });
+  const teams = [
+    { id: "love", name: "TEAM LOVE" },
+    { id: "dream", name: "TEAM DREAM" },
+    { id: "passion", name: "TEAM PASSION" },
+    { id: "trainee", name: "TRAINEE" }
+  ];
 
-    title.textContent = labels[filter][0];
-    subtitle.textContent = labels[filter][1];
-    window.scrollTo({top: 0, behavior: "smooth"});
-  });
-});
+  if (team === "all") {
+    grid.innerHTML = teams.map(t => {
+      const filtered = members.filter(m => m.team === t.id);
+
+      if (!filtered.length) return "";
+
+      return `
+        <section class="team-group">
+          <h2 class="team-group-title">${t.name}</h2>
+
+          <div class="team-member-grid">
+            ${filtered.map(m => `
+              <div class="member-card" onclick="openMember(${m.id})">
+                <img src="images/members/member${m.id}.jpg"
+                     alt="${m.name}"
+                     loading="lazy">
+                <div class="member-name">${m.name}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    document.getElementById("memberCount").textContent =
+      members.length + " MEMBERS";
+
+  } else {
+    const filtered = members.filter(m => m.team === team);
+
+    grid.innerHTML = `
+      <div class="team-member-grid">
+        ${filtered.map(m => `
+          <div class="member-card" onclick="openMember(${m.id})">
+            <img src="images/members/member${m.id}.jpg"
+                 alt="${m.name}"
+                 loading="lazy">
+            <div class="member-name">${m.name}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    document.getElementById("memberCount").textContent =
+      filtered.length + " MEMBERS";
+  }
+}
+
+function changeTeam(team,btn){
+  document.querySelectorAll(".team-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderMembers(team);
+}
+
+function openMember(id){
+  location.href="member-detail.html?id="+id;
+}
+
+renderMembers("all");
 </script>
+ <!-- BOTTOM NAVIGATION VISIONER48 -->
+<nav class="bottom-nav">
+
+  <a href="index.html" class="nav-item" data-page="index.html">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+
+  <a href="member.html" class="nav-item" data-page="member.html">
+    <span class="nav-icon">♙</span>
+    <span>Member</span>
+  </a>
+
+  <a href="game.html" class="nav-item" data-page="game.html">
+    <span class="nav-icon">🎮</span>
+    <span>Game</span>
+  </a>
+
+  <a href="schedule.html" class="nav-item" data-page="schedule.html">
+    <span class="nav-icon">▦</span>
+    <span>Schedule</span>
+  </a>
+  
+    <a href="news.html" class="nav-item" data-page="news.html">
+    <span class="nav-icon">▤</span>
+    <span>News</span>
+  </a>
+
+</nav>
+
+<style>
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 4%;
+  width: 92%;
+  height: 72px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(35, 32, 85, 0.48);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(160, 150, 255, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 8px 35px rgba(60, 90, 220, 0.2);
+  z-index: 9999;
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: rgba(210, 215, 255, 0.7);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.nav-icon {
+  font-size: 23px;
+}
+
+.nav-item.active {
+  color: #a99cff;
+  text-shadow: 0 0 14px rgba(130, 145, 255, 0.8);
+}
+
+body {
+  padding-bottom: 100px;
+}
+
 </body>
 </html>
