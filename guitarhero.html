@@ -1,0 +1,1838 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Hero - Sieshin48</title>
+
+<style>
+:root {
+ --ink:#f4f1ff;
+ --mute:#c4bdf0;
+ --v:#7c3aed;
+ --b:#3b82f6;
+}
+
+* {
+ box-sizing:border-box;
+ margin:0;
+}
+
+body {
+ font-family:Arial,sans-serif;
+ color:var(--ink);
+ min-height:100vh;
+ padding:16px;
+ background:
+ radial-gradient(40vmax 40vmax at 10% 10%,#7c3aed 0,transparent 60%),
+ radial-gradient(45vmax 45vmax at 90% 20%,#2563eb 0,transparent 60%),
+ #1b1145;
+}
+
+button,input {
+ font:inherit;
+}
+
+button {
+ cursor:pointer;
+ color:white;
+ border:0;
+}
+
+.container {
+ max-width:1000px;
+ margin:auto;
+}
+
+/* HEADER GAME */
+
+.game-heading {
+ text-align:center;
+ margin:65px 0 38px;
+}
+
+.game-heading h1 {
+ font-size:30px;
+ font-weight:900;
+ color:white;
+ margin-bottom:12px;
+}
+
+.game-heading p {
+ color:#aaa8c8;
+ font-size:14px;
+ font-weight:700;
+}
+
+/* FORM NAMA PEMAIN */
+
+.player-form {
+ padding:28px;
+ margin-bottom:30px;
+ border-radius:25px;
+ background:rgba(255,255,255,.07);
+ border:1px solid rgba(255,255,255,.13);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ box-shadow:0 10px 30px rgba(10,5,50,.25);
+}
+
+.player-form label {
+ display:block;
+ margin-bottom:15px;
+ font-size:14px;
+ font-weight:800;
+ color:white;
+}
+
+.player-form input {
+ width:100%;
+ max-width:none;
+ margin-top:0;
+ padding:17px;
+ border-radius:15px;
+ border:1px solid rgba(255,255,255,.15);
+ background:rgba(20,15,45,.5);
+ color:white;
+ font-size:14px;
+ outline:none;
+}
+
+.player-form input::placeholder {
+ color:#aaa8c8;
+}
+
+.player-form input:focus {
+ border-color:#8957ff;
+ box-shadow:0 0 15px rgba(137,87,255,.2);
+}
+
+/* PANEL */
+
+.panel {
+ padding:18px;
+ margin-bottom:15px;
+ border-radius:22px;
+ border:1px solid rgba(255,255,255,.35);
+ background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+ backdrop-filter:blur(18px);
+ box-shadow:0 10px 30px rgba(10,5,50,.35);
+}
+
+.muted {
+ color:var(--mute);
+}
+
+.btn {
+ padding:11px 18px;
+ border-radius:99px;
+ background:linear-gradient(90deg,var(--v),var(--b));
+}
+
+/* SONG LIST - RESPONSIVE */
+
+.song-grid {
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.song {
+ display:grid;
+ grid-template-columns:65px minmax(0,1fr) 45px;
+ grid-template-rows:auto auto;
+ align-items:center;
+ gap:10px;
+ padding:13px;
+ min-height:110px;
+ border-radius:18px;
+ border:1px solid rgba(255,255,255,.12);
+ background:rgba(255,255,255,.08);
+}
+
+.song img {
+ grid-column:1;
+ grid-row:1 / 3;
+ width:65px;
+ height:65px;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+.song h3 {
+ grid-column:2;
+ grid-row:1;
+ margin:0;
+ font-size:14px;
+ line-height:1.35;
+ word-break:normal;
+ overflow-wrap:break-word;
+}
+
+.song p {
+ grid-column:3;
+ grid-row:1;
+ margin:0;
+ color:var(--mute);
+ font-size:12px;
+ text-align:center;
+}
+
+.difficulties {
+ grid-column:2 / 4;
+ grid-row:2;
+ display:flex;
+ gap:6px;
+ margin:0;
+}
+
+.difficulties button {
+ flex:1;
+ min-width:0;
+ padding:9px 3px;
+ border-radius:9px;
+ background:#ffffff20;
+ font-size:12px;
+}
+
+.difficulties button.active {
+ background:linear-gradient(90deg,var(--v),var(--b));
+ outline:2px solid white;
+}
+
+.play {
+ grid-column:2 / 4;
+ grid-row:3;
+ width:100%;
+ padding:11px;
+ border-radius:12px;
+ background:linear-gradient(90deg,var(--v),var(--b));
+ font-weight:bold;
+}
+
+#leaderboard {
+ padding-left:25px;
+}
+
+#leaderboard li {
+ display:flex;
+ justify-content:space-between;
+ padding:10px 4px;
+ border-bottom:1px solid #ffffff25;
+}
+
+.hidden {
+ display:none!important;
+}
+
+/* GAMEPLAY FULLSCREEN */
+
+.ghfs {
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ overflow:hidden;
+ background:#150b3a;
+ color:white;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+}
+
+.ghbg {
+ position:absolute;
+ inset:-24px;
+ background-size:cover;
+ background-position:center;
+ filter:blur(16px) brightness(.45) saturate(1.3);
+}
+
+.ghfs canvas {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+}
+
+.ghhud {
+ position:absolute;
+ top:0;
+ left:0;
+ right:0;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:max(10px,env(safe-area-inset-top)) 14px 8px;
+ pointer-events:none;
+}
+
+.ghinfo {
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-width:0;
+ flex:1;
+}
+
+.ghinfo img {
+ width:44px;
+ height:44px;
+ border-radius:10px;
+ object-fit:cover;
+ flex:none;
+}
+
+.ghinfo div {
+ min-width:0;
+}
+
+.ghinfo b,
+.ghinfo small {
+ display:block;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+}
+
+.ghinfo small {
+ color:#c4bdf0;
+}
+
+.ghsc {
+ text-align:center;
+ font-size:1.6rem;
+ font-weight:800;
+ line-height:1;
+}
+
+.ghsc small {
+ display:block;
+ min-height:1em;
+ margin-top:4px;
+ color:#fde047;
+ font-size:.8rem;
+}
+
+.ghx {
+ width:40px;
+ height:40px;
+ flex:none;
+ margin-left:0;
+ border-radius:50%;
+ border:1px solid #ffffff55;
+ background:#ffffff25;
+ color:white;
+ font-size:1.1rem;
+ pointer-events:auto;
+}
+
+.ghhp {
+ position:absolute;
+ top:calc(max(10px,env(safe-area-inset-top)) + 58px);
+ left:14px;
+ right:14px;
+ height:8px;
+ overflow:hidden;
+ border-radius:99px;
+ background:#ffffff30;
+}
+
+.ghhp i {
+ display:block;
+ width:100%;
+ height:100%;
+ background:linear-gradient(90deg,#4ade80,#a3e635);
+ transition:width .15s;
+}
+
+.ghhp i.low {
+ background:linear-gradient(90deg,#f87171,#fb923c);
+}
+
+/* HASIL GAME */
+
+.result {
+ position:fixed;
+ inset:0;
+ z-index:1100;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#150b3a;
+}
+
+.result-card {
+ width:100%;
+ max-width:420px;
+ padding:25px;
+ border:1px solid #ffffff35;
+ border-radius:22px;
+ background:linear-gradient(135deg,#ffffff25,#ffffff08);
+ text-align:center;
+}
+
+.result-score {
+ margin:12px;
+ color:#fde047;
+ font-size:48px;
+ font-weight:900;
+}
+
+.result-card button {
+ margin:5px;
+ padding:11px 17px;
+ border-radius:99px;
+ background:linear-gradient(90deg,var(--v),var(--b));
+}
+
+@media(max-width:500px) {
+ body {
+  padding:10px;
+ }
+
+ .panel {
+  padding:14px;
+ }
+
+ .game-heading {
+  margin:55px 0 32px;
+ }
+
+ .game-heading h1 {
+  font-size:27px;
+ }
+
+ .player-form {
+  padding:20px;
+ }
+}
+ 
+.game-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  margin: 15px 5px 25px;
+  color: #aaa8c8;
+}
+
+.game-breadcrumb a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+
+.game-breadcrumb .current {
+  color: white;
+  font-weight: 600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+ 
+<div class="game-breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="game.html">Game</a>
+  <span>/</span>
+  <span class="current">Guitar Hero</span>
+</div>
+
+
+<!-- HEADER GAME -->
+
+<div class="game-heading">
+ <h1>🎸 Guitar Hero</h1>
+ <p>Sieshin48 Rhythm Game</p>
+</div>
+
+<!-- FORM NAMA PEMAIN -->
+
+<div class="player-form">
+ <label for="playerName">Nama Pemain</label>
+ <input
+  type="text"
+  id="playerName"
+  placeholder="Masukkan nama kamu"
+ >
+</div>
+
+<!-- PILIHAN LAGU -->
+
+<section class="panel">
+ <h2 style="margin-bottom:14px">🎵 Pilih Lagu</h2>
+ <div class="song-grid" id="songList"></div>
+</section>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+/* FIREBASE LEADERBOARD */
+
+const firebaseConfig = {
+ apiKey: "ISI_API_KEY_FIREBASE",
+ authDomain: "visioner48-9b51e.firebaseapp.com",
+ databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "visioner48-9b51e",
+ storageBucket: "visioner48-9b51e.appspot.com",
+ messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+ appId: "ISI_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const leaderboardDB = firebase.database();
+
+async function submitGuitarLeaderboard(name,score,song,difficulty,accuracy,maxCombo) {
+ try {
+  await leaderboardDB.ref("visioner48_leaderboard").push({
+   name:name,
+   game:"guitar",
+   score:Math.round(score),
+   song:song.t,
+   difficulty:difficulty,
+   accuracy:accuracy,
+   maxCombo:maxCombo,
+   timestamp:firebase.database.ServerValue.TIMESTAMP
+  });
+  console.log("Skor berhasil dikirim ke leaderboard.");
+ } catch(error) {
+  console.error("Gagal mengirim skor leaderboard:",error);
+  alert("Skor gagal dikirim ke leaderboard. Periksa koneksi dan Firebase Rules.");
+ }
+}
+
+/* KONFIGURASI GAME */
+
+const CONFIG = {
+ holdDuration:2300,
+ hitWindow:130,
+ approachTime:1500,
+ maxHealth:100,
+ maxLeaderboard:10,
+ leaderboardKey:"sieshin48_guitarhero_lb"
+};
+
+/* DAFTAR LAGU */
+
+const SONGS = [
+
+ {
+  id:"ayo senyumlah",
+  t:"Ayo Senyumlah",
+  a:"music/ayo senyumlah.mp3",
+  img:"image/ayo senyumlah.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Bagai Cinta Pertama",
+  t:"Bagai Cinta Pertama",
+  a:"music/Bagai cinta pertama.mp3",
+  img:"image/Bagai Cinta Pertama.jpg",
+  bpm:128,
+  lv:2
+ },
+
+ {
+  id:"Onyx",
+  t:"Onyx",
+  a:"music/Onyx.mp3",
+  img:"image/Onyx.jpg",
+  bpm:140,
+  lv:3
+ }, 
+ 
+  {
+  id:"River",
+  t:"River",
+  a:"music/river.mp3",
+  img:"image/river.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Bird",
+  t:"Bird",
+  a:"music/bird.mp3",
+  img:"image/Bird.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+ {
+  id:"Sahabat Atau Cinta",
+  t:"Sahabat Atau Cinta",
+  a:"music/sacin.mp3",
+  img:"image/Onyx.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Dai Dai Dai",
+  t:"Dai Dai Dai",
+  a:"music/dai dai dai.mp3",
+  img:"image/Onyx.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+  {
+  id:"Percik Kecil",
+  t:"Percik Kecil",
+  a:"music/percil.mp3",
+  img:"image/Onyx.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Beginner's Gamble",
+  t:"Beginner's Gamble",
+  a:"music/gamble.mp3",
+  img:"image/Onyx.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+ {
+  id:"Raja Hati",
+  t:"Raja Hati",
+  a:"music/rajahati.mp3",
+  img:"image/Onyx.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Better",
+  t:"Better",
+  a:"music/better.mp3",
+  img:"image/mahagita.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+  {
+  id:"Go And Fight",
+  t:"Go And Fight",
+  a:"music/Go And Fight.mp3",
+  img:"image/goandfight.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Andai 'Ku Bukan Idola",
+  t:"Andai 'Ku Bukan Idola",
+  a:"music/akbi.mp3",
+  img:"image/akbi.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+  {
+  id:"Rapsodi",
+  t:"Rapsodi",
+  a:"music/Rapsodi.mp3",
+  img:"image/rapsodi.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"WAKAKA PEOPLE",
+  t:"WAKAKA PEOPLE",
+  a:"music/WAKAKA PEOPLE.mp3",
+  img:"image/WAKAKA.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+ {
+  id:"12 Seconds",
+  t:"12 Seconds",
+  a:"music/12 Seconds.mp3",
+  img:"image/12seconds.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Benang Sari, Putik, dan Kupu-Kupu Malam - Oshibe to Meshibe to Yoru no Chouchou (New Era Version)",
+  t:"Benang Sari, Putik, dan Kupu-Kupu Malam - Oshibe to Meshibe to Yoru no Chouchou (New Era Version)",
+  a:"music/Benang Sari, Putik, dan Kupu-Kupu Malam - Oshibe to Meshibe to Yoru no Chouchou (New Era Version).mp3",
+  img:"image/newera.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+  {
+  id:"Dekat Namun Jauh",
+  t:"Dekat Namun Jauh",
+  a:"music/Dekat Namun Jauh.mp3",
+  img:"image/Dekatnamunjauh.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"#KuSangatSuka",
+  t:"#KuSangatSuka",
+  a:"music/suka.mp3",
+  img:"image/suka.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+ {
+  id:"109-Marukyuu (New Era Version)",
+  t:"109-Marukyuu (New Era Version)",
+  a:"music/109-Marukyuu (New Era Version.mp3",
+  img:"image/newera.jpg",
+  bpm:120,
+  lv:1
+ },
+
+ {
+  id:"Musim Panas Yang Kacau",
+  t:"Musim Panas Yang Kacau - Fushidara na Natsu (New Era Version)",
+  a:"music/Musim Panas Yang Kacau - Fushidara na Natsu (New Era Version).mp3",
+  img:"image/newera.jpg",
+  bpm:128,
+  lv:2
+ },
+ 
+ {
+  id:"Eureka Milik Kita",
+  t:"Eureka Milik Kita",
+  a:"music/Eureka Milik Kita.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"Seventeen",
+  t:"Seventeen",
+  a:"music/Seventeen.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"New Ship",
+  t:"New Ship",
+  a:"music/New Ship.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"Mari Menjadi Pohon Sakura",
+  t:"Mari Menjadi Pohon Sakura",
+  a:"music/Mari Menjadi Pohon Sakura.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+  {
+  id:"Pin Heel Merah Dan Professor",
+  t:"Pin Heel Merah dan Profesor",
+  a:"music/Pin Heel Merah dan Profesor.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+  {
+  id:"Tolong Ingatlah",
+  t:"Tolong Ingatlah",
+  a:"music/Tolong Ingatlah.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+  {
+  id:"Ingin Bertemu",
+  t:"Ingin Bertemu",
+  a:"music/Ingin Bertemu.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"Green Flash",
+  t:"Green Flash",
+  a:"music/Green Flash.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"Kita tak Akan Biarkan Mimpi itu Mati",
+  t:"Kita tak Akan Biarkan Mimpi itu Mati",
+  a:"music/Kita tak Akan Biarkan Mimpi itu Mati.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+ {
+  id:"Jiwaru Days",
+  t:"Jiwaru Days",
+  a:"music/Jiwaru Days.mp3",
+  img:"image/mahagita.jpg",
+  bpm:140,
+  lv:3
+},
+
+];
+
+/* PENGATURAN KESULITAN */
+
+const DIFFICULTY = {
+
+ easy:{
+  label:"Mudah",
+  step:1,
+  probability:.52,
+  hold:.08,
+  damage:7
+ },
+
+ normal:{
+  label:"Sedang",
+  step:.5,
+  probability:.62,
+  hold:.15,
+  damage:10
+ },
+
+ hard:{
+  label:"Sulit",
+  step:.5,
+  probability:.82,
+  hold:.24,
+  damage:13
+ }
+
+};
+
+/* WARNA DAN TOMBOL */
+
+const COLORS = [
+ "#f472b6",
+ "#facc15",
+ "#4ade80",
+ "#60a5fa"
+];
+
+const KEYS = ["D","F","J","K"];
+
+const $ = s => document.querySelector(s);
+
+function esc(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* MENU LAGU */
+
+function renderSongs() {
+
+ $("#songList").innerHTML = SONGS.map(s=>`
+
+  <article class="song">
+
+   <img src="${esc(s.img)}"
+    onerror="this.style.opacity='.25'">
+
+   <h3>${esc(s.t)}</h3>
+
+   <p>${s.bpm} BPM</p>
+
+   <div class="difficulties">
+
+    <button data-diff="easy">Mudah</button>
+
+    <button data-diff="normal" class="active">Sedang</button>
+
+    <button data-diff="hard">Sulit</button>
+
+   </div>
+
+   <button class="play" data-play="${esc(s.id)}">
+    ▶ MAINKAN
+   </button>
+
+  </article>
+
+ `).join("");
+
+}
+
+$("#songList").addEventListener("click",e=>{
+
+ const d=e.target.closest("[data-diff]");
+
+ if(d) {
+  d.parentElement.querySelectorAll("button").forEach(b=>{
+   b.classList.toggle("active",b===d);
+  });
+  return;
+ }
+
+ const b=e.target.closest("[data-play]");
+
+ if(!b) return;
+
+ const name=$("#playerName").value.trim();
+
+ if(!name) {
+  alert("Masukkan nama pemain terlebih dahulu.");
+  $("#playerName").focus();
+  return;
+ }
+
+ const song=SONGS.find(s=>s.id===b.dataset.play);
+
+ const diff=b.closest(".song")
+  .querySelector("[data-diff].active").dataset.diff;
+
+ startGame(song,diff,name);
+
+});
+
+/* PEMBUAT CHART */
+
+function generateChart(duration,song,diff) {
+
+ const cfg=DIFFICULTY[diff];
+
+ const beat=60000/(song.bpm||120);
+ const step=beat*cfg.step;
+
+ let seed=7;
+
+ for(const ch of song.t) {
+  seed=(seed*31+ch.charCodeAt(0))>>>0;
+ }
+
+ const random=()=>{
+  seed=(seed*1664525+1013904223)>>>0;
+  return seed/4294967296;
+ };
+
+ const notes=[];
+ const busy=[0,0,0,0];
+
+ for(let t=2500+(song.off||0);t<duration-1500;t+=step) {
+
+  if(random()>cfg.probability) continue;
+
+  const free=[0,1,2,3].filter(l=>busy[l]<=t);
+
+  if(!free.length) continue;
+
+  const pick=free[Math.floor(random()*free.length)];
+
+  const hold=random()<cfg.hold;
+
+  if(hold) {
+   notes.push({
+    t:t,
+    l:pick,
+    d:CONFIG.holdDuration,
+    s:0
+   });
+
+   busy[pick]=t+CONFIG.holdDuration+step;
+
+  } else {
+   notes.push({
+    t:t,
+    l:pick,
+    d:0,
+    s:0
+   });
+  }
+ }
+
+ return notes;
+}
+
+/* MEMULAI GAME */
+
+let activeCleanup=null;
+
+function startGame(song,diff,player) {
+
+ if(activeCleanup) {
+  activeCleanup();
+  activeCleanup=null;
+ }
+
+ const overlay=document.createElement("div");
+ overlay.className="ghfs";
+
+ overlay.innerHTML=`
+
+  <div class="ghbg"
+   style="background-image:url('${esc(song.img)}'),linear-gradient(135deg,#7c3aed,#3b82f6)">
+  </div>
+
+  <canvas></canvas>
+
+  <div class="ghhud">
+
+   <div class="ghinfo">
+    <img src="${esc(song.img)}">
+
+    <div>
+     <b>${esc(song.t)}</b>
+     <small id="judgeInfo">Memuat lagu...</small>
+    </div>
+   </div>
+
+   <div class="ghsc">
+    <span id="scoreHUD">0</span>
+    <small id="comboHUD"></small>
+   </div>
+
+   <button class="ghx">✕</button>
+
+  </div>
+
+  <div class="ghhp">
+   <i id="healthHUD"></i>
+  </div>
+
+ `;
+
+ document.body.appendChild(overlay);
+
+ try {
+  const fs=overlay.requestFullscreen||overlay.webkitRequestFullscreen;
+  if(fs) {
+   const p=fs.call(overlay);
+   if(p&&p.catch)p.catch(()=>{});
+  }
+ } catch(e) {}
+
+ /* PERSIAPAN CANVAS */
+
+ const canvas=overlay.querySelector("canvas");
+ const c=canvas.getContext("2d");
+
+ const jd=overlay.querySelector("#judgeInfo");
+ const hs=overlay.querySelector("#scoreHUD");
+ const hc=overlay.querySelector("#comboHUD");
+ const hpb=overlay.querySelector("#healthHUD");
+
+ let W=0,H=0;
+
+ function fit() {
+  const d=Math.min(2,devicePixelRatio||1);
+
+  W=overlay.clientWidth;
+  H=overlay.clientHeight;
+
+  canvas.width=W*d;
+  canvas.height=H*d;
+
+  c.setTransform(d,0,0,d,0,0);
+ }
+
+ fit();
+ addEventListener("resize",fit);
+
+ /* STATUS GAME */
+
+ const audio=new Audio(song.a);
+ audio.preload="auto";
+
+ let notes=[];
+ let down=[0,0,0,0];
+ let flash=[0,0,0,0];
+ let pointer={};
+
+ let score=0;
+ let combo=0;
+ let best=0;
+ let hits=0;
+ let total=0;
+ let hp=100;
+
+ let gt=-2500;
+ let last=0;
+ let began=false;
+ let over=false;
+ let dead=false;
+ let ready=false;
+ let raf=0;
+
+ let endTime=0;
+
+ const judge={
+  t:"",
+  c:"#fff",
+  a:0
+ };
+
+ const say=(t,col,ms)=>{
+  judge.t=t;
+  judge.c=col;
+  judge.a=ms||500;
+ };
+
+ /* SISTEM NYAWA */
+
+ function hurt(n) {
+  hp=Math.max(0,hp-n);
+
+  if(hp<=0&&!over) {
+   finishGame(true);
+  }
+ }
+
+ /* SISTEM CHART DAN DOUBLE NOTE */
+
+ function chart(duration) {
+
+  let h=7;
+
+  for(const ch of song.t) {
+   h=(h*31+ch.charCodeAt(0))>>>0;
+  }
+
+  let x=h||1;
+
+  const random=()=>{
+   x=(x*1664525+1013904223)>>>0;
+   return x/4294967296;
+  };
+
+  const beat=60000/(song.bpm||120);
+
+  const level=diff==="easy"?1:diff==="normal"?2:3;
+
+  const step=beat*DIFFICULTY[diff].step;
+  const probability=DIFFICULTY[diff].probability;
+  const holdProbability=DIFFICULTY[diff].hold;
+
+  const out=[];
+  const busy=[0,0,0,0];
+
+  for(let t=2500+(song.off||0);t<duration-1500;t+=step) {
+
+   if(random()>probability) continue;
+
+   const free=[0,1,2,3].filter(l=>busy[l]<=t);
+
+   if(!free.length) continue;
+
+   const take=()=>{
+    const i=Math.floor(random()*free.length);
+    return free.splice(i,1)[0];
+   };
+
+   const k=random();
+
+   if(k<.12&&level>1&&free.length>1) {
+
+    const n1={t,l:take(),d:0,s:0,pair:t};
+    const n2={t,l:take(),d:0,s:0,pair:t};
+
+    n1.mate=n2;
+    n2.mate=n1;
+
+    out.push(n1,n2);
+
+   } else if(k<holdProbability+.12) {
+
+    const l=take();
+    const d=CONFIG.holdDuration;
+
+    out.push({t,l,d,s:0});
+
+    busy[l]=t+d+step;
+
+   } else {
+
+    out.push({
+     t,
+     l:take(),
+     d:0,
+     s:0
+    });
+
+   }
+  }
+
+  return out;
+ }
+
+ /* SISTEM INPUT */
+
+ const press=lane=>{
+
+  if(over||gt<-300) return;
+
+  down[lane]=1;
+  flash[lane]=150;
+
+  let nearest=null;
+
+  for(const n of notes) {
+
+   if(n.s!==0||n.l!==lane) continue;
+
+   if(Math.abs(n.t-gt)>CONFIG.hitWindow) continue;
+
+   if(!nearest||Math.abs(n.t-gt)<Math.abs(nearest.t-gt)) {
+    nearest=n;
+   }
+  }
+
+  if(!nearest) {
+   combo=0;
+   say("Salah!","#fca5a5");
+   hurt(DIFFICULTY[diff].damage);
+   return;
+  }
+
+  const perfect=Math.abs(nearest.t-gt)<55;
+
+  score+=(perfect?300:150)+Math.min(combo,30)*10;
+
+  combo++;
+  best=Math.max(best,combo);
+  hits++;
+
+  hp=Math.min(100,hp+(perfect?3:2));
+
+  say(
+   perfect?"Perfect":"Good",
+   perfect?"#facc15":"#a5f3fc"
+  );
+
+  nearest.s=nearest.d?1:2;
+
+  if(nearest.pair) {
+
+   nearest.pairHit=true;
+
+   const mate=nearest.mate;
+
+   if(mate&&mate.s===2) {
+    score+=200;
+    say("Double!","#f9a8d4");
+   }
+  }
+ };
+
+ const release=lane=>{
+  down[lane]=0;
+ };
+
+ const keydown=e=>{
+
+  if(e.repeat) return;
+
+  const lane=KEYS.indexOf(e.key.toUpperCase());
+
+  if(lane>=0) {
+   e.preventDefault();
+   press(lane);
+  }
+ };
+
+ const keyup=e=>{
+
+  const lane=KEYS.indexOf(e.key.toUpperCase());
+
+  if(lane>=0) release(lane);
+ };
+
+ const pointerup=e=>{
+
+  if(pointer[e.pointerId]!==undefined) {
+   release(pointer[e.pointerId]);
+   delete pointer[e.pointerId];
+  }
+ };
+
+ overlay.addEventListener("pointerdown",e=>{
+
+  if(e.target.closest(".ghx")) return;
+
+  const board=Math.min(W*.96,620);
+  const laneWidth=board/4;
+
+  const left=W/2-2*laneWidth;
+
+  const lane=Math.min(
+   3,
+   Math.max(0,Math.floor((e.clientX-left)/laneWidth))
+  );
+
+  pointer[e.pointerId]=lane;
+  press(lane);
+
+ });
+
+ addEventListener("keydown",keydown);
+ addEventListener("keyup",keyup);
+ addEventListener("pointerup",pointerup);
+ addEventListener("pointercancel",pointerup);
+
+ /* CLEANUP */
+
+ function cleanup() {
+
+  dead=true;
+
+  cancelAnimationFrame(raf);
+
+  removeEventListener("resize",fit);
+  removeEventListener("keydown",keydown);
+  removeEventListener("keyup",keyup);
+  removeEventListener("pointerup",pointerup);
+  removeEventListener("pointercancel",pointerup);
+
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+
+  overlay.remove();
+
+  try {
+   if(document.fullscreenElement) {
+    document.exitFullscreen();
+   }
+  } catch(e) {}
+
+ }
+
+ activeCleanup=cleanup;
+
+ overlay.querySelector(".ghx").onclick=()=>{
+  cleanup();
+  activeCleanup=null;
+ };
+
+ /* GAME OVER / HASIL */
+
+ function finishGame(gameOver) {
+
+  if(over) return;
+
+  over=true;
+
+  audio.pause();
+  cancelAnimationFrame(raf);
+
+  const accuracy=total
+   ?Math.round(hits/total*100)
+   :0;
+
+  submitGuitarLeaderboard(player,score,song,diff,accuracy,best);
+
+  overlay.innerHTML=`
+
+   <div class="result">
+
+    <div class="result-card">
+
+     <h2>${gameOver?"GAME OVER":"LAGU SELESAI!"}</h2>
+
+     <p class="muted">${esc(song.t)}</p>
+
+     <div class="result-score">
+      ${Math.round(score)}
+     </div>
+
+     <p>Skor Akhir</p>
+
+     <br>
+
+     <p>Combo Terbaik: <b>${best}</b></p>
+
+     <p>Akurasi: <b>${accuracy}%</b></p>
+
+     <br>
+
+     <button id="retry">Main Lagi</button>
+
+     <button id="backMenu">Kembali</button>
+
+    </div>
+
+   </div>
+
+  `;
+
+  overlay.querySelector("#retry").onclick=()=>{
+   cleanup();
+   activeCleanup=null;
+   startGame(song,diff,player);
+  };
+
+  overlay.querySelector("#backMenu").onclick=()=>{
+   cleanup();
+   activeCleanup=null;
+  };
+
+ }
+
+ /* GAMBAR GAMEPLAY */
+
+ function draw() {
+
+  c.clearRect(0,0,W,H);
+
+  const board=Math.min(W*.96,620);
+  const LW=board/4;
+  const cx=W/2;
+
+  const hitY=H*.8;
+  const horizon=Math.max(100,H*.2);
+
+  const scaleAt=y=>
+   1/3.2+(1-1/3.2)*(y-horizon)/(hitY-horizon);
+
+  const yScale=s=>
+   horizon+(hitY-horizon)*(s-1/3.2)/(1-1/3.2);
+
+  const scaleTime=tau=>
+   1/(1+2.2*Math.max(-.25,tau));
+
+  const bottomScale=scaleAt(H);
+
+  /* BACKGROUND JALUR */
+
+  c.fillStyle="rgba(10,5,40,.6)";
+
+  c.beginPath();
+
+  c.moveTo(cx-2*LW/3.2,horizon);
+  c.lineTo(cx+2*LW/3.2,horizon);
+  c.lineTo(cx+2*LW*bottomScale,H);
+  c.lineTo(cx-2*LW*bottomScale,H);
+
+  c.fill();
+
+  /* EMPAT LANE */
+
+  for(let l=0;l<4;l++) {
+
+   c.fillStyle=down[l]||flash[l]>0
+    ?COLORS[l]+"55"
+    :(l%2?"rgba(255,255,255,.05)":"rgba(255,255,255,.1)");
+
+   c.beginPath();
+
+   c.moveTo(cx+(l-2)*LW/3.2,horizon);
+   c.lineTo(cx+(l-1)*LW/3.2,horizon);
+   c.lineTo(cx+(l-1)*LW*bottomScale,H);
+   c.lineTo(cx+(l-2)*LW*bottomScale,H);
+
+   c.fill();
+  }
+
+  /* GARIS PEMBATAS PERSPEKTIF */
+
+  c.strokeStyle="rgba(255,255,255,.35)";
+  c.lineWidth=1.5;
+
+  for(let l=0;l<=4;l++) {
+
+   c.beginPath();
+
+   c.moveTo(cx+(l-2)*LW/3.2,horizon);
+   c.lineTo(cx+(l-2)*LW*bottomScale,H);
+
+   c.stroke();
+  }
+
+  /* GARIS KETUKAN */
+
+  const beat=60000/(song.bpm||120);
+  const offset=2500+(song.off||0);
+
+  for(
+   let k=Math.ceil((gt-offset)/beat),i=0;
+   i<30;
+   k++,i++
+  ) {
+
+   const tau=(offset+k*beat-gt)/CONFIG.approachTime;
+
+   if(tau>1) break;
+
+   const s=scaleTime(tau);
+   const y=yScale(s);
+
+   c.strokeStyle="rgba(255,255,255,"+(.22*s+.04)+")";
+   c.lineWidth=1;
+
+   c.beginPath();
+   c.moveTo(cx-2*LW*s,y);
+   c.lineTo(cx+2*LW*s,y);
+   c.stroke();
+  }
+
+  /* TARGET LANE */
+
+  c.textAlign="center";
+
+  for(let l=0;l<4;l++) {
+
+   const x=cx+(l-1.5)*LW;
+
+   c.beginPath();
+
+   c.arc(x,hitY,LW*.36,0,Math.PI*2);
+
+   c.lineWidth=3;
+   c.strokeStyle=COLORS[l];
+
+   c.fillStyle=down[l]
+    ?COLORS[l]+"88"
+    :"rgba(255,255,255,.08)";
+
+   c.fill();
+   c.stroke();
+
+   c.fillStyle="rgba(255,255,255,.7)";
+   c.font="bold 16px sans-serif";
+
+   c.fillText(KEYS[l],x,hitY+LW*.68);
+  }
+
+  /* GAMBAR NOT */
+
+  for(const n of notes) {
+
+   if(n.s>=2) continue;
+
+   const noteTime=n.s===1?gt:n.t;
+
+   const tau=(noteTime-gt)/CONFIG.approachTime;
+
+   if(tau>1) continue;
+
+   const scale=scaleTime(tau);
+   const y=yScale(scale);
+
+   const x=cx+(n.l-1.5)*LW*scale;
+
+   /* HOLD NOTE */
+
+   if(n.d) {
+
+    const endScale=scaleTime(
+     Math.min(1,(n.t+n.d-gt)/CONFIG.approachTime)
+    );
+
+    const endY=yScale(endScale);
+
+    const endX=cx+(n.l-1.5)*LW*endScale;
+
+    const hw=LW*.26;
+
+    c.fillStyle=COLORS[n.l]+"aa";
+
+    c.beginPath();
+
+    c.moveTo(x-hw*scale,y);
+    c.lineTo(x+hw*scale,y);
+    c.lineTo(endX+hw*endScale,endY);
+    c.lineTo(endX-hw*endScale,endY);
+
+    c.fill();
+   }
+
+   /* DOUBLE NOTE */
+
+   if(
+    n.mate&&
+    n.l<n.mate.l&&
+    n.mate.s<2
+   ) {
+
+    c.strokeStyle="#fde047";
+    c.lineWidth=Math.max(2,6*scale);
+
+    c.beginPath();
+
+    c.moveTo(x,y);
+
+    c.lineTo(
+     cx+(n.mate.l-1.5)*LW*scale,
+     y
+    );
+
+    c.stroke();
+   }
+
+   /* BULATAN NOT */
+
+   const radius=LW*.34*scale;
+
+   c.beginPath();
+
+   c.fillStyle=COLORS[n.l];
+
+   c.arc(x,y,radius,0,Math.PI*2);
+
+   c.fill();
+
+   c.strokeStyle=n.pair?"#fde047":"#fff";
+
+   c.lineWidth=Math.max(1.5,(n.pair?5:3)*scale);
+
+   c.stroke();
+
+   /* EFEK CAHAYA */
+
+   c.beginPath();
+
+   c.fillStyle="rgba(255,255,255,.55)";
+
+   c.arc(x,y,radius*.42,0,Math.PI*2);
+
+   c.fill();
+  }
+
+  /* HITUNG MUNDUR */
+
+  if(gt<0&&!over) {
+
+   c.fillStyle="rgba(255,255,255,.9)";
+   c.font="bold 72px sans-serif";
+
+   c.fillText(
+    Math.ceil(-gt/1000),
+    cx,
+    H*.5
+   );
+  }
+
+  /* JUDGEMENT */
+
+  if(judge.a>0) {
+
+   c.globalAlpha=Math.min(1,judge.a/300);
+
+   c.fillStyle=judge.c;
+
+   c.font="bold "+Math.round(Math.min(W,520)*.085)+"px sans-serif";
+
+   c.fillText(judge.t,cx,H*.5);
+
+   c.globalAlpha=1;
+  }
+
+  /* UPDATE HUD */
+
+  hs.textContent=Math.round(score);
+
+  hc.textContent=combo>1?combo+" combo":"";
+
+  hpb.style.width=hp+"%";
+
+  hpb.classList.toggle("low",hp<30);
+ }
+
+ /* GAME LOOP */
+
+ function gameLoop() {
+
+  if(dead) return;
+
+  const now=performance.now();
+
+  const dt=Math.min(50,Math.max(0,now-last));
+
+  last=now;
+
+  if(!over) {
+
+   /* MULAI AUDIO */
+
+   if(!began&&gt>=0) {
+
+    began=true;
+
+    audio.play().catch(()=>{});
+   }
+
+   /* WAKTU MENGIKUTI AUDIO */
+
+   if(began&&!audio.paused&&audio.currentTime>0&&!audio.ended) {
+
+    gt=audio.currentTime*1000;
+
+   } else {
+
+    gt+=dt;
+   }
+
+   /* NOT TERLEWAT */
+
+   for(const n of notes) {
+
+    if(over) break;
+
+    if(n.s===0&&gt>n.t+CONFIG.hitWindow) {
+
+     n.s=3;
+     combo=0;
+
+     say("Miss","#fca5a5");
+
+     hurt(DIFFICULTY[diff].damage);
+
+    } else if(n.s===1) {
+
+     if(gt>=n.t+n.d) {
+
+      n.s=2;
+
+      score+=200;
+
+      say("Hold!","#86efac");
+
+     } else if(
+      !down[n.l]&&
+      gt<n.t+n.d-150
+     ) {
+
+      n.s=3;
+      combo=0;
+
+      say("Putus","#fca5a5");
+
+      hurt(DIFFICULTY[diff].damage);
+     }
+    }
+   }
+  }
+
+  flash=flash.map(f=>Math.max(0,f-dt));
+
+  judge.a-=dt;
+
+  draw();
+
+  /* LAGU SELESAI */
+
+  if(
+   !over&&
+   began&&
+   (
+    audio.ended||
+    (
+     Number.isFinite(audio.duration)&&
+     audio.duration>0&&
+     audio.currentTime>=audio.duration
+    )
+   )
+  ) {
+
+   finishGame(false);
+   return;
+  }
+
+  raf=requestAnimationFrame(gameLoop);
+ }
+
+ /* MEMUAT AUDIO */
+
+ function initialize() {
+
+  if(ready||dead) return;
+
+  ready=true;
+
+  const duration=Math.min(
+   audio.duration*1000,
+   300000
+  );
+
+  notes=chart(duration);
+
+  total=notes.length;
+
+  endTime=duration;
+
+  last=performance.now();
+
+  jd.textContent=DIFFICULTY[diff].label;
+
+  raf=requestAnimationFrame(gameLoop);
+ }
+
+ audio.addEventListener("loadedmetadata",initialize,{once:true});
+
+ audio.addEventListener("error",()=>{
+
+  if(!ready&&!dead) {
+
+   alert("File audio tidak ditemukan. Periksa lokasi MP3.");
+
+   cleanup();
+  }
+
+ },{once:true});
+
+ audio.load();
+
+ setTimeout(()=>{
+
+  if(!ready&&!dead) {
+
+   if(audio.readyState>=1) {
+    initialize();
+   } else {
+    alert("Audio belum berhasil dimuat.");
+    cleanup();
+   }
+  }
+
+ },10000);
+
+}
+
+/* JALANKAN MENU */
+
+renderSongs();
+
+</script>
+
+</body>
+</html>

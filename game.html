@@ -1,428 +1,824 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="id">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100c24">
+<title>Game - Visioner48</title>
 
-    <meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Game JKT48 - Visioner48</title>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <style>
-
 * {
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple: #7939d0;
+  --blue: #1765bb;
+  --border: rgba(180,145,255,.25);
+  --muted: #aaa5c4;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background:
-        linear-gradient(
-            135deg,
-            #000000,
-            #170000,
-            #000000
-        );
-    color: white;
-    min-height: 100vh;
+  font-family: Inter, sans-serif;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 120px;
+  background:
+    radial-gradient(ellipse at 5% 10%, #56208a70, transparent 40%),
+    radial-gradient(ellipse at 95% 35%, #0755a770, transparent 45%),
+    #080811;
 }
-
 
 /* HEADER */
 
-header {
-    text-align: center;
-    padding: 35px 20px 25px;
+.top-header {
+  width: 100%;
+  height: 108px;
+  background: rgba(15,11,34,.94);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 34px;
-    font-weight: bold;
-    color: #ff2222;
+.header-title h1 {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-header p {
-    margin-top: 10px;
-    color: #dddddd;
-    font-size: 15px;
+.header-title p {
+  color: #aaa5c4;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 5px;
 }
-
 
 /* CONTAINER */
 
 .container {
-    width: 92%;
-    max-width: 650px;
-    margin: auto;
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 28px;
 }
 
+/* INTRO */
 
-/* JUDUL */
-
-.judul {
-    text-align: center;
-    margin-bottom: 20px;
+.hero {
+  margin-bottom: 30px;
 }
 
-.judul h2 {
-    margin-bottom: 5px;
-    color: white;
+.hero h2 {
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 9px;
 }
 
-.judul p {
-    color: #cccccc;
-    margin-top: 0;
+.hero p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
 }
 
+/* SECTION */
 
-/* GRID GAME */
+.section-title {
+  font-size: 17px;
+  font-weight: 900;
+  margin-bottom: 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title span {
+  color: #b9a4ed;
+  font-size: 11px;
+}
+
+/* GAME GRID */
 
 .game-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-    gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
 }
-
-
-/* KARTU */
 
 .game-card {
-    text-decoration: none;
-    color: white;
-
-    background:
-        linear-gradient(
-            145deg,
-            #1a1a1a,
-            #050505
-        );
-
-    border: 1px solid #e00000;
-
-    border-radius: 18px;
-
-    padding: 25px 15px;
-
-    min-height: 170px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-
-    transition: 0.2s;
-
-    box-shadow:
-        0 0 10px rgba(255, 0, 0, 0.15);
+  position: relative;
+  padding: 16px;
+  min-width: 0;
+  min-height: 205px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background: linear-gradient(
+    135deg,
+    rgba(102,54,171,.28),
+    rgba(17,75,150,.24)
+  );
+  overflow: hidden;
+  transition: .25s;
+  cursor: pointer;
 }
-
-
-/* SAAT DITEKAN */
 
 .game-card:active {
-    transform: scale(0.97);
+  transform: scale(.98);
 }
 
-
-/* ICON */
-
-.icon {
-    font-size: 38px;
-    margin-bottom: 10px;
+.game-number {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 800;
+  color: #d0b7ff;
+  background: rgba(136,82,215,.35);
+  padding: 7px 10px;
+  border-radius: 20px;
+  margin-bottom: 17px;
 }
 
-
-/* JUDUL KARTU */
-
-.game-card h3 {
-    margin: 0 0 7px;
-    font-size: 18px;
-    color: #ff3333;
+.card-content h3 {
+  font-size: 15px;
+  font-weight: 900;
+  margin-bottom: 8px;
 }
 
+.card-content p {
+  color: #b8b5cd;
+  font-size: 10px;
+  line-height: 1.7;
+  min-height: 35px;
+}
 
-/* DESKRIPSI */
+.play-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 8px;
+  border-radius: 11px;
+  text-align: center;
+  background: linear-gradient(100deg,#7838ce,#1768bd);
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  border: none;
+}
 
-.game-card p {
-    margin: 0;
-    color: #bbbbbb;
+/* LEADERBOARD */
+
+.leaderboard-section {
+  margin-top: 38px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    135deg,
+    rgba(83,44,143,.27),
+    rgba(17,66,132,.22)
+  );
+}
+
+.leader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.leader-head h2 {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.leader-head p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.live-label {
+  white-space: nowrap;
+  color: #8fffc3;
+  font-size: 9px;
+  font-weight: 800;
+  background: #36ff9815;
+  border: 1px solid #36ff9840;
+  border-radius: 20px;
+  padding: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 13px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex-shrink: 0;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: #c4bfd8;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: linear-gradient(100deg,#7939d0,#236bc1);
+  color: white;
+  border-color: transparent;
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.podium-card {
+  text-align: center;
+  padding: 15px 5px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  min-width: 0;
+}
+
+.podium-card.first {
+  background: linear-gradient(145deg,#7250a3,#263c79);
+  border-color: #c0a1ff;
+  transform: translateY(-5px);
+}
+
+.medal {
+  font-size: 23px;
+  margin-bottom: 9px;
+}
+
+.podium-name {
+  font-size: 10px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podium-score {
+  color: #c9b2ff;
+  font-size: 9px;
+  margin-top: 8px;
+  font-weight: 800;
+}
+
+.rank-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 8px;
+  color: var(--muted);
+  font-size: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.rank-number {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255,255,255,.09);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.rank-player {
+  flex: 1;
+  min-width: 0;
+}
+
+.rank-player strong {
+  display: block;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-player small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.rank-score {
+  font-size: 11px;
+  font-weight: 900;
+  color: #c5a8ff;
+}
+
+.empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.error {
+  color: #ff9cba;
+  padding: 20px;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 35px 0;
+  color: #77758f;
+  font-size: 9px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:700px) {
+  .game-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .container {
+    padding-top: 40px;
+  }
+}
+
+@media(max-width:380px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .game-grid {
+    gap: 10px;
+  }
+
+  .game-card {
+    padding: 12px;
+  }
+
+  .card-content h3 {
     font-size: 13px;
-    line-height: 1.5;
+  }
+
+  .bottom-nav {
+    width: calc(100% - 45px);
+  }
 }
-
-
-/* QUIZ LEBAR */
-
-.game-wide {
-    grid-column: span 2;
-    min-height: 140px;
-}
-
-
-/* HOME */
-
-.home-button {
-    display: block;
-
-    width: fit-content;
-
-    margin: 30px auto 10px;
-
-    padding: 13px 20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            #e00000,
-            #800000
-        );
-
-    border: 1px solid #ff3333;
-
-    color: white;
-
-    text-decoration: none;
-
-    border-radius: 20px;
-
-    font-weight: bold;
-
-    transition: 0.2s;
-
-    box-shadow:
-        0 0 12px rgba(255, 0, 0, 0.25);
-}
-
-
-/* HOME HOVER */
-
-.home-button:hover {
-    transform: translateY(-3px);
-
-    background:
-        linear-gradient(
-            145deg,
-            #ff1111,
-            #a00000
-        );
-}
-
-
-/* HP KECIL */
-
-@media (max-width: 420px) {
-
-    .game-grid {
-        gap: 10px;
-    }
-
-    .game-card {
-        padding: 16px;
-        min-height: 140px;
-    }
-
-    .icon {
-        font-size: 32px;
-    }
-
-    .game-card h3 {
-        font-size: 16px;
-    }
-
-    .game-card p {
-        font-size: 12px;
-        color: #aaaaaa;
-    }
-
-}
-
 </style>
-
 </head>
-
 
 <body>
 
-
 <!-- HEADER -->
 
-<header>
-
-    <h1>
-        🎮 Game Visioner48
-    </h1>
-
-    <p>
-        Seberapa kenal kamu dengan JKT48?
-    </p>
-
+<header class="top-header">
+  <div class="header-title">
+    <h1>VISIONER48</h1>
+    <p>Game JKT48 & Hiburan</p>
+  </div>
 </header>
 
+<main class="container">
 
+  <section class="hero">
+    <h2>✦ GAME CENTER</h2>
+    <p>
+      Mainkan berbagai permainan seru bersama Visioner48.
+      Kumpulkan skor dan jadilah pemain terbaik!
+    </p>
+  </section>
 
-<div class="container">
+  <div class="section-title">
+    <h3>GAME TERSEDIA</h3>
+    <span>06 Games</span>
+  </div>
 
+  <section class="game-grid">
 
-    <!-- JUDUL -->
+    <article class="game-card" onclick="playGame('guitarhero.html')">
+      <span class="game-number">GAME 01</span>
+      <div class="card-content">
+        <h3>Guitar Hero</h3>
+        <p>Ikuti irama lagu dan tantang kemampuan rhythm-mu.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
 
-    <div class="judul">
+    <article class="game-card" onclick="playGame('card-matching.html')">
+      <span class="game-number">GAME 02</span>
+      <div class="card-content">
+        <h3>Card Marching</h3>
+        <p>Permainan marching dengan tantangan dan strategi.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
 
-        <h2>
-            Pilih Permainan
-        </h2>
+    <article class="game-card" onclick="playGame('gacha.html')">
+      <span class="game-number">GAME 03</span>
+      <div class="card-content">
+        <h3>Gacha</h3>
+        <p>Kumpulkan karakter dan kejutan member JKT48.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
 
-        <p>
-            Mainkan dan pecahkan rekor kamu!
-        </p>
+    <article class="game-card" onclick="playGame('puzzle.html')">
+      <span class="game-number">GAME 04</span>
+      <div class="card-content">
+        <h3>Fuzzle</h3>
+        <p>Uji logika dan kemampuanmu dalam permainan puzzle.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
 
+    <article class="game-card" onclick="playGame('tebaklagu.html')">
+      <span class="game-number">GAME 05</span>
+      <div class="card-content">
+        <h3>Tebak Lagu</h3>
+        <p>Tebak lagu JKT48 berdasarkan potongan musik.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
+
+    <article class="game-card" onclick="playGame('sorter.html')">
+      <span class="game-number">GAME 06</span>
+      <div class="card-content">
+        <h3>Oshi Sorter</h3>
+        <p>Urutkan member dan temukan oshi favoritmu.</p>
+        <div class="play-btn">Mainkan Game →</div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- LEADERBOARD -->
+
+  <section class="leaderboard-section">
+
+    <div class="leader-head">
+      <div>
+        <h2>🏆 Leaderboard</h2>
+        <p>Peringkat pemain dari setiap permainan.</p>
+      </div>
+      <div class="live-label">● LIVE RANKING</div>
     </div>
 
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-game="guitar">🎸 Guitar Hero</button>
+      <button class="tab" data-game="marching">🥁 Marching</button>
+      <button class="tab" data-game="gacha">🎁 Gacha</button>
+      <button class="tab" data-game="fuzzle">🧩 Fuzzle</button>
+      <button class="tab" data-game="tebaklagu">🎵 Tebak Lagu</button>
+      <button class="tab" data-game="oshi">💜 Oshi Sorter</button>
+    </div>
+
+    <div class="podium" id="podium"></div>
+
+    <div class="rank-heading">
+      <span>PLAYER RANKING</span>
+      <span>HIGH SCORE</span>
+    </div>
+
+    <div id="ranking">
+      <div class="empty">Menghubungkan ke leaderboard...</div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    © 2026 VISIONER48 · JKT48 FAN PROJECT
+  </footer>
+
+</main>
 
 
-    <!-- GAME -->
+<script>
 
-    <div class="game-grid">
+/* FIREBASE CONFIG */
 
+const firebaseConfig = {
+  apiKey: "ISI_API_KEY_FIREBASE",
+  authDomain: "visioner48-9b51e.firebaseapp.com",
+  databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "visioner48-9b51e",
+  storageBucket: "visioner48-9b51e.appspot.com",
+  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+  appId: "ISI_APP_ID"
+};
 
-        <!-- 1 -->
+firebase.initializeApp(firebaseConfig);
 
-        <a
-            href="tebakmember.html"
-            class="game-card"
-        >
+const db = firebase.database();
+const leaderboardRef = db.ref("visioner48_leaderboard");
 
-            <div class="icon">
-                🖼️
-            </div>
+const games = {
+  guitar: "Guitar Hero",
+  marching: "Card Marching",
+  gacha: "Gacha",
+  fuzzle: "Fuzzle",
+  tebaklagu: "Tebak Lagu",
+  oshi: "Oshi Sorter"
+};
 
-            <h3>
-                Tebak Member
-            </h3>
+let activeGame = "guitar";
+let allScores = [];
 
-            <p>
-                Tebak siapa member
-                dari foto yang muncul.
-            </p>
+function playGame(url) {
+  window.location.href = url;
+}
 
-        </a>
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
 
+function formatScore(score) {
+  return Number(score || 0).toLocaleString("id-ID");
+}
 
+/* LOAD FIREBASE */
 
-        <!-- 2 -->
+leaderboardRef.on("value", snapshot => {
 
-        <a
-            href="tebakjiko.html"
-            class="game-card"
-        >
+  allScores = [];
 
-            <div class="icon">
-                💬
-            </div>
+  snapshot.forEach(child => {
+    allScores.push({
+      id: child.key,
+      ...child.val()
+    });
+  });
 
-            <h3>
-                Tebak Jiko
-            </h3>
+  renderLeaderboard(activeGame);
 
-            <p>
-                Tebak member berdasarkan
-                Jiko mereka.
-            </p>
+}, error => {
 
-        </a>
+  document.getElementById("ranking").innerHTML =
+    '<div class="error">Gagal memuat leaderboard: ' +
+    escapeHTML(error.message) + '</div>';
 
+});
 
+/* FILTER SCORE */
 
-        <!-- 4 -->
+function getScores(game) {
+  return allScores
+    .filter(item => item.game === game)
+    .sort((a,b) => Number(b.score) - Number(a.score))
+    .slice(0,10);
+}
 
-        <a href="siapaaku.html" class="game-card">
-            
-                  <div class="icon">
-                👩
-            </div>
-    <h3>
-        Tebak tentang 48 Group</h3>
-    <p>tebak pertanyaan tentang JKT48, AKB48, dan sister group</p>
-</a>
+/* RENDER LEADERBOARD */
 
+function renderLeaderboard(game) {
 
-        <!-- 5 -->
+  activeGame = game;
 
-        <a
-            href="quiz.html"
-            class="game-card"
-        >
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.dataset.game === game
+    );
+  });
 
-            <div class="icon">
-                ⚡
-            </div>
+  const scores = getScores(game);
+  const podium = document.getElementById("podium");
+  const ranking = document.getElementById("ranking");
 
-            <h3>
-                Quiz JKT48
-            </h3>
+  const medals = ["🥇","🥈","🥉"];
 
-            <p>
-                Jawab pertanyaan,
-                dapatkan nilai,
-                dan pecahkan rekor!
-            </p>
+  podium.innerHTML = [1,0,2].map(position => {
 
-        </a>
-        
-                <!-- 5 -->
+    const player = scores[position];
 
-        <a
-            href="sorter.html"
-            class="game-card"
-        >
+    return `
+      <div class="podium-card ${position === 0 ? "first" : ""}">
+        <div class="medal">${medals[position]}</div>
 
-            <div class="icon">
-                🖇
-            </div>
+        <div class="podium-name">
+          ${player ? escapeHTML(player.name) : "---"}
+        </div>
 
-            <h3>
-                sorter JKT48
-            </h3>
+        <div class="podium-score">
+          ${player ? formatScore(player.score) + " pts" : "Belum ada skor"}
+        </div>
+      </div>
+    `;
 
-            <p>
-                Pilih oshi kesukaan mu
-               agar mendapatkan peringkat 
-              yang kamu inginkan
-              
-            </p>
+  }).join("");
 
-        </a>
+  if (!scores.length) {
 
+    ranking.innerHTML = `
+      <div class="empty">
+        <div style="font-size:30px;margin-bottom:12px">🎮</div>
+        Belum ada pemain di leaderboard ${games[game]}.
+        <br>Jadilah pemain pertama!
+      </div>
+    `;
 
+    return;
+  }
+
+  ranking.innerHTML = scores.map((player,index) => `
+    <div class="rank-row">
+
+      <div class="rank-number">${index + 1}</div>
+
+      <div class="rank-player">
+        <strong>${escapeHTML(player.name)}</strong>
+        <small>${games[game]}</small>
+      </div>
+
+      <div class="rank-score">
+        ${formatScore(player.score)} pts
+      </div>
 
     </div>
-    
-    
+  `).join("");
 
+}
 
+/* SWITCH GAME */
 
-    <!-- KEMBALI HOME -->
+document.getElementById("tabs").addEventListener("click", e => {
 
-    <a
-        href="index.html"
-        class="home-button"
-    >
-        🏠 Kembali ke Home
-    </a>
+  const tab = e.target.closest(".tab");
 
+  if (!tab) return;
 
-</div>
+  renderLeaderboard(tab.dataset.game);
 
+});
+
+/* SAVE SCORE - DIPANGGIL DARI GAMEPLAY */
+
+window.saveGameScore = async function(game,name,score,extra={}) {
+
+  if (!games[game]) {
+    throw new Error("Game tidak dikenal");
+  }
+
+  if (!name || !String(name).trim()) {
+    throw new Error("Nama pemain harus diisi");
+  }
+
+  score = Number(score);
+
+  if (!Number.isFinite(score) || score < 0) {
+    throw new Error("Skor tidak valid");
+  }
+
+  const record = {
+    name: String(name).trim().slice(0,30),
+    game: game,
+    score: score,
+    timestamp: firebase.database.ServerValue.TIMESTAMP
+  };
+
+  if (extra && typeof extra === "object") {
+
+    if (extra.song)
+      record.song = String(extra.song).slice(0,100);
+
+    if (extra.difficulty)
+      record.difficulty = String(extra.difficulty).slice(0,30);
+
+    if (Number.isFinite(Number(extra.accuracy)))
+      record.accuracy = Number(extra.accuracy);
+
+    if (Number.isFinite(Number(extra.maxCombo)))
+      record.maxCombo = Number(extra.maxCombo);
+
+  }
+
+  const result = await leaderboardRef.push(record);
+
+  return result.key;
+
+};
+
+renderLeaderboard("guitar");
+
+</script>
+ <!-- BOTTOM NAVIGATION VISIONER48 -->
+<nav class="bottom-nav">
+
+  <a href="index.html" class="nav-item" data-page="index.html">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+
+  <a href="member.html" class="nav-item" data-page="member.html">
+    <span class="nav-icon">♙</span>
+    <span>Member</span>
+  </a>
+
+  <a href="game.html" class="nav-item" data-page="game.html">
+    <span class="nav-icon">🎮</span>
+    <span>Game</span>
+  </a>
+
+  <a href="schedule.html" class="nav-item" data-page="schedule.html">
+    <span class="nav-icon">▦</span>
+    <span>Schedule</span>
+  </a>
+  
+    <a href="news.html" class="nav-item" data-page="news.html">
+    <span class="nav-icon">▤</span>
+    <span>News</span>
+  </a>
+
+</nav>
+
+<style>
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 4%;
+  width: 92%;
+  height: 72px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(35, 32, 85, 0.48);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(160, 150, 255, 0.25);
+  border-radius: 24px;
+  box-shadow: 0 8px 35px rgba(60, 90, 220, 0.2);
+  z-index: 9999;
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: rgba(210, 215, 255, 0.7);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.nav-icon {
+  font-size: 23px;
+}
+
+.nav-item.active {
+  color: #a99cff;
+  text-shadow: 0 0 14px rgba(130, 145, 255, 0.8);
+}
+
+body {
+  padding-bottom: 100px;
+}
 
 </body>
-
 </html>

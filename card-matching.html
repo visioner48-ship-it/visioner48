@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>Card Matching - Visioner48</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left,#54218c66,transparent 40%),
+        radial-gradient(circle at bottom right,#194eaa66,transparent 40%),
+        #090817;
+}
+
+.breadcrumb {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.breadcrumb a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.breadcrumb span {
+    color: white;
+    font-weight: bold;
+}
+
+.navbar {
+    margin: 10px 15px;
+    padding: 18px;
+    border: 1px solid #ffffff22;
+    border-radius: 16px;
+    background: #ffffff12;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #ad8aff;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+.heading {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+}
+
+.heading p {
+    color: #aaa;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.panel {
+    padding: 22px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.field {
+    margin-bottom: 22px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ffffff25;
+    background: #17142c;
+    color: white;
+    outline: none;
+}
+
+/* TOMBOL DIFFICULTY */
+
+.difficulty-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.difficulty-buttons button {
+    flex: 1;
+    padding: 14px 5px;
+    border: 1px solid #8b5cf6;
+    border-radius: 12px;
+    background: #171329;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.difficulty-buttons button.active {
+    background: linear-gradient(135deg,#8b5cf6,#ec4899);
+    border-color: transparent;
+    box-shadow: 0 0 15px #8b5cf655;
+    transform: translateY(-2px);
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    color: white;
+    font-weight: bold;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: linear-gradient(100deg,#8955df,#456edc);
+}
+
+.secondary-btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #ffffff15;
+    border: 1px solid #ffffff25;
+}
+
+.game-area {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 9px;
+    margin-bottom: 17px;
+}
+
+.stat {
+    text-align: center;
+    padding: 13px 5px;
+    background: #ffffff10;
+    border: 1px solid #ffffff20;
+    border-radius: 13px;
+}
+
+.stat small {
+    display: block;
+    color: #aaa;
+    font-size: 9px;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    font-size: 18px;
+}
+
+.progress-wrap {
+    height: 7px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#a56aff,#559cff);
+    transition: .3s;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+}
+
+.memory-card {
+    aspect-ratio: 3/4;
+    position: relative;
+    border-radius: 13px;
+    overflow: hidden;
+    background: linear-gradient(145deg,#8656ff,#3155a5);
+    border: 2px solid #ffffff25;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.memory-card::before {
+    content: "V48";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: 900;
+    color: #ffffffbb;
+}
+
+.memory-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.memory-card.flipped img,
+.memory-card.matched img {
+    display: block;
+}
+
+.memory-card.flipped::before,
+.memory-card.matched::before {
+    display: none;
+}
+
+.memory-card.matched {
+    border-color: #63e6a1;
+    opacity: .7;
+    pointer-events: none;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.game-actions button {
+    flex: 1;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.result h2 {
+    color: #c5a8ff;
+    margin-bottom: 15px;
+}
+
+.result p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+@media(max-width:500px) {
+    .game-grid {
+        gap: 7px;
+    }
+
+    .stats {
+        gap: 5px;
+    }
+
+    .stat strong {
+        font-size: 15px;
+    }
+
+    .memory-card {
+        border-radius: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="breadcrumb">
+    <a href="index.html">Home</a> /
+    <a href="game.html">Game</a> /
+    <span>Card Matching</span>
+</div>
+
+<nav class="navbar">
+    <div class="logo">VISIONER<span>48</span></div>
+    <div style="font-size:11px;color:#c9c6df">
+        CARD MATCHING
+    </div>
+</nav>
+
+<main class="container">
+
+<header class="heading">
+    <h1>Card Matching</h1>
+    <p>Temukan pasangan kartu member JKT48!</p>
+</header>
+
+<!-- MENU AWAL -->
+
+<section class="panel setup" id="setup">
+
+    <div class="field">
+        <label>Nama Pemain</label>
+        <input
+            id="playerName"
+            maxlength="20"
+            placeholder="Masukkan nama kamu"
+        >
+    </div>
+
+    <div class="field">
+        <label>Tingkat Kesulitan</label>
+
+        <div class="difficulty-buttons">
+            <button
+                type="button"
+                class="active"
+                onclick="setDifficulty('easy',this)"
+            >EASY</button>
+
+            <button
+                type="button"
+                onclick="setDifficulty('medium',this)"
+            >MEDIUM</button>
+
+            <button
+                type="button"
+                onclick="setDifficulty('hard',this)"
+            >HARD</button>
+        </div>
+    </div>
+
+    <button class="primary-btn" onclick="startGame()">
+        MULAI BERMAIN
+    </button>
+
+</section>
+
+<!-- AREA GAME -->
+
+<section class="game-area" id="gameArea">
+
+    <div class="stats">
+
+        <div class="stat">
+            <small>SKOR</small>
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>WAKTU</small>
+            <strong id="timer">00:00</strong>
+        </div>
+
+        <div class="stat">
+            <small>LANGKAH</small>
+            <strong id="moves">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>PASANGAN</small>
+            <strong id="pairs">0/4</strong>
+        </div>
+
+    </div>
+
+    <div class="progress-wrap">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+
+    <div class="result" id="result">
+        <h2>GAME SELESAI!</h2>
+        <p id="resultText"></p>
+
+    <div class="game-actions">
+        <button class="secondary-btn" onclick="backToMenu()">
+            Keluar
+        </button>
+
+        <button class="secondary-btn" onclick="restartGame()">
+            Ulangi
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+// ======================================
+// FIREBASE CONFIG
+// ======================================
+
+const firebaseConfig = {
+    apiKey: "ISI_API_KEY_FIREBASE",
+    authDomain: "visioner48-9b51e.firebaseapp.com",
+    databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "visioner48-9b51e",
+    storageBucket: "visioner48-9b51e.appspot.com",
+    messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+    appId: "ISI_APP_ID"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+const db = firebase.database();
+
+
+// ======================================
+// DATA 58 MEMBER
+// ======================================
+
+const MEMBERS = Array.from({length:58},(_,i)=>({
+    id: i+1,
+    image: `images/members/member${i+1}.jpg`
+}));
+
+
+// ======================================
+// GAME VARIABLES
+// ======================================
+
+const POINT_PER_MATCH = 5;
+
+let currentPlayer = "";
+let currentDifficulty = "easy";
+
+let score = 0;
+let seconds = 0;
+let moves = 0;
+let matchedPairs = 0;
+let totalPairs = 4;
+
+let firstCard = null;
+let secondCard = null;
+
+let lockBoard = false;
+let gameFinished = false;
+let timerInterval = null;
+
+
+// ======================================
+// PILIH KESULITAN
+// ======================================
+
+function setDifficulty(level, button) {
+
+    currentDifficulty = level;
+
+    document.querySelectorAll(".difficulty-buttons button")
+        .forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+    button.classList.add("active");
+}
+
+
+// ======================================
+// RANDOM MEMBER
+// ======================================
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - .5);
+}
+
+
+// ======================================
+// FORMAT WAKTU
+// ======================================
+
+function formatTime(time) {
+
+    const min = Math.floor(time / 60);
+    const sec = time % 60;
+
+    return String(min).padStart(2,"0") + ":" +
+           String(sec).padStart(2,"0");
+}
+
+
+// ======================================
+// MULAI GAME
+// ======================================
+
+function startGame() {
+
+    const name = document.getElementById("playerName")
+        .value.trim();
+
+    if (!name) {
+        alert("Masukkan nama pemain terlebih dahulu!");
+        return;
+    }
+
+    currentPlayer = name;
+
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("gameArea").style.display = "block";
+
+    restartGame();
+}
+
+
+// ======================================
+// RESTART GAME
+// ======================================
+
+function restartGame() {
+
+    clearInterval(timerInterval);
+
+    score = 0;
+    seconds = 0;
+    moves = 0;
+    matchedPairs = 0;
+
+    firstCard = null;
+    secondCard = null;
+
+    lockBoard = false;
+    gameFinished = false;
+
+    const cardCount = {
+        easy: 8,
+        medium: 16,
+        hard: 24
+    };
+
+    const totalCards = cardCount[currentDifficulty];
+
+    totalPairs = totalCards / 2;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("timer").textContent = "00:00";
+    document.getElementById("moves").textContent = moves;
+
+    document.getElementById("pairs").textContent =
+        "0/" + totalPairs;
+
+    document.getElementById("progress").style.width = "0%";
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("gameGrid").style.display = "grid";
+
+    document.querySelector(".game-actions").style.display = "flex";
+
+    createCards(totalPairs);
+
+    startTimer();
+}
+
+
+// ======================================
+// BUAT KARTU
+// ======================================
+
+function createCards(total) {
+
+    const selected = shuffle(MEMBERS).slice(0,total);
+
+    let cards = [];
+
+    selected.forEach(member => {
+
+        cards.push({
+            pairId: member.id,
+            image: member.image
+        });
+
+        cards.push({
+            pairId: member.id,
+            image: member.image
+        });
+
+    });
+
+    cards = shuffle(cards);
+
+    const grid = document.getElementById("gameGrid");
+
+    grid.innerHTML = "";
+
+    cards.forEach(card => {
+
+        const element = document.createElement("div");
+
+        element.className = "memory-card";
+
+        const img = document.createElement("img");
+
+        img.src = card.image;
+        img.alt = "Member JKT48";
+        img.loading = "lazy";
+
+        element.appendChild(img);
+
+        element.addEventListener("click",() => {
+            flipCard(element,card);
+        });
+
+        grid.appendChild(element);
+
+    });
+
+}
+
+
+// ======================================
+// BUKA KARTU
+// ======================================
+
+function flipCard(element,card) {
+
+    if (
+        lockBoard ||
+        gameFinished ||
+        element.classList.contains("flipped") ||
+        element.classList.contains("matched")
+    ) return;
+
+    element.classList.add("flipped");
+
+    if (!firstCard) {
+
+        firstCard = {
+            element: element,
+            card: card
+        };
+
+        return;
+    }
+
+    secondCard = {
+        element: element,
+        card: card
+    };
+
+    moves++;
+
+    document.getElementById("moves").textContent = moves;
+
+    checkMatch();
+}
+
+
+// ======================================
+// CEK PASANGAN
+// ======================================
+
+function checkMatch() {
+
+    if (
+        firstCard.card.pairId === secondCard.card.pairId
+    ) {
+
+        firstCard.element.classList.add("matched");
+        secondCard.element.classList.add("matched");
+
+        score += POINT_PER_MATCH;
+        matchedPairs++;
+
+        resetTurn();
+
+        updateStats();
+
+        if (matchedPairs === totalPairs) {
+            finishGame();
+        }
+
+    } else {
+
+        lockBoard = true;
+
+        setTimeout(() => {
+
+            firstCard.element.classList.remove("flipped");
+            secondCard.element.classList.remove("flipped");
+
+            resetTurn();
+
+        },850);
+
+    }
+}
+
+
+// ======================================
+// RESET GILIRAN
+// ======================================
+
+function resetTurn() {
+
+    firstCard = null;
+    secondCard = null;
+
+    lockBoard = false;
+}
+
+
+// ======================================
+// UPDATE STATISTIK
+// ======================================
+
+function updateStats() {
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("pairs").textContent =
+        matchedPairs + "/" + totalPairs;
+
+    document.getElementById("progress").style.width =
+        (matchedPairs / totalPairs * 100) + "%";
+}
+
+
+// ======================================
+// TIMER
+// ======================================
+
+function startTimer() {
+
+    timerInterval = setInterval(() => {
+
+        if (gameFinished) return;
+
+        seconds++;
+
+        document.getElementById("timer").textContent =
+            formatTime(seconds);
+
+    },1000);
+
+}
+
+
+// ======================================
+// SIMPAN LEADERBOARD
+// ======================================
+
+async function saveLeaderboard() {
+
+    const data = {
+
+        name: currentPlayer,
+
+        game: "marching",
+
+        score: score,
+
+        difficulty: currentDifficulty,
+
+        time: formatTime(seconds),
+
+        moves: moves,
+
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+
+    };
+
+    return db.ref("visioner48_leaderboard").push(data);
+}
+
+
+// ======================================
+// GAME SELESAI
+// ======================================
+
+async function finishGame() {
+
+    if (gameFinished) return;
+
+    gameFinished = true;
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    document.getElementById("gameGrid").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.querySelector(".game-actions").style.display = "none";
+
+    document.getElementById("resultText").textContent =
+        currentPlayer +
+        ", kamu mendapatkan " + score +
+        " poin dalam waktu " + formatTime(seconds) +
+        " dengan " + moves + " langkah.";
+
+    try {
+
+        await saveLeaderboard();
+
+    } catch(error) {
+
+        console.error("Gagal menyimpan skor:",error);
+
+        alert("Skor gagal disimpan. Periksa koneksi dan Firebase Rules.");
+
+    }
+
+}
+
+
+// ======================================
+// KEMBALI KE MENU
+// ======================================
+
+function backToMenu() {
+
+    clearInterval(timerInterval);
+
+    window.location.href = "game.html";
+
+}
+
+</script>
+
+</body>
+</html>

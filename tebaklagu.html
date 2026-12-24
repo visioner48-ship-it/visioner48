@@ -1,0 +1,1105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visioner48 - Tebak Lagu</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;color:white;
+ background:
+ radial-gradient(ellipse at 15% 10%,#5424a9 0%,transparent 40%),
+ radial-gradient(ellipse at 85% 25%,#0759a8 0%,transparent 40%),
+ linear-gradient(135deg,#050510,#090d20 55%,#100820);
+}
+header{
+ padding:18px;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+ background:rgba(10,10,30,.55);
+ border-bottom:1px solid #ffffff20;
+ backdrop-filter:blur(18px);
+}
+header a{color:#c7b7ff;text-decoration:none;font-weight:bold}
+.logo{font-weight:900;letter-spacing:2px}
+.game-breadcrumb{display:flex;gap:8px;align-items:center;font-size:13px}
+.game-breadcrumb span{color:#aaa}
+.game-breadcrumb .current{color:white}
+.container{max-width:760px;margin:auto;padding:20px}
+.card{
+ background:#ffffff12;border:1px solid #ffffff29;
+ border-radius:22px;padding:22px;margin-bottom:18px;
+ backdrop-filter:blur(22px);
+ box-shadow:0 12px 40px #0005,inset 0 1px #ffffff15;
+}
+h2{margin-top:0}
+.subtitle{color:#b9bad6;line-height:1.5}
+input{
+ width:100%;padding:15px;border-radius:13px;
+ border:1px solid #a08cff55;background:#050819aa;
+ color:white;outline:none;margin:9px 0 15px;font-size:15px;
+}
+input:focus{border-color:#8d72ff;box-shadow:0 0 15px #704cff55}
+input:disabled{opacity:.65}
+button{
+ border:1px solid #ffffff25;padding:14px;border-radius:13px;
+ background:linear-gradient(120deg,#713be8,#167de8);
+ color:white;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{width:100%;box-shadow:0 5px 22px #542bca55}
+.difficulty{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:12px 0 18px;
+}
+.difficulty button{background:#ffffff14}
+.difficulty button.active{
+ background:linear-gradient(120deg,#743de9,#087de9);
+ box-shadow:0 0 18px #704cff77;
+}
+.hidden{display:none!important}
+#timer{
+ font-size:58px;font-weight:900;text-align:center;
+ margin:15px;color:#a9a0ff;text-shadow:0 0 25px #754aff;
+}
+#status{text-align:center;color:#c4c5e7;min-height:22px;line-height:1.5}
+.music-icon{
+ width:100px;height:100px;border-radius:28px;margin:20px auto;
+ display:flex;align-items:center;justify-content:center;font-size:42px;
+ background:linear-gradient(135deg,#783fe8,#087de9);
+ box-shadow:0 0 35px #6438e977;
+}
+.answer-row{display:flex;gap:9px}
+.answer-row input{flex:1;min-width:0}
+.answer-row button{white-space:nowrap}
+#result{text-align:center;font-size:20px;font-weight:bold;margin:15px 0}
+.stats{display:flex;justify-content:space-between;color:#c8c6e8}
+.small{font-size:13px;color:#a9a9c5}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #ffffff18}
+th{color:#a99aff}
+@media(max-width:480px){
+ .container{padding:13px}
+ .card{padding:17px}
+ .answer-row{flex-direction:column}
+ .answer-row button{width:100%}
+ .difficulty{gap:6px}
+ .difficulty button{padding:11px 5px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="game-breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="game.html">Game</a>
+  <span>/</span>
+  <span class="current">Tebak Lagu</span>
+ </div>
+ <div class="logo">VISIONER48</div>
+</header>
+
+<div class="container">
+
+ <div class="card" id="menu">
+  <h2>🎵 TEBAK LAGU</h2>
+  <p class="subtitle">Dengarkan potongan lagu dan tebak judulnya sebelum waktu habis!</p>
+
+  <label>Nama pemain</label>
+  <input id="playerName" maxlength="20" placeholder="Masukkan nama kamu">
+
+  <h3>Pilih tingkat kesulitan</h3>
+
+  <div class="difficulty">
+   <button class="active" onclick="chooseLevel('easy',this)">
+    EASY<br><small>7 DETIK</small>
+   </button>
+   <button onclick="chooseLevel('medium',this)">
+    MEDIUM<br><small>5 DETIK</small>
+   </button>
+   <button onclick="chooseLevel('hard',this)">
+    HARD<br><small>3 DETIK</small>
+   </button>
+  </div>
+
+  <button class="primary" onclick="startGame()">MULAI GAME</button>
+ </div>
+
+ <div class="card hidden" id="game">
+
+  <div class="stats">
+   <span id="levelLabel">EASY</span>
+   <span id="questionCount">SOAL 1 / 5</span>
+  </div>
+
+  <div class="music-icon">♫</div>
+
+  <h3 id="questionText" style="text-align:center">Pertanyaan lagu</h3>
+
+  <div id="timer">7</div>
+
+  <p id="status">Tekan tombol putar untuk mendengarkan lagu.</p>
+
+  <p class="small" id="attemptInfo" style="text-align:center">
+   Kesempatan menjawab: 3 kali
+  </p>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <button class="primary" id="playBtn" onclick="playClip()">
+   ▶ PUTAR POTONGAN LAGU
+  </button>
+
+  <h3>Ketik jawaban:</h3>
+
+  <div class="answer-row">
+   <input id="answerInput" placeholder="Masukkan judul lagu..." autocomplete="off">
+   <button id="answerBtn" onclick="checkAnswer()" disabled>KIRIM</button>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="stats">
+   <span>SKOR</span>
+   <strong id="score">0</strong>
+  </div>
+
+  <button class="primary hidden" id="backBtn" onclick="backToMenu()">
+   KEMBALI KE MENU
+  </button>
+
+ </div>
+
+ <div class="card">
+  <h2>🏆 LEADERBOARD</h2>
+  <p class="small">10 pemain dengan skor tertinggi di level HARD</p>
+
+  <table>
+   <thead>
+    <tr><th>#</th><th>Nama</th><th>Skor</th></tr>
+   </thead>
+   <tbody id="leaderboard">
+    <tr><td colspan="3">Memuat leaderboard...</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+</div>
+
+<script>
+
+// ======================================
+// FIREBASE
+// ======================================
+
+const firebaseConfig = {
+ apiKey: "ISI_API_KEY_FIREBASE",
+ authDomain: "visioner48-9b51e.firebaseapp.com",
+ databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "visioner48-9b51e",
+ storageBucket: "visioner48-9b51e.appspot.com",
+ messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+ appId: "ISI_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+
+// ======================================
+// DAFTAR LAGU
+// ======================================
+
+const MAX_SONGS = 100;
+
+const songList = [
+
+ {
+  question:"Lagu apakah yang sedang diputar?",
+  answer:"ayo Senyumlah",
+  file:"music/ayo senyumlah.mp3"
+ },
+
+ {
+  question:"Tebak judul lagu JKT48 ini!",
+  answer:"Bird",
+  file:"music/bird.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Bagai Cinta Pertama",
+  file:"music/Bagai Cinta Pertama.mp3"
+ },
+
+ {
+  question:"Tebak judul lagu berikut!",
+  answer:"Onyx",
+  file:"music/Onyx.mp3"
+ },
+
+ {
+  question:"Tebak judul lagu JKT48 ini!",
+  answer:"River",
+  file:"music/river.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Sahabat Atau Cinta",
+  file:"music/sacin.mp3"
+ },
+
+ {
+  question:"Tebak judul lagu berikut!",
+  answer:"Dai Dai Dai",
+  file:"music/dai dai dai.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Jiwaru Days",
+  file:"music/Jiwaru Days.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Andai 'Ku Bukan Idola",
+  file:"music/akbi.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Dekat Namun Jauh",
+  file:"music/Dekat Namun Jauh.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Raja Hati",
+  file:"music/rajahati.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"Tolong Ingatlah",
+  file:"music/Tolong Ingatlah.mp3"
+ },
+
+ {
+  question:"Apa judul lagu yang sedang kamu dengarkan?",
+  answer:"#KuSangatSuka",
+  file:"music/suka.mp3"
+ }
+
+];
+
+
+// ======================================
+// PENGATURAN
+// ======================================
+
+const clipDurations = {
+ easy:7,
+ medium:5,
+ hard:3
+};
+
+const rewards = {
+ easy:90,
+ medium:100,
+ hard:200
+};
+
+const answerDuration = 10;
+
+let difficulty = "easy";
+let player = "";
+let score = 0;
+let questionNumber = 0;
+let questionSongs = [];
+let currentSong = null;
+let attempts = 3;
+let phase = "idle";
+
+let timerInterval = null;
+let clipTimeout = null;
+let nextTimeout = null;
+
+let timeLeft = 0;
+let gameToken = 0;
+let scoreSaved = false;
+let clipStartAt = 0;
+
+const audio = document.getElementById("audio");
+
+const $ = id => document.getElementById(id);
+
+
+// ======================================
+// TIMER
+// ======================================
+
+function clearGameTimers(){
+ clearInterval(timerInterval);
+ clearTimeout(clipTimeout);
+ clearTimeout(nextTimeout);
+
+ timerInterval = null;
+ clipTimeout = null;
+ nextTimeout = null;
+}
+
+
+// ======================================
+// PILIH LEVEL
+// ======================================
+
+function chooseLevel(level,button){
+
+ difficulty = level;
+
+ document.querySelectorAll(".difficulty button")
+ .forEach(btn=>btn.classList.remove("active"));
+
+ button.classList.add("active");
+}
+
+
+// ======================================
+// ACAK LAGU
+// ======================================
+
+function shuffle(array){
+
+ const result = [...array];
+
+ for(let i=result.length-1;i>0;i--){
+
+  const j = Math.floor(Math.random()*(i+1));
+
+  [result[i],result[j]] = [result[j],result[i]];
+
+ }
+
+ return result;
+}
+
+
+// ======================================
+// MULAI GAME
+// ======================================
+
+function startGame(){
+
+ player = $("playerName").value.trim();
+
+ if(!player){
+  alert("Masukkan nama pemain terlebih dahulu!");
+  $("playerName").focus();
+  return;
+ }
+
+ if(songList.length < 5){
+  alert("Minimal harus tersedia 5 lagu!");
+  return;
+ }
+
+ if(songList.length > MAX_SONGS){
+  alert("Maksimal 100 lagu!");
+  return;
+ }
+
+ gameToken++;
+ score = 0;
+ questionNumber = 0;
+ questionSongs = shuffle(songList).slice(0,5);
+ scoreSaved = false;
+
+ $("menu").classList.add("hidden");
+ $("game").classList.remove("hidden");
+
+ $("levelLabel").textContent = difficulty.toUpperCase();
+ $("score").textContent = "0";
+ $("backBtn").classList.add("hidden");
+
+ showQuestion();
+}
+
+
+// ======================================
+// TAMPILKAN SOAL
+// ======================================
+
+function showQuestion(){
+
+ clearGameTimers();
+
+ audio.pause();
+ audio.onended = null;
+ audio.onerror = null;
+ audio.removeAttribute("src");
+ audio.load();
+
+ if(questionNumber >= 5){
+  finishGame();
+  return;
+ }
+
+ currentSong = questionSongs[questionNumber];
+
+ attempts = 3;
+ phase = "idle";
+ clipStartAt = 0;
+
+ $("questionCount").textContent =
+  "SOAL "+(questionNumber+1)+" / 5";
+
+ $("questionText").textContent = currentSong.question;
+
+ $("timer").textContent = clipDurations[difficulty];
+
+ $("status").textContent =
+  "Tekan tombol putar untuk mendengarkan lagu.";
+
+ $("attemptInfo").textContent =
+  "Kesempatan menjawab: 3 kali";
+
+ $("result").textContent = "";
+
+ $("answerInput").value = "";
+ $("answerInput").disabled = false;
+
+ $("answerBtn").disabled = true;
+
+ $("playBtn").disabled = false;
+ $("playBtn").classList.remove("hidden");
+ $("playBtn").textContent = "▶ PUTAR POTONGAN LAGU";
+
+ $("backBtn").classList.add("hidden");
+
+ $("answerInput").classList.remove("hidden");
+ $("answerBtn").classList.remove("hidden");
+
+ audio.src = currentSong.file;
+ audio.load();
+
+}
+
+
+// ======================================
+// TUNGGU AUDIO SIAP
+// ======================================
+
+function waitForAudio(){
+
+ return new Promise((resolve,reject)=>{
+
+  if(audio.readyState >= 1 && Number.isFinite(audio.duration)){
+   resolve();
+   return;
+  }
+
+  const success = ()=>{
+   cleanup();
+   resolve();
+  };
+
+  const failure = ()=>{
+   cleanup();
+   reject(new Error("Audio gagal dimuat"));
+  };
+
+  const cleanup = ()=>{
+   audio.removeEventListener("loadedmetadata",success);
+   audio.removeEventListener("error",failure);
+  };
+
+  audio.addEventListener("loadedmetadata",success);
+  audio.addEventListener("error",failure);
+
+ });
+
+}
+
+
+// ======================================
+// TUNGGU POSISI AUDIO
+// ======================================
+
+function seekAudio(position){
+
+ return new Promise(resolve=>{
+
+  if(Math.abs(audio.currentTime-position)<0.1){
+   resolve();
+   return;
+  }
+
+  const done = ()=>{
+   audio.removeEventListener("seeked",done);
+   resolve();
+  };
+
+  audio.addEventListener("seeked",done,{once:true});
+
+  audio.currentTime = position;
+
+  setTimeout(()=>{
+   audio.removeEventListener("seeked",done);
+   resolve();
+  },1200);
+
+ });
+
+}
+
+
+// ======================================
+// PUTAR POTONGAN PERTAMA
+// ======================================
+
+async function playClip(){
+
+ if(phase !== "idle") return;
+
+ phase = "loading";
+
+ const thisGame = gameToken;
+
+ $("playBtn").disabled = true;
+ $("status").textContent = "Menyiapkan lagu...";
+
+ try{
+
+  await waitForAudio();
+
+  if(thisGame !== gameToken) return;
+
+  const duration = clipDurations[difficulty];
+  const songDuration = audio.duration;
+
+  const maxStart = Math.max(0,songDuration-duration);
+
+  const minStart = Math.min(30,maxStart);
+  const maxRandom = Math.min(120,maxStart);
+
+  clipStartAt = maxRandom > minStart
+   ? minStart + Math.random()*(maxRandom-minStart)
+   : 0;
+
+  await playSnippet("first",thisGame);
+
+ }catch(error){
+
+  console.error(error);
+
+  phase = "idle";
+  $("playBtn").disabled = false;
+
+  $("status").textContent =
+   "Lagu gagal diputar. Periksa nama dan lokasi file musik.";
+
+ }
+
+}
+
+
+// ======================================
+// PUTAR POTONGAN LAGU
+// mode: first / retry / answer
+// ======================================
+
+async function playSnippet(mode,thisGame){
+
+ if(thisGame !== gameToken) return;
+
+ clearTimeout(clipTimeout);
+
+ audio.pause();
+
+ phase = mode === "answer" ? "revealed" :
+         mode === "retry" ? "replay" : "clip";
+
+ await seekAudio(clipStartAt);
+
+ if(thisGame !== gameToken) return;
+
+ const duration = clipDurations[difficulty];
+
+ try{
+
+  await audio.play();
+
+ }catch(error){
+
+  console.error(error);
+
+  if(mode === "answer"){
+   nextTimeout = setTimeout(nextQuestion,1200);
+  }else{
+   phase = "idle";
+   $("playBtn").disabled = false;
+   $("status").textContent = "Lagu gagal diputar. Coba tekan tombol putar lagi.";
+  }
+
+  return;
+
+ }
+
+ if(thisGame !== gameToken) return;
+
+ if(mode === "first"){
+
+  $("status").textContent = "Dengarkan baik-baik!";
+  $("playBtn").textContent = "♫ LAGU SEDANG DIPUTAR";
+
+ }else if(mode === "retry"){
+
+  $("status").textContent = "Memutar ulang potongan lagu...";
+
+ }else{
+
+  $("status").textContent =
+   "Jawaban: "+currentSong.answer+". Memutar cuplikan sebentar...";
+
+ }
+
+ $("timer").textContent = duration;
+
+ clipTimeout = setTimeout(()=>{
+
+  if(thisGame !== gameToken) return;
+
+  audio.pause();
+
+  if(mode === "answer"){
+
+   nextQuestion();
+
+  }else{
+
+   startAnswerTimer();
+
+  }
+
+ },duration*1000);
+
+}
+
+
+// ======================================
+// TIMER JAWABAN
+// ======================================
+
+function startAnswerTimer(){
+
+ clearInterval(timerInterval);
+
+ if(phase !== "clip" && phase !== "replay") return;
+
+ phase = "answer";
+ timeLeft = answerDuration;
+
+ $("status").textContent =
+  "Potongan selesai! Kamu punya 10 detik untuk menjawab.";
+
+ $("timer").textContent = timeLeft;
+
+ $("answerInput").disabled = false;
+ $("answerBtn").disabled = false;
+
+ $("answerInput").focus();
+
+ timerInterval = setInterval(()=>{
+
+  if(phase !== "answer"){
+   clearInterval(timerInterval);
+   return;
+  }
+
+  timeLeft--;
+
+  $("timer").textContent = timeLeft;
+
+  if(timeLeft <= 0){
+
+   clearInterval(timerInterval);
+
+   revealAnswer("Waktu menjawab habis!");
+
+  }
+
+ },1000);
+
+}
+
+
+// ======================================
+// NORMALISASI JAWABAN
+// ======================================
+
+function normalizeAnswer(value){
+
+ return value
+  .trim()
+  .toLowerCase()
+  .replace(/[’‘]/g,"'")
+  .replace(/[^a-z0-9#' ]/g,"")
+  .replace(/\s+/g," ");
+
+}
+
+
+// ======================================
+// CEK JAWABAN
+// ======================================
+
+function checkAnswer(){
+
+ if(phase !== "answer") return;
+
+ const answer = $("answerInput").value.trim();
+
+ if(!answer){
+  $("status").textContent = "Ketik jawaban terlebih dahulu!";
+  $("answerInput").focus();
+  return;
+ }
+
+ if(normalizeAnswer(answer) === normalizeAnswer(currentSong.answer)){
+
+  clearGameTimers();
+
+  audio.pause();
+
+  phase = "correct";
+
+  score += rewards[difficulty];
+
+  $("score").textContent = score;
+
+  $("result").textContent =
+   "BENAR! +"+rewards[difficulty]+" POIN";
+
+  $("result").style.color = "#72e6bd";
+
+  $("status").textContent = "Jawaban kamu benar!";
+
+  $("attemptInfo").textContent = "Jawaban benar.";
+
+  $("answerInput").disabled = true;
+  $("answerBtn").disabled = true;
+
+  $("playBtn").classList.add("hidden");
+
+  nextTimeout = setTimeout(nextQuestion,1500);
+
+  return;
+ }
+
+ // JAWABAN SALAH
+ attempts--;
+
+ $("attemptInfo").textContent =
+  "Kesempatan menjawab: "+attempts+" kali";
+
+ $("answerInput").value = "";
+
+ if(attempts > 0){
+
+  $("result").textContent = "SALAH! Coba lagi.";
+  $("result").style.color = "#ffca7a";
+
+  $("status").textContent =
+   "Jawaban salah! Potongan lagu akan diputar ulang.";
+
+  $("answerInput").disabled = false;
+  $("answerBtn").disabled = true;
+
+  $("answerInput").focus();
+
+  // PUTAR ULANG POTONGAN YANG SAMA
+  playSnippet("retry",gameToken);
+
+ }else{
+
+  revealAnswer("Kesempatan menjawab habis!");
+
+ }
+
+}
+
+
+// ======================================
+// JAWABAN MUNCUL
+// ======================================
+
+function revealAnswer(message){
+
+ if(phase !== "answer") return;
+
+ clearGameTimers();
+
+ audio.pause();
+
+ phase = "revealed";
+
+ $("timer").textContent = "0";
+
+ $("result").textContent =
+  "JAWABAN: "+currentSong.answer;
+
+ $("result").style.color = "#ff8bba";
+
+ $("status").textContent = message;
+
+ $("answerInput").disabled = true;
+ $("answerBtn").disabled = true;
+
+ $("playBtn").classList.add("hidden");
+
+ // PUTAR HANYA POTONGAN SINGKAT, BUKAN LAGU PENUH
+ playSnippet("answer",gameToken);
+
+}
+
+
+// ======================================
+// SOAL BERIKUTNYA
+// ======================================
+
+function nextQuestion(){
+
+ if(phase === "done") return;
+
+ clearGameTimers();
+
+ audio.pause();
+ audio.onended = null;
+ audio.onerror = null;
+
+ questionNumber++;
+
+ showQuestion();
+
+}
+
+
+// ======================================
+// SELESAI GAME
+// ======================================
+
+function finishGame(){
+
+ clearGameTimers();
+
+ phase = "done";
+
+ audio.pause();
+ audio.onended = null;
+
+ $("questionText").textContent = "Permainan selesai!";
+
+ $("timer").textContent = "✓";
+
+ $("status").textContent =
+  "Kamu sudah menyelesaikan 5 pertanyaan.";
+
+ $("attemptInfo").textContent = "Total skor akhir";
+
+ $("result").textContent = "SKOR AKHIR: "+score;
+ $("result").style.color = "#72e6bd";
+
+ $("answerInput").disabled = true;
+ $("answerBtn").disabled = true;
+
+ $("answerInput").classList.add("hidden");
+ $("answerBtn").classList.add("hidden");
+
+ $("playBtn").classList.add("hidden");
+
+ $("backBtn").classList.remove("hidden");
+
+ // HANYA LEVEL HARD MASUK LEADERBOARD
+ if(difficulty === "hard" && !scoreSaved){
+
+  scoreSaved = true;
+
+  saveScore();
+
+ }
+
+}
+
+
+// ======================================
+// SIMPAN LEADERBOARD
+// ======================================
+
+function saveScore(){
+
+ db.ref("visioner48_leaderboard/tebak_lagu").push({
+
+  name:player,
+  score:score,
+  difficulty:"hard",
+  date:Date.now()
+
+ }).then(()=>{
+
+  loadLeaderboard();
+
+ }).catch(error=>{
+
+  console.error(error);
+
+  $("status").textContent =
+   "Skor gagal disimpan ke Firebase.";
+
+ });
+
+}
+
+
+// ======================================
+// LEADERBOARD TOP 10 HARD
+// ======================================
+
+function loadLeaderboard(){
+
+ const tbody = $("leaderboard");
+
+ db.ref("visioner48_leaderboard/tebak_lagu")
+ .once("value")
+ .then(snapshot=>{
+
+  let players = [];
+
+  snapshot.forEach(child=>{
+
+   const data = child.val();
+
+   if(data && data.difficulty === "hard"){
+    players.push(data);
+   }
+
+  });
+
+  players.sort((a,b)=>(b.score||0)-(a.score||0));
+
+  players = players.slice(0,10);
+
+  if(players.length === 0){
+
+   tbody.innerHTML =
+    '<tr><td colspan="3">Belum ada pemain level HARD.</td></tr>';
+
+   return;
+
+  }
+
+  tbody.innerHTML = players.map((p,i)=>`
+
+   <tr>
+    <td>${i+1}</td>
+    <td>${escapeHTML(p.name||"Pemain")}</td>
+    <td>${Number(p.score)||0}</td>
+   </tr>
+
+  `).join("");
+
+ })
+ .catch(error=>{
+
+  console.error(error);
+
+  tbody.innerHTML =
+   '<tr><td colspan="3">Gagal memuat leaderboard.</td></tr>';
+
+ });
+
+}
+
+
+// ======================================
+// AMANKAN NAMA
+// ======================================
+
+function escapeHTML(value){
+
+ return String(value).replace(/[&<>"']/g,char=>({
+
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+
+ }[char]));
+
+}
+
+
+// ======================================
+// KEMBALI KE MENU
+// ======================================
+
+function backToMenu(){
+
+ clearGameTimers();
+
+ gameToken++;
+
+ audio.pause();
+ audio.onended = null;
+ audio.onerror = null;
+ audio.removeAttribute("src");
+ audio.load();
+
+ phase = "idle";
+
+ $("game").classList.add("hidden");
+ $("menu").classList.remove("hidden");
+
+ $("answerInput").classList.remove("hidden");
+ $("answerBtn").classList.remove("hidden");
+
+ $("playBtn").classList.remove("hidden");
+
+ $("playerName").value = player;
+
+}
+
+
+// ======================================
+// TOMBOL ENTER
+// ======================================
+
+$("answerInput").addEventListener("keydown",event=>{
+
+ if(event.key === "Enter"){
+  event.preventDefault();
+  checkAnswer();
+ }
+
+});
+
+
+// ======================================
+// LEADERBOARD
+// ======================================
+
+loadLeaderboard();
+
+</script>
+</body>
+</html>

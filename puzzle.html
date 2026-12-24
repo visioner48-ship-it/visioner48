@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle JKT48 - Visioner48</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;color:white;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10051c,#080b20,#160b29);
+}
+.container{max-width:800px;margin:auto}
+.nav{margin:10px 0 25px;font-size:13px;color:#aaa}
+.nav a{color:#aaa;text-decoration:none}
+.panel{
+ padding:18px;margin-bottom:18px;border-radius:20px;
+ background:#ffffff0d;border:1px solid #ffffff1c;
+}
+h1{text-align:center;color:#c084fc;margin-top:35px}
+.subtitle{text-align:center;color:#aaa}
+.stats{display:flex;justify-content:space-between;gap:10px}
+.points{font-size:25px;color:#facc15;font-weight:bold}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ background:#171326;border:1px solid #555;color:white;
+}
+button{
+ border:0;border-radius:12px;padding:13px;
+ color:white;font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.4}
+.primary{background:linear-gradient(100deg,#7138b8,#3158c9)}
+.difficulties{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.diff{background:#211936;border:1px solid #ffffff22}
+.diff.active{background:linear-gradient(100deg,#7138b8,#3158c9);border:2px solid #d8b4fe}
+#puzzle{
+ width:min(100%,430px);
+ aspect-ratio:1;
+ margin:15px auto;
+ display:grid;
+ gap:3px;
+ background:#100b1c;
+ padding:4px;
+ border-radius:13px;
+ overflow:hidden;
+}
+.piece{
+ min-width:0;min-height:0;
+ background-repeat:no-repeat;
+ border:1px solid #ffffff35;
+ border-radius:3px;
+ cursor:pointer;
+}
+.piece.selected{
+ outline:3px solid #facc15;
+ z-index:2;
+}
+#preview{
+ width:100%;max-width:180px;
+ display:block;margin:12px auto;border-radius:12px;
+}
+.status{text-align:center;color:#c4b5fd;font-size:13px}
+.leader{
+ padding:12px 0;border-bottom:1px solid #ffffff18;
+ display:flex;justify-content:space-between;gap:10px;
+ font-size:14px;
+}
+.leader span:last-child{color:#facc15;font-weight:bold}
+@media(max-width:400px){
+ .panel{padding:13px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="nav">
+<a href="index.html">Home</a> /
+<a href="game.html">Game</a> / Puzzle JKT48
+</div>
+
+<h1>PUZZLE JKT48</h1>
+<p class="subtitle">Susun kembali foto member favoritmu!</p>
+
+<div class="panel stats">
+ <div>
+  <small>PEMAIN</small>
+  <div id="playerName">Belum masuk</div>
+ </div>
+ <div style="text-align:right">
+  <small>TOTAL POIN</small>
+  <div class="points" id="points">0</div>
+ </div>
+</div>
+
+<div class="panel" id="loginPanel">
+ <h3>MASUK GAME</h3>
+ <input id="nameInput" maxlength="25" placeholder="Nama pemain">
+ <br><br>
+ <button class="primary" style="width:100%" onclick="login()">MASUK</button>
+ <p class="status" id="connection"></p>
+</div>
+
+<div class="panel">
+ <h3>PILIH KESULITAN</h3>
+ <div class="difficulties">
+  <button class="diff active" id="easy" onclick="selectDifficulty('easy')">EASY</button>
+  <button class="diff" id="medium" onclick="selectDifficulty('medium')">MEDIUM</button>
+  <button class="diff" id="hard" onclick="selectDifficulty('hard')">HARD</button>
+ </div>
+ <p class="status" id="difficultyInfo">Easy - 8 keping</p>
+ <button class="primary" style="width:100%" onclick="startPuzzle()">MULAI PUZZLE</button>
+</div>
+
+<div class="panel">
+ <h3>FOTO MEMBER</h3>
+ <img id="preview" src="" style="display:none">
+ <div id="puzzle"></div>
+ <p class="status" id="gameStatus">Pilih kesulitan lalu mulai puzzle.</p>
+ <button class="primary" style="width:100%" id="shuffleBtn" onclick="startPuzzle()">ACAK ULANG</button>
+</div>
+
+<div class="panel">
+ <h3>LEADERBOARD PUZZLE</h3>
+ <div id="leaderboard" class="status">Memuat leaderboard...</div>
+</div>
+
+</div>
+
+<script>
+// FIREBASE
+const firebaseConfig={
+ apiKey:"ISI_API_KEY_FIREBASE",
+ authDomain:"visioner48-9b51e.firebaseapp.com",
+ databaseURL:"https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"visioner48-9b51e",
+ storageBucket:"visioner48-9b51e.firebasestorage.app",
+ messagingSenderId:"ISI_MESSAGING_SENDER_ID",
+ appId:"ISI_APP_ID"
+};
+
+let db=null;
+let firebaseReady=false;
+
+try{
+ if(firebaseConfig.apiKey!=="ISI_API_KEY_FIREBASE"){
+  firebase.initializeApp(firebaseConfig);
+  db=firebase.database();
+  firebaseReady=true;
+ }
+}catch(e){console.error(e)}
+
+// DATA MEMBER 1-58
+const members=[];
+for(let i=1;i<=58;i++){
+ members.push("images/members/member"+i+".jpg");
+}
+
+// IDENTITAS
+let playerId=localStorage.getItem("visioner48_puzzle_id");
+if(!playerId){
+ playerId="puzzle_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+ localStorage.setItem("visioner48_puzzle_id",playerId);
+}
+
+let player=null;
+let difficulty="easy";
+let gridSize=3;
+let pieces=[];
+let selected=null;
+let playing=false;
+let moves=0;
+
+function login(){
+ const name=document.getElementById("nameInput").value.trim();
+ if(!name){alert("Masukkan nama!");return}
+
+ player={
+  name:name,
+  points:0
+ };
+
+ try{
+  const saved=JSON.parse(localStorage.getItem("visioner48_puzzle_"+playerId));
+  if(saved){
+   player.points=Number(saved.points)||0;
+   player.name=name;
+  }
+ }catch(e){}
+
+ document.getElementById("playerName").textContent=name;
+ document.getElementById("points").textContent=player.points;
+ document.getElementById("loginPanel").style.display="none";
+
+ localStorage.setItem("visioner48_puzzle_"+playerId,JSON.stringify(player));
+
+ document.getElementById("connection").textContent=
+  firebaseReady?"Firebase siap":"Penyimpanan lokal aktif";
+
+ loadLeaderboard();
+}
+
+function selectDifficulty(value){
+ if(playing)return;
+
+ difficulty=value;
+
+ document.querySelectorAll(".diff").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+
+ document.getElementById(value).classList.add("active");
+
+ const info={
+  easy:"Easy - 8 keping",
+  medium:"Medium - 16 keping",
+  hard:"Hard - 25 keping"
+ };
+
+ document.getElementById("difficultyInfo").textContent=info[value];
+}
+
+function startPuzzle(){
+ if(!player){
+  alert("Masuk game terlebih dahulu!");
+  return;
+ }
+
+ gridSize=difficulty==="easy"?3:difficulty==="medium"?4:5;
+
+ // EASY 3x3, MEDIUM 4x4, HARD 5x5
+ const image=members[Math.floor(Math.random()*members.length)];
+
+ const preview=document.getElementById("preview");
+ preview.src=image;
+ preview.style.display="block";
+ preview.onerror=()=>{preview.style.display="none"};
+
+ pieces=[];
+ selected=null;
+ moves=0;
+ playing=true;
+
+ for(let i=0;i<gridSize*gridSize;i++){
+  pieces.push(i);
+ }
+
+ shuffle(pieces);
+
+ renderPuzzle(image);
+
+ document.getElementById("shuffleBtn").disabled=false;
+ document.getElementById("gameStatus").textContent=
+  "Susun semua kepingan foto! Langkah: 0";
+}
+
+function shuffle(array){
+ for(let i=array.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [array[i],array[j]]=[array[j],array[i]];
+ }
+}
+
+function renderPuzzle(image){
+ const board=document.getElementById("puzzle");
+ board.innerHTML="";
+ board.style.gridTemplateColumns=`repeat(${gridSize},1fr)`;
+ board.style.gridTemplateRows=`repeat(${gridSize},1fr)`;
+
+ pieces.forEach((piece,index)=>{
+  const el=document.createElement("div");
+  el.className="piece";
+  el.dataset.index=index;
+
+  const row=Math.floor(piece/gridSize);
+  const col=piece%gridSize;
+
+  el.style.backgroundImage=`url("${image}")`;
+  el.style.backgroundSize=`${gridSize*100}% ${gridSize*100}%`;
+  el.style.backgroundPosition=
+   `${gridSize===1?0:col/(gridSize-1)*100}% ${gridSize===1?0:row/(gridSize-1)*100}%`;
+
+  el.onclick=()=>selectPiece(index);
+
+  board.appendChild(el);
+ });
+}
+
+function selectPiece(index){
+ if(!playing)return;
+
+ if(selected===null){
+  selected=index;
+  document.querySelectorAll(".piece")[index].classList.add("selected");
+  return;
+ }
+
+ if(selected===index){
+  document.querySelectorAll(".piece")[index].classList.remove("selected");
+  selected=null;
+  return;
+ }
+
+ [pieces[selected],pieces[index]]=[pieces[index],pieces[selected]];
+ selected=null;
+ moves++;
+
+ renderPuzzle(document.getElementById("preview").src);
+
+ document.getElementById("gameStatus").textContent=
+  "Langkah: "+moves;
+
+ checkWin();
+}
+
+function checkWin(){
+ const won=pieces.every((value,index)=>value===index);
+
+ if(!won)return;
+
+ playing=false;
+
+ const reward=difficulty==="easy"?40:
+  difficulty==="medium"?80:125;
+
+ player.points+=reward;
+
+ document.getElementById("points").textContent=
+  player.points.toLocaleString("id-ID");
+
+ localStorage.setItem(
+  "visioner48_puzzle_"+playerId,
+  JSON.stringify(player)
+ );
+
+ document.getElementById("gameStatus").textContent=
+  "PUZZLE SELESAI! Kamu mendapatkan "+reward+" poin!";
+
+ document.getElementById("shuffleBtn").disabled=true;
+
+ saveScore();
+}
+
+async function saveScore(){
+ if(!db||!firebaseReady){
+  document.getElementById("gameStatus").textContent+=
+   " Skor hanya tersimpan di perangkat.";
+  return;
+ }
+
+ try{
+  await db.ref("visioner48_leaderboard/puzzle/"+playerId).set({
+   name:player.name,
+   points:player.points,
+   updatedAt:Date.now()
+  });
+
+  document.getElementById("gameStatus").textContent+=
+   " Skor berhasil disimpan!";
+ }catch(e){
+  console.error(e);
+  document.getElementById("gameStatus").textContent+=
+   " Gagal menyimpan skor Firebase.";
+ }
+}
+
+function loadLeaderboard(){
+ const area=document.getElementById("leaderboard");
+
+ if(!db||!firebaseReady){
+  area.textContent="Firebase belum dikonfigurasi.";
+  return;
+ }
+
+ db.ref("visioner48_leaderboard/puzzle")
+ .orderByChild("points")
+ .limitToLast(10)
+ .on("value",snapshot=>{
+  const data=[];
+
+  snapshot.forEach(child=>{
+   data.push(child.val());
+  });
+
+  data.sort((a,b)=>
+   (Number(b.points)||0)-(Number(a.points)||0)
+  );
+
+  area.innerHTML="";
+
+  if(!data.length){
+   area.textContent="Belum ada pemain.";
+   return;
+  }
+
+  data.forEach((item,index)=>{
+   const row=document.createElement("div");
+   row.className="leader";
+
+   const name=document.createElement("b");
+   name.textContent=(index+1)+". "+(item.name||"Pemain");
+
+   const score=document.createElement("span");
+   score.textContent=(Number(item.points)||0).toLocaleString("id-ID")+" poin";
+
+   row.append(name,score);
+   area.appendChild(row);
+  });
+ });
+}
+</script>
+</body>
+</html>

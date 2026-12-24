@@ -1,176 +1,717 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oshi Sorter - Visioner48</title>
 
-    <title>Sorter Oshi - Visioner48</title>
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
 
-    <link rel="stylesheet" href="sorter.css">
+body{
+  min-height:100vh;
+  color:white;
+  background:
+    radial-gradient(circle at 15% 10%,#482080 0,transparent 35%),
+    radial-gradient(circle at 90% 30%,#123e83 0,transparent 35%),
+    linear-gradient(145deg,#080812,#10152c,#080812);
+  padding:20px 14px 40px;
+}
+
+.container{
+  max-width:850px;
+  margin:auto;
+}
+
+header{
+  text-align:center;
+  margin:15px 0 28px;
+}
+
+header h1{
+  font-size:32px;
+  font-weight:900;
+  background:linear-gradient(90deg,#c18aff,#65caff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+header p{
+  color:#aaaaca;
+  margin-top:8px;
+  font-size:13px;
+}
+
+.panel{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 15px 45px #0005;
+}
+
+h2{
+  font-size:19px;
+  margin-bottom:15px;
+}
+
+.generation-list{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.gen-option{
+  background:rgba(255,255,255,.07);
+  border:1px solid #ffffff20;
+  padding:13px 8px;
+  border-radius:13px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  color:#ddd;
+  font-size:13px;
+}
+
+.gen-option input{
+  accent-color:#a875ff;
+  margin-right:5px;
+}
+
+.gen-option:has(input:checked){
+  background:linear-gradient(135deg,#7139bb,#2369b9);
+  border-color:#b58aff;
+  color:white;
+}
+
+.primary-btn{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:0;
+  border-radius:14px;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  background:linear-gradient(100deg,#873de0,#287ee8);
+  box-shadow:0 5px 25px #663bd966;
+}
+
+.primary-btn:active,
+.choose-btn:active{
+  transform:scale(.97);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.progress-area{
+  margin-bottom:18px;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#c9c9e9;
+  margin-bottom:9px;
+}
+
+.progress-bar{
+  height:8px;
+  border-radius:20px;
+  background:#ffffff18;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#a34aff,#42aaff);
+  transition:.3s;
+}
+
+.vs{
+  text-align:center;
+  font-size:20px;
+  font-weight:900;
+  color:#a98aff;
+  margin:15px 0;
+}
+
+.players{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.player{
+  min-width:0;
+  background:rgba(255,255,255,.07);
+  border:1px solid #ffffff20;
+  border-radius:17px;
+  padding:9px;
+  text-align:center;
+}
+
+.player img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:12px;
+  background:#17172b;
+}
+
+.player-name{
+  font-size:14px;
+  font-weight:bold;
+  margin:11px 0 5px;
+  overflow-wrap:anywhere;
+}
+
+.player-gen{
+  color:#aaa9ce;
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.choose-btn{
+  width:100%;
+  padding:12px 5px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  font-size:12px;
+  cursor:pointer;
+  background:linear-gradient(110deg,#803bce,#287ce0);
+}
+
+.choose-btn.right{
+  background:linear-gradient(110deg,#236bd1,#653bd0);
+}
+
+.result-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#ffffff0b;
+  border:1px solid #ffffff15;
+  border-radius:13px;
+  padding:10px;
+  margin-bottom:9px;
+}
+
+.rank{
+  font-size:19px;
+  font-weight:900;
+  color:#b68cff;
+  width:27px;
+  text-align:center;
+}
+
+.result-item img{
+  width:53px;
+  height:65px;
+  object-fit:cover;
+  border-radius:9px;
+}
+
+.result-name{
+  font-weight:bold;
+  font-size:13px;
+}
+
+.result-gen{
+  color:#aaa9ca;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.result-score{
+  margin-left:auto;
+  font-weight:bold;
+  color:#8ccaff;
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.back-btn{
+  width:100%;
+  padding:13px;
+  margin-top:12px;
+  border-radius:12px;
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.notice{
+  color:#aaaaca;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:14px;
+}
+
+@media(max-width:380px){
+  .generation-list{grid-template-columns:repeat(2,1fr)}
+  .player-name{font-size:12px}
+  .choose-btn{font-size:10px}
+}
+ 
+.game-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  margin: 15px 5px 25px;
+  color: #aaa8c8;
+}
+
+.game-breadcrumb a {
+  color: #a78bfa;
+  text-decoration: none;
+}
+
+.game-breadcrumb .current {
+  color: white;
+  font-weight: 600;
+}
+
+</style>
 </head>
 
 <body>
+<div class="container">
+  
+<div class="game-breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="game.html">Game</a>
+  <span>/</span>
+  <span class="current">sorter oshi</span>
+</div>
 
-<header class="header">
-    <h1>Sorter Oshi</h1>
-    <p>Urutkan member dari yang paling kamu suka!</p>
+
+<header>
+  <h1>OSHI SORTER</h1>
+  <p>Temukan member JKT48 favoritmu!</p>
 </header>
 
-<main class="container">
+<!-- PILIH GENERASI -->
+<section id="generationScreen" class="panel">
+  <h2>Pilih Generasi</h2>
+  <p class="notice" style="margin-top:-7px;margin-bottom:15px">
+    Kamu bisa memilih satu atau beberapa generasi sekaligus.
+  </p>
 
-    <a href="index.html" class="home-btn">
-        ← Kembali ke Home
-    </a>
+  <div class="generation-list" id="generationList"></div>
 
-    <section class="generation-box">
+  <button class="primary-btn" onclick="startGame()">
+    MULAI OSHI SORTER
+  </button>
+</section>
 
-        <h2>Pilih Generasi</h2>
+<!-- GAME -->
+<section id="gameScreen" class="panel hidden">
 
-        <p class="hint">
-            Bisa pilih lebih dari satu generasi
-        </p>
+  <div class="progress-area">
+    <div class="progress-info">
+      <span>PROGRESS</span>
+      <span id="progressText">0 / 0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 
-        <div class="generation-grid">
+  <div class="players">
 
-            <button class="generation-btn" data-gen="3">
-                Gen 3
-            </button>
+    <div class="player">
+      <img id="leftImage" src="" alt="Member kiri">
+      <div class="player-name" id="leftName"></div>
+      <div class="player-gen" id="leftGen"></div>
+      <button class="choose-btn" onclick="chooseMember('left')">
+        PILIH KIRI
+      </button>
+    </div>
 
-            <button class="generation-btn" data-gen="6">
-                Gen 6
-            </button>
+    <div class="player">
+      <img id="rightImage" src="" alt="Member kanan">
+      <div class="player-name" id="rightName"></div>
+      <div class="player-gen" id="rightGen"></div>
+      <button class="choose-btn right" onclick="chooseMember('right')">
+        PILIH KANAN
+      </button>
+    </div>
 
-            <button class="generation-btn" data-gen="7">
-                Gen 7
-            </button>
+  </div>
 
-            <button class="generation-btn" data-gen="8">
-                Gen 8
-            </button>
+  <div class="vs">VS</div>
+  <p class="notice" style="text-align:center">
+    Pilih salah satu member untuk mendapatkan 1 poin.
+  </p>
+</section>
 
-            <button class="generation-btn" data-gen="9">
-                Gen 9
-            </button>
+<!-- HASIL -->
+<section id="resultScreen" class="panel hidden">
+  <h2>HASIL OSHI SORTER</h2>
+  <p class="notice" style="margin-bottom:17px">
+    Berikut peringkat member berdasarkan jumlah pilihanmu.
+  </p>
 
-            <button class="generation-btn" data-gen="10">
-                Gen 10
-            </button>
+  <div id="resultList"></div>
 
-            <button class="generation-btn" data-gen="11">
-                Gen 11
-            </button>
+  <button class="primary-btn" onclick="location.reload()">
+    MAIN LAGI
+  </button>
 
-            <button class="generation-btn" data-gen="12">
-                Gen 12
-            </button>
+  <button class="back-btn" onclick="backToGeneration()">
+    KEMBALI PILIH GENERASI
+  </button>
+</section>
 
-            <button class="generation-btn" data-gen="13">
-                Gen 13
-            </button>
+</div>
 
-            <button class="generation-btn" data-gen="14">
-                Gen 14
-            </button>
+<script>
+// =====================================
+// DATA 59 MEMBER
+// GANTI NAMA SESUAI MEMBER
+// FOTO: sorter oshi/1.jpg - 59.jpg
+// =====================================
 
-            <button
-                class="generation-btn all"
-                data-gen="all">
-                Semua Generasi
-            </button>
+let members = [
+  // GEN 3
+  {id:0,gen:3,name:"Feni Fitriyanti",photo:"sorter oshi/1.jpg",score:0},
 
+  // GEN 6
+  {id:1,gen:6,name:"Gita Sekar Andarini",photo:"sorter oshi/2.jpg",score:0},
+
+  // GEN 7
+  {id:2,gen:7,name:"Angelina Christy",photo:"sorter oshi/3.jpg",score:0},
+  {id:3,gen:7,name:"Febriola Sinambela",photo:"sorter oshi/4.jpg",score:0},
+  {id:4,gen:7,name:"Freyana Jayawardana",photo:"sorter oshi/5.jpg",score:0},
+  {id:5,gen:7,name:"Jessica Chandra",photo:"sorter oshi/6.jpg",score:0},
+  {id:6,gen:7,name:"Helisma Putri",photo:"sorter oshi/7.jpg",score:0},
+  {id:7,gen:7,name:"Mutiara Azzahra",photo:"sorter oshi/8.jpg",score:0},
+
+  // GEN 8
+  {id:8,gen:8,name:"Cornelia Vanisa",photo:"sorter oshi/9.jpg",score:0},
+  {id:9,gen:8,name:"Fiony Alveria",photo:"sorter oshi/10.jpg",score:0},
+  {id:10,gen:8,name:"Lulu Salsabilla",photo:"sorter oshi/11.jpg",score:0},
+
+  // GEN 9
+  {id:11,gen:9,name:"Indah Cahya Nabilla",photo:"sorter oshi/12.jpg",score:0},
+  {id:12,gen:9,name:"Kathrina Irene",photo:"sorter oshi/13.jpg",score:0},
+  {id:13,gen:9,name:"Marsha Lenathea",photo:"sorter oshi/14.jpg",score:0},
+
+  // GEN 10
+  {id:14,gen:10,name:"Aurellia",photo:"sorter oshi/15.jpg",score:0},
+  {id:15,gen:10,name:"Gabriella Abigail",photo:"sorter oshi/16.jpg",score:0},
+  {id:16,gen:10,name:"Jesslyn Elly",photo:"sorter oshi/17.jpg",score:0},
+  {id:17,gen:10,name:"Raisha Syifa",photo:"sorter oshi/18.jpg",score:0},
+
+  // GEN 11
+  {id:19,gen:11,name:"Anindya Ramadhani",photo:"sorter oshi/20.jpg",score:0},
+  {id:20,gen:11,name:"Celline Thefani",photo:"sorter oshi/21.jpg",score:0},
+  {id:21,gen:11,name:"Cynthia Yaputera",photo:"sorter oshi/22.jpg",score:0},
+  {id:22,gen:11,name:"Desy Natalia",photo:"sorter oshi/23.jpg",score:0},
+  {id:23,gen:11,name:"Dena Natalia",photo:"sorter oshi/24.jpg",score:0},
+  {id:24,gen:11,name:"Grace Octaviani",photo:"sorter oshi/25.jpg",score:0},
+  {id:25,gen:11,name:"Greesella Adhalia",photo:"sorter oshi/26.jpg",score:0},
+  {id:26,gen:11,name:"Michelle Alexandra",photo:"sorter oshi/27.jpg",score:0},
+
+  // GEN 12
+  {id:27,gen:12,name:"Abigail Rachel",photo:"sorter oshi/28.jpg",score:0},
+  {id:28,gen:12,name:"Adeline Wijaya",photo:"sorter oshi/29.jpg",score:0},
+  {id:29,gen:12,name:"Aurhel Alana",photo:"sorter oshi/30.jpg",score:0},
+  {id:30,gen:12,name:"Catherina Vallencia",photo:"sorter oshi/31.jpg",score:0},
+  {id:31,gen:12,name:"Fritzy Rosmerian",photo:"sorter oshi/32.jpg",score:0},
+  {id:32,gen:12,name:"Hillary Abigail",photo:"sorter oshi/33.jpg",score:0},
+  {id:33,gen:12,name:"Jazzlyn Trisha",photo:"sorter oshi/34.jpg",score:0},
+  {id:34,gen:12,name:"Michelle Levia",photo:"sorter oshi/35.jpg",score:0},
+  {id:35,gen:12,name:"Nayla Suji",photo:"sorter oshi/36.jpg",score:0},
+  {id:36,gen:12,name:"Nina Tutachia",photo:"sorter oshi/37.jpg",score:0},
+  {id:37,gen:12,name:"Oline Manuel",photo:"sorter oshi/38.jpg",score:0},
+  {id:38,gen:12,name:"Ribka Budiman",photo:"sorter oshi/39.jpg",score:0},
+  {id:39,gen:12,name:"Shabilqis Naila",photo:"sorter oshi/40.jpg",score:0},
+  {id:40,gen:12,name:"Victoria Kimberly",photo:"sorter oshi/41.jpg",score:0},
+
+  // GEN 13
+  {id:41,gen:13,name:"Astrella Virgiananda",photo:"sorter oshi/42.jpg",score:0},
+  {id:42,gen:13,name:"Bong Aprili",photo:"sorter oshi/43.jpg",score:0},
+  {id:43,gen:13,name:"Hagia Sophia",photo:"sorter oshi/44.jpg",score:0},
+  {id:44,gen:13,name:"Jacqueline Immanuel",photo:"sorter oshi/45.jpg",score:0},
+  {id:45,gen:13,name:"Jemima Evodie",photo:"sorter oshi/46.jpg",score:0},
+  {id:46,gen:13,name:"Humairah Ramadhani",photo:"sorter oshi/47.jpg",score:0},
+  {id:47,gen:13,name:"Mikaela Kusjanto",photo:"sorter oshi/48.jpg",score:0},
+  {id:48,gen:13,name:"Nur Intan",photo:"sorter oshi/49.jpg",score:0},
+
+  // GEN 14
+  {id:49,gen:14,name:"Afera Thalia",photo:"sorter oshi/50.jpg",score:0},
+  {id:50,gen:14,name:"Carissa Dini",photo:"sorter oshi/51.jpg",score:0},
+  {id:51,gen:14,name:"Christabella Bonita",photo:"sorter oshi/52.jpg",score:0},
+  {id:52,gen:14,name:"Fahira Putri",photo:"sorter oshi/53.jpg",score:0},
+  {id:53,gen:14,name:"Fatimah Azzahra",photo:"sorter oshi/54.jpg",score:0},
+  {id:54,gen:14,name:"Heidi Suyangga",photo:"sorter oshi/55.jpg",score:0},
+  {id:55,gen:14,name:"Maxine Fayee",photo:"sorter oshi/56.jpg",score:0},
+  {id:56,gen:14,name:"Putry Jazyta",photo:"sorter oshi/57.jpg",score:0},
+  {id:57,gen:14,name:"Ralyne Van Irwan",photo:"sorter oshi/58.jpg",score:0},
+  {id:58,gen:14,name:"Sona Kalyana",photo:"sorter oshi/59.jpg",score:0}
+];
+
+// =====================================
+// GENERASI
+// =====================================
+
+const generations = [
+  {gen:3,count:1},
+  {gen:6,count:1},
+  {gen:7,count:6},
+  {gen:8,count:3},
+  {gen:9,count:3},
+  {gen:10,count:5},
+  {gen:11,count:8},
+  {gen:12,count:14},
+  {gen:13,count:8},
+  {gen:14,count:10}
+];
+
+const generationList = document.getElementById("generationList");
+
+generations.forEach(item=>{
+  generationList.innerHTML += `
+    <label class="gen-option">
+      <input type="checkbox" value="${item.gen}">
+      Gen ${item.gen}
+      <br>
+      <small>${item.count} Member</small>
+    </label>
+  `;
+});
+
+// =====================================
+// VARIABEL GAME
+// =====================================
+
+let gameMembers = [];
+let matches = [];
+let currentMatch = 0;
+let leftMember = null;
+let rightMember = null;
+
+// =====================================
+// ACAK ARRAY
+// =====================================
+
+function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+  return array;
+}
+
+// =====================================
+// MULAI GAME
+// =====================================
+
+function startGame(){
+
+  const selectedGenerations = [
+    ...document.querySelectorAll(
+      "#generationList input:checked"
+    )
+  ].map(input=>Number(input.value));
+
+  if(selectedGenerations.length===0){
+    alert("Pilih minimal satu generasi!");
+    return;
+  }
+
+  gameMembers = members.filter(member=>
+    selectedGenerations.includes(member.gen)
+  );
+
+  if(gameMembers.length<2){
+    alert("Generasi yang dipilih harus memiliki minimal 2 member!");
+    return;
+  }
+
+  members.forEach(member=>member.score=0);
+
+  matches=[];
+
+  // Setiap pasangan member bertemu satu kali
+  for(let i=0;i<gameMembers.length;i++){
+    for(let j=i+1;j<gameMembers.length;j++){
+      matches.push([
+        gameMembers[i],
+        gameMembers[j]
+      ]);
+    }
+  }
+
+  shuffle(matches);
+
+  currentMatch=0;
+
+  document.getElementById("generationScreen")
+    .classList.add("hidden");
+
+  document.getElementById("resultScreen")
+    .classList.add("hidden");
+
+  document.getElementById("gameScreen")
+    .classList.remove("hidden");
+
+  showMatch();
+}
+
+// =====================================
+// TAMPILKAN PERTANDINGAN
+// =====================================
+
+function showMatch(){
+
+  if(currentMatch>=matches.length){
+    finishGame();
+    return;
+  }
+
+  leftMember=matches[currentMatch][0];
+  rightMember=matches[currentMatch][1];
+
+  document.getElementById("leftImage").src=
+    leftMember.photo;
+
+  document.getElementById("rightImage").src=
+    rightMember.photo;
+
+  document.getElementById("leftName").textContent=
+    leftMember.name;
+
+  document.getElementById("rightName").textContent=
+    rightMember.name;
+
+  document.getElementById("leftGen").textContent=
+    "Generasi "+leftMember.gen;
+
+  document.getElementById("rightGen").textContent=
+    "Generasi "+rightMember.gen;
+
+  document.getElementById("progressText").textContent=
+    (currentMatch+1)+" / "+matches.length;
+
+  document.getElementById("progressFill").style.width=
+    ((currentMatch+1)/matches.length*100)+"%";
+}
+
+// =====================================
+// PILIH MEMBER
+// =====================================
+
+function chooseMember(side){
+
+  if(side==="left"){
+    leftMember.score++;
+  }else{
+    rightMember.score++;
+  }
+
+  currentMatch++;
+  showMatch();
+}
+
+// =====================================
+// HASIL AKHIR
+// =====================================
+
+function finishGame(){
+
+  document.getElementById("gameScreen")
+    .classList.add("hidden");
+
+  document.getElementById("resultScreen")
+    .classList.remove("hidden");
+
+  const sorted=gameMembers.slice().sort((a,b)=>
+    b.score-a.score
+  );
+
+  const resultList=document.getElementById("resultList");
+
+  resultList.innerHTML="";
+
+  sorted.forEach((member,index)=>{
+
+    resultList.innerHTML+=`
+      <div class="result-item">
+        <div class="rank">${index+1}</div>
+
+        <img
+          src="${member.photo}"
+          alt="${member.name}"
+          onerror="this.style.opacity='.2'"
+        >
+
+        <div>
+          <div class="result-name">
+            ${escapeHTML(member.name)}
+          </div>
+
+          <div class="result-gen">
+            Generasi ${member.gen}
+          </div>
         </div>
 
-        <button
-            id="startButton"
-            class="start-button">
-            Mulai Sorter
-        </button>
-
-    </section>
-
-
-    <!-- GAME -->
-
-    <section
-        id="gameArea"
-        class="game-area">
-
-        <div class="progress-box">
-
-            <div class="progress-text">
-                <span>Progress</span>
-                <span id="progressText">0%</span>
-            </div>
-
-            <div class="progress">
-                <div
-                    id="progressBar"
-                    class="progress-bar">
-                </div>
-            </div>
-
+        <div class="result-score">
+          ${member.score} Poin
         </div>
+      </div>
+    `;
+  });
+}
 
+// =====================================
+// AMANKAN TAMPILAN NAMA
+// =====================================
 
-        <div class="choice-container">
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-            <button
-                id="choiceA"
-                class="choice">
-            </button>
+// =====================================
+// KEMBALI PILIH GENERASI
+// =====================================
 
-            <button
-                id="choiceB"
-                class="choice">
-            </button>
+function backToGeneration(){
 
-        </div>
+  document.getElementById("resultScreen")
+    .classList.add("hidden");
 
-
-        <div class="game-buttons">
-
-            <button
-                id="undoButton"
-                class="undo-button"
-                disabled>
-                ↩ Undo
-            </button>
-
-            <button
-                id="tieButton"
-                class="tie-button">
-                TIE
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- HASIL -->
-
-    <section
-        id="resultArea"
-        class="result-area">
-
-        <h2>Ranking</h2>
-
-        <div
-            id="rankingList"
-            class="ranking-list">
-        </div>
-
-        <button
-            class="restart-btn"
-            onclick="location.reload()">
-            Main Lagi
-        </button>
-
-    </section>
-
-</main>
-
-<script src="sorter.js"></script>
+  document.getElementById("generationScreen")
+    .classList.remove("hidden");
+}
+</script>
 
 </body>
 </html>
