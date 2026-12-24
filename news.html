@@ -1,776 +1,169 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>News - Visioner48</title>
-
-
 <style>
-
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 10% 0%,#482080,transparent 35%),radial-gradient(ellipse at 90% 40%,#063b80,transparent 35%),#080812;
+ color:white;padding-bottom:105px;min-height:100vh
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0b0b0b;
-    color: white;
-    min-height: 100vh;
+header{
+ padding:22px 18px;text-align:center;
+ background:rgba(15,12,35,.8);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid #ffffff18
 }
-
-.header {
-    text-align: center;
-    padding: 30px 15px;
-    background: #000000;
-    border-bottom: 3px solid #e00000;
+header h2{font-size:22px;letter-spacing:1px}
+header p{font-size:11px;color:#aaa6c8;margin-top:5px}
+.container{max-width:750px;margin:auto;padding:20px 15px}
+.search-box{
+ background:rgba(35,29,75,.65);
+ border:1px solid #ae91ff40;
+ border-radius:18px;padding:13px;
+ backdrop-filter:blur(20px)
 }
-
-.header h1 {
-    margin: 0;
-    font-size: 30px;
+.search-box input{
+ width:100%;padding:13px 14px;border-radius:12px;
+ background:#17152e;border:1px solid #ae91ff40;
+ color:white;font-size:14px;outline:none
 }
-
-.header p {
-    color: #aaaaaa;
+.search-box input::placeholder{color:#aaa6c8}
+.section-title{font-size:16px;margin:23px 0 13px}
+.featured{
+ background:linear-gradient(135deg,#7135c733,#1557a633);
+ border:1px solid #ae91ff55;
+ border-radius:19px;padding:15px;
+ backdrop-filter:blur(20px)
 }
-
-.container {
-    width: 94%;
-    max-width: 700px;
-    margin: auto;
+.feature-main{display:flex;gap:15px;align-items:center}
+.date-feature{
+ width:72px;min-width:72px;height:75px;
+ border-radius:14px;background:linear-gradient(135deg,#7135c7,#1557a6);
+ display:flex;flex-direction:column;align-items:center;justify-content:center
 }
-
-/* TOMBOL HOME */
-
-#tombolHome,
-#tombolKembaliDetail {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 20px;
-    border: none;
-    border-radius: 8px;
-    background: #e00000;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+.date-feature strong{font-size:24px}
+.date-feature span{font-size:11px;margin-top:4px}
+.feature-info{flex:1;min-width:0}
+.tag{display:inline-block;font-size:10px;font-weight:bold;padding:6px 10px;border-radius:20px;background:#7135c7;color:white;margin-bottom:10px}
+.feature-info h3{font-size:17px;line-height:1.4;margin-bottom:9px}
+.meta{font-size:12px;color:#aaa6c8;line-height:1.8}
+.detail-btn{
+ display:block;text-align:center;text-decoration:none;
+ background:linear-gradient(110deg,#7135c7,#1557a6);
+ color:white;padding:14px;border-radius:12px;
+ margin-top:15px;font-weight:bold
 }
-
-#tombolKembaliDetail {
-    display: none;
-    background: #333333;
+.news-list{display:flex;flex-direction:column;gap:11px}
+.news-card{
+ display:flex;align-items:center;gap:13px;
+ padding:12px;border-radius:16px;
+ background:rgba(35,29,75,.65);
+ border:1px solid #ae91ff35;
+ backdrop-filter:blur(15px);cursor:pointer;
+ text-decoration:none;color:white;transition:.2s
 }
-
-/* DAFTAR BERITA */
-
-.berita-card {
-    width: 100%;
-    background: #151515;
-    border: 1px solid #292929;
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    transition: 0.2s;
+.news-card:active{transform:scale(.985)}
+.date-box{
+ width:72px;min-width:72px;height:73px;
+ border-radius:13px;background:#7135c733;
+ border:1px solid #ae91ff40;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center
 }
-
-.berita-card:active {
-    transform: scale(0.98);
+.date-box strong{font-size:23px;color:#c6a7ff}
+.date-box span{font-size:11px;color:#aaa6c8;margin-top:4px}
+.card-content{flex:1;min-width:0}
+.card-content .tag{margin-bottom:2px}
+.card-content h3{font-size:15px;line-height:1.4;margin:7px 0}
+.card-content p{font-size:12px;color:#aaa6c8;line-height:1.5}
+.arrow{
+ width:44px;height:44px;min-width:44px;
+ border:1px solid #ae91ff55;border-radius:12px;
+ display:grid;place-items:center;color:#c6a7ff;font-size:24px
 }
-
-.berita-foto {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
+.empty{
+ text-align:center;padding:40px 15px;
+ border-radius:16px;background:#231d4b88;color:#aaa6c8
 }
-
-.berita-info {
-    padding: 18px;
+.loading{text-align:center;padding:35px;color:#aaa6c8}
+@media(max-width:380px){
+ .date-box,.date-feature{width:62px;min-width:62px}
+ .card-content h3{font-size:14px}
 }
-
-.berita-judul {
-    margin: 0 0 8px;
-    font-size: 20px;
-    line-height: 1.45;
-    color: white;
+/* BOTTOM NAVIGATION */
+.bottom-nav{
+ position:fixed;bottom:12px;left:4%;width:92%;height:72px;
+ display:flex;justify-content:space-around;align-items:center;
+ background:rgba(35,32,85,.48);backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ border:1px solid rgba(160,150,255,.25);border-radius:24px;
+ box-shadow:0 8px 35px rgba(60,90,220,.2);z-index:9999
 }
-
-.berita-tanggal {
-    color: #e00000;
-    font-size: 13px;
-    margin: 0 0 12px;
+.nav-item{
+ flex:1;height:100%;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:5px;
+ color:rgba(210,215,255,.7);text-decoration:none;
+ font-size:11px;font-weight:600;transition:.25s
 }
-
-.berita-ringkas {
-    color: #cccccc;
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-.kosong {
-    background: #151515;
-    padding: 30px 20px;
-    border-radius: 10px;
-    text-align: center;
-    border: 1px solid #292929;
-}
-
-/* DETAIL */
-
-#detail {
-    display: none;
-}
-
-.detail-box {
-    background: #151515;
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #292929;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-}
-
-#detailFoto {
-    width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    display: none;
-}
-
-#detailJudul {
-    margin: 0 0 8px;
-    font-size: 26px;
-    line-height: 1.4;
-}
-
-#detailTanggal {
-    color: #e00000;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-#detailIsi {
-    color: #dddddd;
-    line-height: 1.8;
-    white-space: pre-wrap;
-    font-size: 16px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 480px) {
-
-    .header {
-        padding: 25px 10px;
-    }
-
-    .header h1 {
-        font-size: 26px;
-    }
-
-    .berita-foto {
-        height: 190px;
-    }
-
-    .berita-judul {
-        font-size: 18px;
-    }
-
-    #detailJudul {
-        font-size: 22px;
-    }
-
-}
-
+.nav-icon{font-size:23px}
+.nav-item.active{color:#a99cff;text-shadow:0 0 14px rgba(130,145,255,.8)}
 </style>
 </head>
-
-
 <body>
-
-
-<div class="header">
-
-    <h1 id="judulHalaman">
-        News
-    </h1>
-
-    <p id="subjudul">
-        Berita dan informasi Visioner48
-    </p>
-
-</div>
-
-
-<div class="container">
-
-
-<a
-    id="tombolHome"
-    href="index.html"
->
-    Kembali ke Home
-</a>
-
-
-<button
-    id="tombolKembaliDetail"
-    onclick="kembaliKeDaftar()"
->
-    Kembali ke Daftar Berita
-</button>
-
-
-<!-- =========================
-     DAFTAR BERITA
-========================= -->
-
-<div id="daftarBerita">
-
-    <div class="kosong">
-
-        <h2>
-            Memuat berita...
-        </h2>
-
-    </div>
-
-</div>
-
-
-<!-- =========================
-     DETAIL BERITA
-========================= -->
-
-<div id="detail">
-
-    <div class="detail-box">
-
-        <img
-            id="detailFoto"
-            alt="Foto berita"
-        >
-
-
-        <h1 id="detailJudul">
-            Judul Berita
-        </h1>
-
-
-        <div id="detailTanggal">
-            Tanggal
-        </div>
-
-
-        <div id="detailIsi">
-            Isi berita
-        </div>
-
-    </div>
-
-</div>
-
-
-</div>
-
-
-<!-- =========================
-     FIREBASE
-========================= -->
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-
+<header>
+ <h2>VISIONER48</h2>
+ <p>Informasi terbaru dan berita seputar JKT48</p>
+</header>
+<main class="container">
+ <div class="search-box">
+  <input id="searchNews" type="search" placeholder="Cari berita..." oninput="renderNews()">
+ </div>
+ <h3 class="section-title">✦ BERITA TERBARU</h3>
+ <div id="featuredArea"><div class="loading">Memuat berita...</div></div>
+ <h3 class="section-title">SEMUA BERITA</h3>
+ <div class="news-list" id="newsList"><div class="loading">Menyiapkan berita...</div></div>
+</main>
 <script>
-
-
-/* =========================================
-   FIREBASE CONFIG
-========================================= */
-
-const firebaseConfig = {
-
-    apiKey:
-        "AIzaSyDvHngeBgcjPgdIVtlR5w_3apGiornP-W4",
-
-    authDomain:
-        "visioner48-9b51e.firebaseapp.com",
-
-    databaseURL:
-        "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app/",
-
-    projectId:
-        "visioner48-9b51e",
-
-    storageBucket:
-        "visioner48-9b51e.firebasestorage.app",
-
-    messagingSenderId:
-        "691930246088",
-
-    appId:
-        "1:691930246088:web:efd50a623e8321d97feefd"
-
-};
-
-
-firebase.initializeApp(
-    firebaseConfig
-);
-
-
-const database =
-    firebase.database();
-
-
-const beritaRef =
-    database.ref(
-        "visioner48_news"
-    );
-
-
-/* =========================================
-   TAMPILKAN DAFTAR BERITA
-========================================= */
-
-function tampilkanDaftar() {
-
-    const container =
-        document.getElementById(
-            "daftarBerita"
-        );
-
-
-    container.innerHTML = `
-
-        <div class="kosong">
-
-            <h2>
-                Memuat berita...
-            </h2>
-
-        </div>
-
-    `;
-
-
-    beritaRef
-        .once("value")
-
-        .then(
-            function(snapshot) {
-
-                container.innerHTML =
-                    "";
-
-
-                const data =
-                    snapshot.val();
-
-
-                if (!data) {
-
-                    container.innerHTML = `
-
-                        <div class="kosong">
-
-                            <h2>
-                                Belum Ada Berita
-                            </h2>
-
-                            <p>
-                                Admin belum menambahkan berita.
-                            </p>
-
-                        </div>
-
-                    `;
-
-                    return;
-                }
-
-
-                const berita =
-                    Object.values(data);
-
-
-                /* Berita terbaru paling atas */
-
-                berita.sort(
-                    function(a, b) {
-
-                        return (
-                            (b.waktu || 0) -
-                            (a.waktu || 0)
-                        );
-
-                    }
-                );
-
-
-                berita.forEach(
-                    function(item) {
-
-
-                        const card =
-                            document.createElement(
-                                "div"
-                            );
-
-
-                        card.className =
-                            "berita-card";
-
-
-                        let foto = "";
-
-
-                        if (
-                            item.gambar &&
-                            item.gambar !== ""
-                        ) {
-
-                            foto = `
-
-                                <img
-                                    class="berita-foto"
-                                    src="${item.gambar}"
-                                    alt="Foto berita"
-                                >
-
-                            `;
-
-                        }
-
-
-                        let ringkas =
-                            item.isi || "";
-
-
-                        if (
-                            ringkas.length > 160
-                        ) {
-
-                            ringkas =
-                                ringkas.substring(
-                                    0,
-                                    160
-                                ) + "...";
-
-                        }
-
-
-                        card.innerHTML = `
-
-                            ${foto}
-
-                            <div class="berita-info">
-
-                                <h2
-                                    class="berita-judul"
-                                >
-                                    ${escapeHTML(
-                                        item.judul ||
-                                        "Tanpa Judul"
-                                    )}
-                                </h2>
-
-
-                                <div
-                                    class="berita-tanggal"
-                                >
-                                    ${escapeHTML(
-                                        item.tanggal ||
-                                        ""
-                                    )}
-                                </div>
-
-
-                                <div
-                                    class="berita-ringkas"
-                                >
-                                    ${escapeHTML(
-                                        ringkas
-                                    )}
-                                </div>
-
-                            </div>
-
-                        `;
-
-
-                        card.onclick =
-                            function() {
-
-                                tampilkanDetail(
-                                    item
-                                );
-
-                            };
-
-
-                        container.appendChild(
-                            card
-                        );
-
-                    }
-                );
-
-            }
-        )
-
-        .catch(
-            function(error) {
-
-                container.innerHTML = `
-
-                    <div class="kosong">
-
-                        <h2>
-                            Gagal Memuat Berita
-                        </h2>
-
-                        <p>
-                            ${error.message}
-                        </p>
-
-                    </div>
-
-                `;
-
-            }
-        );
-
+const STORAGE_KEY="visioner48_news";
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);}
+function getNews(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch{return [];}}
+function dateOf(value){if(!value)return null;const d=new Date(value+"T00:00:00");return isNaN(d.getTime())?null:d;}
+const months=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
+const fullMonths=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function formatDate(value){const d=dateOf(value);return d?`${d.getDate()} ${fullMonths[d.getMonth()]} ${d.getFullYear()}`:(value||"Tanggal tidak tersedia");}
+function openNews(id){location.href="news-detail.html?id="+encodeURIComponent(String(id));}
+function renderNews(){
+ const keyword=(document.getElementById("searchNews").value||"").trim().toLowerCase();
+ const news=getNews().filter(item=>item&&String(item.judul||"").toLowerCase().includes(keyword)).reverse();
+ const featuredArea=document.getElementById("featuredArea");
+ const list=document.getElementById("newsList");
+ if(!news.length){featuredArea.innerHTML="";list.innerHTML='<div class="empty">Belum ada berita tersedia.</div>';return;}
+ const first=news[0];const d=dateOf(first.tanggal);
+ let dateNumber=d?d.getDate():"—";let month=d?months[d.getMonth()] : "NEWS";
+ featuredArea.innerHTML=`<div class="featured"><div class="feature-main"><div class="date-feature"><strong>${dateNumber}</strong><span>${month}</span></div><div class="feature-info"><span class="tag">✦ BERITA TERBARU</span><h3>${esc(first.judul||"Tanpa judul")}</h3><div class="meta">▦ ${esc(formatDate(first.tanggal))}</div></div></div><a class="detail-btn" href="news-detail.html?id=${encodeURIComponent(String(first.id??""))}">Baca Berita →</a></div>`;
+ list.innerHTML=news.slice(1).map(item=>{
+  const date=dateOf(item.tanggal);const day=date?date.getDate():"—";const mon=date?months[date.getMonth()] : "NEWS";
+  const preview=String(item.isi||"").slice(0,110);
+  return `<a class="news-card" href="news-detail.html?id=${encodeURIComponent(String(item.id??""))}"><div class="date-box"><strong>${day}</strong><span>${mon}</span></div><div class="card-content"><span class="tag">BERITA JKT48</span><h3>${esc(item.judul||"Tanpa judul")}</h3><p>${esc(preview)}${String(item.isi||"").length>110?"...":""}</p><p style="margin-top:5px">▦ ${esc(formatDate(item.tanggal))}</p></div><div class="arrow">›</div></a>`;
+ }).join("");
 }
-
-
-/* =========================================
-   TAMPILKAN DETAIL
-========================================= */
-
-function tampilkanDetail(item) {
-
-
-    /* Sembunyikan daftar */
-
-    document.getElementById(
-        "daftarBerita"
-    ).style.display =
-        "none";
-
-
-    /* Tampilkan detail */
-
-    document.getElementById(
-        "detail"
-    ).style.display =
-        "block";
-
-
-    /* Judul halaman */
-
-    document.getElementById(
-        "judulHalaman"
-    ).textContent =
-        "Detail News";
-
-
-    document.getElementById(
-        "subjudul"
-    ).textContent =
-        "Visioner48";
-
-
-    /* Judul berita */
-
-    document.getElementById(
-        "detailJudul"
-    ).textContent =
-        item.judul ||
-        "Tanpa Judul";
-
-
-    /* Tanggal */
-
-    document.getElementById(
-        "detailTanggal"
-    ).textContent =
-        item.tanggal ||
-        "";
-
-
-    /* Isi berita */
-
-    document.getElementById(
-        "detailIsi"
-    ).textContent =
-        item.isi ||
-        "";
-
-
-    /* Foto */
-
-    const foto =
-        document.getElementById(
-            "detailFoto"
-        );
-
-
-    if (
-        item.gambar &&
-        item.gambar !== ""
-    ) {
-
-        foto.src =
-            item.gambar;
-
-        foto.style.display =
-            "block";
-
-    } else {
-
-        foto.style.display =
-            "none";
-
-    }
-
-
-    /* Tombol */
-
-    document.getElementById(
-        "tombolKembaliDetail"
-    ).style.display =
-        "block";
-
-
-    document.getElementById(
-        "tombolHome"
-    ).style.display =
-        "none";
-
-}
-
-
-/* =========================================
-   KEMBALI KE DAFTAR
-========================================= */
-
-function kembaliKeDaftar() {
-
-
-    document.getElementById(
-        "detail"
-    ).style.display =
-        "none";
-
-
-    document.getElementById(
-        "daftarBerita"
-    ).style.display =
-        "block";
-
-
-    document.getElementById(
-        "judulHalaman"
-    ).textContent =
-        "News";
-
-
-    document.getElementById(
-        "subjudul"
-    ).textContent =
-        "Berita dan informasi Visioner48";
-
-
-    document.getElementById(
-        "tombolKembaliDetail"
-    ).style.display =
-        "none";
-
-
-    document.getElementById(
-        "tombolHome"
-    ).style.display =
-        "block";
-
-}
-
-
-/* =========================================
-   HOME
-========================================= */
-
-function kembaliHome() {
-
-    window.location.href =
-        "index.html";
-
-}
-
-
-/* =========================================
-   AMANKAN TEKS
-========================================= */
-
-function escapeHTML(text) {
-
-    return String(text)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
-}
-
-
-/* =========================================
-   MULAI
-========================================= */
-
-tampilkanDaftar();
-
+renderNews();
+window.addEventListener("storage",e=>{if(e.key===STORAGE_KEY)renderNews();});
 </script>
-
-
+<nav class="bottom-nav">
+ <a href="index.html" class="nav-item" data-page="index.html"><span class="nav-icon">⌂</span><span>Home</span></a>
+ <a href="member.html" class="nav-item" data-page="member.html"><span class="nav-icon">♙</span><span>Member</span></a>
+ <a href="game.html" class="nav-item" data-page="game.html"><span class="nav-icon">🎮</span><span>Game</span></a>
+ <a href="schedule.html" class="nav-item" data-page="schedule.html"><span class="nav-icon">▦</span><span>Schedule</span></a>
+ <a href="news.html" class="nav-item" data-page="news.html"><span class="nav-icon">▤</span><span>News</span></a>
+</nav>
+<script>
+const currentPage=location.pathname.split("/").pop()||"index.html";
+document.querySelectorAll(".nav-item").forEach(item=>{if(item.dataset.page===currentPage)item.classList.add("active");});
+</script>
 </body>
-
 </html>

@@ -1,672 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin News - Visioner48</title>
 
 <style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-* {
-    box-sizing: border-box;
+body{
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(circle at top left,#29205e,transparent 40%),
+ radial-gradient(circle at top right,#173c72,transparent 35%),
+ #080b18;
+ color:white;
+ min-height:100vh;
 }
 
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-
-    background:
-        linear-gradient(
-            135deg,
-            #111827,
-            #312e81
-        );
-
-    color: white;
-    min-height: 100vh;
+.container{
+ max-width:750px;
+ margin:auto;
+ padding:22px 16px 50px;
 }
 
-.container {
-    width: 100%;
-    max-width: 700px;
-    margin: auto;
+h1{font-size:25px;margin:15px 0 22px}
+h1 span{color:#8bbaff}
+
+.form,.news-item{
+ background:rgba(23,31,59,.8);
+ border:1px solid rgba(139,165,255,.17);
+ border-radius:17px;
+ padding:18px;
+ margin-bottom:16px;
 }
 
-.box {
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.18);
-    padding: 20px;
-    border-radius: 20px;
-    margin-bottom: 20px;
+.form h2,.news-item h3{margin-bottom:16px;font-size:17px}
+
+label{
+ display:block;
+ font-size:12px;
+ color:#b9c3dc;
+ margin:13px 0 7px;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 7px;
-    font-weight: bold;
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid rgba(139,165,255,.2);
+ border-radius:11px;
+ background:rgba(255,255,255,.07);
+ color:white;
+ outline:none;
+ font:inherit;
 }
 
-input,
-textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 10px;
-    background: rgba(0,0,0,0.20);
-    color: white;
-    font-size: 15px;
+textarea{
+ min-height:150px;
+ resize:vertical;
+ line-height:1.6;
 }
 
-textarea {
-    min-height: 160px;
-    resize: vertical;
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
 }
 
-input[type="file"] {
-    padding: 10px;
+.save{background:#668df5;color:white}
+.cancel{background:#39435f;color:white}
+.edit{background:#416bc9;color:white;margin-right:6px}
+.delete{background:#a9344c;color:white}
+
+.news-date{
+ color:#8bbaff;
+ font-size:11px;
+ margin-bottom:9px;
 }
 
-.preview {
-    width: 100%;
-    max-height: 350px;
-    object-fit: cover;
-    margin-top: 12px;
-    border-radius: 12px;
-    display: none;
+.news-content{
+ color:#b9c3dc;
+ font-size:13px;
+ line-height:1.6;
+ white-space:pre-wrap;
 }
 
-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 12px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 
-.tambah {
-    background: #16a34a;
-}
-
-.hapus {
-    background: #dc2626;
-}
-
-.kembali {
-    background: #4b5563;
-}
-
-.item {
-    background: rgba(0,0,0,0.20);
-    border: 1px solid rgba(255,255,255,0.12);
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 10px;
-}
-
-.item h3 {
-    margin-top: 0;
-}
-
-.status {
-    margin-top: 12px;
-    padding: 10px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.08);
-    display: none;
-}
-
+.empty{color:#aeb8d3;text-align:center;padding:25px}
 </style>
-
 </head>
 
 <body>
+<main class="container">
 
-<div class="container">
+<h1>ADMIN <span>NEWS</span></h1>
 
-<h1>Admin News</h1>
+<section class="form">
+ <h2 id="formTitle">Tambah Berita</h2>
 
-<div class="box">
+ <label>Judul Berita</label>
+ <input id="judul" placeholder="Masukkan judul berita">
 
-<h2>Tambah Berita</h2>
+ <label>Tanggal Berita</label>
+ <input id="tanggal" type="date">
 
-<label>
-Judul Berita
-</label>
+ <label>Isi Berita</label>
+ <textarea id="isi" placeholder="Tulis isi berita di sini..."></textarea>
 
-<input
-    type="text"
-    id="judul"
-    placeholder="Judul berita"
->
+ <button class="save" onclick="saveNews()">SIMPAN BERITA</button>
+ <button class="cancel" id="cancelBtn" onclick="resetForm()" style="display:none">BATAL EDIT</button>
+</section>
 
-<label>
-Isi Berita
-</label>
+<h2 style="margin:25px 0 15px">Daftar Berita</h2>
+<div id="newsList"></div>
 
-<textarea
-    id="isi"
-    placeholder="Tulis berita lengkap..."
-></textarea>
-
-<label>
-Foto Berita
-</label>
-
-<input
-    type="file"
-    id="foto"
-    accept="image/*"
->
-
-<img
-    id="preview"
-    class="preview"
->
-
-<button
-    class="tambah"
-    onclick="tambahBerita()"
->
-Tambahkan Berita
-</button>
-
-<div
-    id="status"
-    class="status"
-></div>
-
-</div>
-
-
-<div class="box">
-
-<h2>Daftar Berita</h2>
-
-<div id="daftarAdmin"></div>
-
-</div>
-
-
-<button
-    class="kembali"
-    onclick="kembaliAdmin()"
->
-Kembali ke Admin
-</button>
-
-</div>
-
-
-<!-- FIREBASE -->
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
+</main>
 
 <script>
-
-/* =========================
-   FIREBASE
-========================= */
-
-const firebaseConfig = {
-
-    apiKey:
-        "AIzaSyDvHngeBgcjPgdIVtlR5w_3apGiornP-W4",
-
-    authDomain:
-        "visioner48-9b51e.firebaseapp.com",
-
-    databaseURL:
-        "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app/",
-
-    projectId:
-        "visioner48-9b51e",
-
-    storageBucket:
-        "visioner48-9b51e.firebasestorage.app",
-
-    messagingSenderId:
-        "691930246088",
-
-    appId:
-        "1:691930246088:web:efd50a623e8321d97feefd"
-
-};
-
-firebase.initializeApp(firebaseConfig);
-
-const database =
-    firebase.database();
-
-const beritaRef =
-    database.ref(
-        "visioner48_news"
-    );
-
-
-/* =========================
-   FOTO
-========================= */
-
-let fotoData = "";
-
-document
-    .getElementById("foto")
-    .addEventListener(
-        "change",
-        function(event) {
-
-            const file =
-                event.target.files[0];
-
-            if (!file) {
-
-                fotoData = "";
-
-                document
-                    .getElementById("preview")
-                    .style.display = "none";
-
-                return;
-            }
-
-
-            const reader =
-                new FileReader();
-
-
-            reader.onload =
-                function(e) {
-
-                    fotoData =
-                        e.target.result;
-
-                    const preview =
-                        document.getElementById(
-                            "preview"
-                        );
-
-                    preview.src =
-                        fotoData;
-
-                    preview.style.display =
-                        "block";
-
-                };
-
-
-            reader.readAsDataURL(file);
-
-        }
-    );
-
-
-/* =========================
-   TAMBAH BERITA
-========================= */
-
-function tambahBerita() {
-
-    const judul =
-        document
-            .getElementById("judul")
-            .value
-            .trim();
-
-
-    const isi =
-        document
-            .getElementById("isi")
-            .value
-            .trim();
-
-
-    const status =
-        document.getElementById(
-            "status"
-        );
-
-
-    if (!judul) {
-
-        alert(
-            "Judul belum diisi."
-        );
-
-        return;
-
-    }
-
-
-    if (!isi) {
-
-        alert(
-            "Isi berita belum diisi."
-        );
-
-        return;
-
-    }
-
-
-    status.style.display =
-        "block";
-
-    status.innerHTML =
-        "Menyimpan berita...";
-
-
-    const beritaBaru = {
-
-        judul:
-            judul,
-
-        isi:
-            isi,
-
-        gambar:
-            fotoData,
-
-        tanggal:
-            new Date().toLocaleDateString(
-                "id-ID",
-                {
-                    day: "2-digit",
-                    month: "long",
-                    year: "numeric"
-                }
-            ),
-
-        waktu:
-            Date.now()
-
-    };
-
-
-    beritaRef
-        .push(beritaBaru)
-
-        .then(
-            function() {
-
-                alert(
-                    "Berita berhasil ditambahkan."
-                );
-
-
-                document
-                    .getElementById("judul")
-                    .value = "";
-
-
-                document
-                    .getElementById("isi")
-                    .value = "";
-
-
-                document
-                    .getElementById("foto")
-                    .value = "";
-
-
-                document
-                    .getElementById("preview")
-                    .style.display =
-                    "none";
-
-
-                fotoData = "";
-
-
-                status.innerHTML =
-                    "Berita tersimpan di Firebase.";
-
-
-                tampilkanAdmin();
-
-            }
-        )
-
-        .catch(
-            function(error) {
-
-                status.innerHTML =
-                    "Gagal menyimpan:<br>" +
-                    error.message;
-
-                alert(
-                    "Gagal menyimpan berita."
-                );
-
-            }
-        );
-
+const STORAGE_KEY="visioner48_news";
+let editingId=null;
+
+function getNews(){
+ try{
+  return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
+ }catch{
+  return [];
+ }
 }
 
-
-/* =========================
-   TAMPILKAN ADMIN
-========================= */
-
-function tampilkanAdmin() {
-
-    const container =
-        document.getElementById(
-            "daftarAdmin"
-        );
-
-
-    container.innerHTML =
-        "Memuat berita...";
-
-
-    beritaRef
-        .once("value")
-
-        .then(
-            function(snapshot) {
-
-                container.innerHTML =
-                    "";
-
-
-                const data =
-                    snapshot.val();
-
-
-                if (!data) {
-
-                    container.innerHTML =
-                        "<p>Belum ada berita.</p>";
-
-                    return;
-
-                }
-
-
-                const daftar =
-                    Object.entries(data);
-
-
-                daftar
-                    .sort(
-                        function(a,b) {
-
-                            return (
-                                (b[1].waktu || 0) -
-                                (a[1].waktu || 0)
-                            );
-
-                        }
-                    )
-
-
-                    .forEach(
-                        function(entry) {
-
-                            const key =
-                                entry[0];
-
-                            const item =
-                                entry[1];
-
-
-                            const div =
-                                document.createElement(
-                                    "div"
-                                );
-
-
-                            div.className =
-                                "item";
-
-
-                            div.innerHTML = `
-
-                                <h3>
-                                    ${escapeHTML(
-                                        item.judul ||
-                                        "Tanpa Judul"
-                                    )}
-                                </h3>
-
-                                <p>
-                                    ${escapeHTML(
-                                        item.tanggal ||
-                                        ""
-                                    )}
-                                </p>
-
-                                <button
-                                    class="hapus"
-                                    onclick="
-                                        hapusBerita(
-                                            '${key}'
-                                        )
-                                    "
-                                >
-                                    Hapus
-                                </button>
-
-                            `;
-
-
-                            container.appendChild(
-                                div
-                            );
-
-                        }
-                    );
-
-            }
-        )
-
-        .catch(
-            function(error) {
-
-                container.innerHTML =
-                    "Gagal membaca berita:<br>" +
-                    error.message;
-
-            }
-        );
-
+function setNews(data){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
-
-/* =========================
-   HAPUS
-========================= */
-
-function hapusBerita(key) {
-
-    if (
-        !confirm(
-            "Hapus berita ini?"
-        )
-    ) {
-
-        return;
-
-    }
-
-
-    beritaRef
-        .child(key)
-        .remove()
-
-        .then(
-            function() {
-
-                alert(
-                    "Berita berhasil dihapus."
-                );
-
-                tampilkanAdmin();
-
-            }
-        )
-
-        .catch(
-            function(error) {
-
-                alert(
-                    "Gagal menghapus:<br>" +
-                    error.message
-                );
-
-            }
-        );
-
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
 }
 
+function saveNews(){
+ const judul=document.getElementById("judul").value.trim();
+ const tanggal=document.getElementById("tanggal").value;
+ const isi=document.getElementById("isi").value.trim();
 
-/* =========================
-   AMANKAN TEKS
-========================= */
+ if(!judul||!tanggal||!isi){
+  alert("Lengkapi judul, tanggal, dan isi berita!");
+  return;
+ }
 
-function escapeHTML(text) {
+ let news=getNews();
 
-    return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+ if(editingId!==null){
+  news=news.map(item=>String(item.id)===String(editingId)
+   ? {...item,judul,tanggal,isi}
+   : item
+  );
+ }else{
+  news.push({
+   id:Date.now(),
+   judul,
+   tanggal,
+   isi
+  });
+ }
 
+ setNews(news);
+ resetForm();
+ renderNews();
+ alert("Berita berhasil disimpan!");
 }
 
+function editNews(id){
+ const item=getNews().find(x=>String(x.id)===String(id));
+ if(!item)return;
 
-/* =========================
-   KEMBALI
-========================= */
-
-function kembaliAdmin() {
-
-    window.location.href =
-        "admin.html";
-
+ editingId=id;
+ document.getElementById("judul").value=item.judul||"";
+ document.getElementById("tanggal").value=item.tanggal||"";
+ document.getElementById("isi").value=item.isi||"";
+ document.getElementById("formTitle").textContent="Edit Berita";
+ document.getElementById("cancelBtn").style.display="inline-block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function deleteNews(id){
+ if(!confirm("Yakin ingin menghapus berita ini?"))return;
 
-/* =========================
-   MULAI
-========================= */
+ setNews(getNews().filter(x=>String(x.id)!==String(id)));
+ renderNews();
 
-tampilkanAdmin();
+ if(String(editingId)===String(id))resetForm();
+}
 
+function resetForm(){
+ editingId=null;
+ document.getElementById("judul").value="";
+ document.getElementById("tanggal").value="";
+ document.getElementById("isi").value="";
+ document.getElementById("formTitle").textContent="Tambah Berita";
+ document.getElementById("cancelBtn").style.display="none";
+}
+
+function renderNews(){
+ const list=document.getElementById("newsList");
+ const news=getNews().slice().reverse();
+
+ if(!news.length){
+  list.innerHTML='<div class="empty">Belum ada berita.</div>';
+  return;
+ }
+
+ list.innerHTML=news.map(item=>`
+  <article class="news-item">
+   <div class="news-date">${esc(item.tanggal||"-")}</div>
+   <h3>${esc(item.judul||"Tanpa judul")}</h3>
+   <div class="news-content">${esc(item.isi||"")}</div>
+   <div class="actions">
+    <button class="edit" onclick="editNews('${esc(item.id)}')">EDIT</button>
+    <button class="delete" onclick="deleteNews('${esc(item.id)}')">HAPUS</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+renderNews();
 </script>
-
 </body>
 </html>

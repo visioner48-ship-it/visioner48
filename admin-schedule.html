@@ -1,415 +1,579 @@
+ 
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111111">
-<title>Admin Schedule - Sieshin48</title>
+<title>Admin Schedule - Visioner48</title>
 
 <style>
-*{box-sizing:border-box}
-:root{--red:#df001b;--bg:#101010;--panel:#1b1b1b;--text:#f5f5f5;--muted:#aaa;--border:#353535}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:20px 16px;background:#181818;border-bottom:2px solid var(--red)}
-header h1{font-size:23px;margin:0 0 7px}
-header p{font-size:13px;color:var(--muted);margin:0}
-main{max-width:850px;margin:auto;padding:17px 14px 45px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:20px}
-.panel h2{font-size:19px;margin:0 0 18px}
-label{display:block;font-size:13px;color:#ddd;margin-bottom:7px}
-input,select,textarea{display:block;width:100%;background:#101010;color:white;border:1px solid #454545;border-radius:8px;padding:12px;font:inherit;font-size:15px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#ed2440}
-textarea{min-height:100px;resize:vertical}
-.field{margin-bottom:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.btn{border:0;border-radius:8px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer}
-.primary{background:var(--red);color:white}
-.secondary{background:#333;color:white}
-.danger{background:#9e1020;color:white}
-.success{background:#087b55;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions .btn{flex:1}
-.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}
-#status{display:none;padding:12px;border-radius:8px;margin-bottom:15px;font-size:14px;line-height:1.5}
-#status.show{display:block}
-#status.ok{background:#123b2c;color:#a6ffcf}
-#status.error{background:#481a21;color:#ffb4bc}
-.schedule-row{border:1px solid var(--border);border-radius:10px;padding:13px;margin-top:11px}
-.schedule-row h3{font-size:16px;margin:0 0 7px;overflow-wrap:anywhere}
-.schedule-row p{font-size:13px;color:#bbb;line-height:1.6;margin:0 0 12px}
-.row-actions{display:flex;gap:8px}
-.row-actions button{flex:1}
-.empty{color:#aaa;text-align:center;padding:22px 0}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-@media(max-width:450px){
- .grid{grid-template-columns:1fr;gap:0}
- .panel{padding:14px}
- header h1{font-size:21px}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left,#29205d,transparent 40%),
+    radial-gradient(circle at bottom right,#142b60,transparent 40%),
+    #080812;
+  color: white;
+  min-height: 100vh;
+  padding: 20px 14px 50px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #aaa8c8;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(170,150,255,.2);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(20px);
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  color: #d5d0f0;
+  font-size: 13px;
+  margin: 14px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(170,150,255,.25);
+  background: rgba(10,10,30,.8);
+  color: white;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #967aff;
+}
+
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 11px;
+  padding: 12px 15px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg,#8957ff,#477dff);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.primary {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.secondary {
+  background: rgba(255,255,255,.12);
+}
+
+.danger {
+  background: #b52d55;
+}
+
+.edit {
+  background: #5265cf;
+}
+
+.member-form {
+  border: 1px solid rgba(150,130,255,.2);
+  background: rgba(255,255,255,.04);
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 12px;
+}
+
+.member-form h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.member-form button {
+  margin-top: 12px;
+}
+
+.member-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  background: rgba(255,255,255,.06);
+  border-radius: 12px;
+}
+
+.member-item img {
+  width: 48px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #222;
+}
+
+.member-item .member-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-item strong {
+  font-size: 12px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.member-item small {
+  color: #aaa8c8;
+  font-size: 11px;
+}
+
+.remove-member {
+  padding: 8px 10px;
+  background: #a62b4d;
+  font-size: 11px;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 13px;
+}
+
+.schedule-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(150,130,255,.16);
+}
+
+.schedule-item img {
+  width: 85px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #222;
+}
+
+.schedule-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-info h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.schedule-info p {
+  font-size: 11px;
+  color: #aaa8c8;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.actions button {
+  font-size: 11px;
+  padding: 8px 11px;
+}
+
+.empty {
+  color: #aaa8c8;
+  text-align: center;
+  font-size: 13px;
+  padding: 20px;
+}
+
+.preview {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 10px;
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+@media(max-width:420px) {
+  .schedule-item img {
+    width: 70px;
+    height: 85px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <h1>Admin Schedule</h1>
- <p>Sieshin48 · Kelola Show dan Event</p>
-</header>
+<div class="container">
 
-<main>
- <div id="status"></div>
+  <h1>Admin Schedule</h1>
+  <p class="subtitle">Kelola jadwal pertunjukan Visioner48</p>
 
- <section class="panel">
-  <h2 id="formTitle">Tambah Schedule</h2>
+  <section class="panel">
 
-  <form id="scheduleForm">
-   <div class="field">
-    <label for="title">Nama Show / Event *</label>
-    <input id="title" required maxlength="150"
-      placeholder="Contoh: ITADAKI♥LOVE">
-   </div>
+    <h2 id="formTitle">Tambah Jadwal Baru</h2>
 
-   <div class="grid">
-    <div class="field">
-     <label for="date">Tanggal *</label>
-     <input id="date" type="date" required>
-    </div>
-    <div class="field">
-     <label for="time">Jam (WIB)</label>
-     <input id="time" maxlength="40" placeholder="19:00 – 21:00">
-    </div>
-   </div>
+    <form id="scheduleForm">
 
-   <div class="grid">
-    <div class="field">
-     <label for="team">Tim</label>
-     <select id="team">
-      <option>Team Love</option>
-      <option>Team Dream</option>
-      <option>Team Passion</option>
-      <option>Trainee</option>
-      <option>JKT48</option>
-     </select>
-    </div>
-    <div class="field">
-     <label for="type">Jenis Schedule</label>
-     <select id="type">
-      <option>Show</option>
-      <option>Event</option>
-     </select>
-    </div>
-   </div>
+      <label>Nama Show / Acara</label>
+      <input
+        type="text"
+        id="nama"
+        placeholder="Contoh: Aturan Anti Cinta"
+        required
+      >
 
-   <div class="field">
-    <label for="lineup">Anggota yang tampil</label>
-    <textarea id="lineup" placeholder="Anindya Ramadhani&#10;Aurellia&#10;Aurhel Alana"></textarea>
-    <div class="hint">Tulis satu nama per baris. Nama akan tampil sebagai chip pada halaman detail.</div>
-   </div>
+      <label>Tim</label>
+      <select id="tim" required>
+        <option value="">Pilih Tim</option>
+        <option value="Love">Love</option>
+        <option value="Dream">Dream</option>
+        <option value="Passion">Passion</option>
+        <option value="Trainee">Trainee</option>
+        <option value="JKT48">JKT48</option>
+      </select>
 
-   <hr>
-   <h2>Periode Pembelian Tiket</h2>
+      <label>Jenis Acara</label>
+      <select id="jenis">
+        <option value="Show">Show</option>
+        <option value="Birthday">Birthday</option>
+        <option value="Anniversary">Anniversary</option>
+        <option value="STS">STS</option>
+        <option value="Last Show">Last Show</option>
+      </select>
 
-   <div class="field">
-    <label for="far">FAR — Mulai</label>
-    <input id="far" type="datetime-local">
-   </div>
-   <div class="field">
-    <label for="farEnd">FAR — Selesai</label>
-    <input id="farEnd" type="datetime-local">
-   </div>
+      <label>Tanggal</label>
+      <input type="date" id="tanggal" required>
 
-   <div class="field">
-    <label for="ofc">OFC — Mulai</label>
-    <input id="ofc" type="datetime-local">
-   </div>
-   <div class="field">
-    <label for="ofcEnd">OFC — Selesai</label>
-    <input id="ofcEnd" type="datetime-local">
-   </div>
+      <label>Jam</label>
+      <input type="time" id="jam" required>
 
-   <div class="field">
-    <label for="general">General — Mulai</label>
-    <input id="general" type="datetime-local">
-   </div>
-   <div class="field">
-    <label for="generalEnd">General — Selesai</label>
-    <input id="generalEnd" type="datetime-local">
-   </div>
+      <label>Lokasi Foto Jadwal</label>
+      <input
+        type="text"
+        id="foto"
+        placeholder="images/schedule/show1.jpg"
+        required
+      >
 
-   <div class="hint">
-    Kosongkan periode yang belum diumumkan. Waktu mengikuti zona waktu lokal perangkat, misalnya WIB.
-   </div>
+      <img id="previewFoto" class="preview" alt="Preview foto">
 
-   <div class="actions" style="margin-top:20px">
-    <button class="btn primary" type="submit" id="saveBtn">Simpan Schedule</button>
-    <button class="btn secondary" type="button" id="cancelBtn" hidden>Batal Edit</button>
-   </div>
-  </form>
- </section>
+      <label>Deskripsi Acara</label>
+      <textarea
+        id="deskripsi"
+        placeholder="Tulis informasi acara..."
+      ></textarea>
 
- <section class="panel">
-  <h2>Daftar Schedule</h2>
-  <p class="hint">Gunakan Edit untuk mengubah jadwal dan Hapus untuk menghapusnya.</p>
-  <div id="scheduleList"></div>
- </section>
+      <div style="margin-top:25px">
+        <h2>Line Up Member</h2>
+        <p class="subtitle" style="margin-bottom:10px">
+          Masukkan ID sesuai ID pada member-detail.html
+        </p>
+      </div>
 
- <section class="panel">
-  <h2>Cadangan Data</h2>
-  <p class="hint">Simpan cadangan sebelum mengganti perangkat atau membersihkan data browser.</p>
-  <div class="actions">
-   <button class="btn secondary" id="exportBtn" type="button">Ekspor JSON</button>
-   <button class="btn secondary" id="importBtn" type="button">Impor JSON</button>
-  </div>
-  <input id="importFile" type="file" accept=".json,application/json" hidden>
- </section>
+      <div class="member-form">
 
- <button class="btn secondary" style="width:100%" onclick="location.href='schedule.html'">
-  Lihat Halaman Schedule
- </button>
-</main>
+        <label>ID Member</label>
+        <input
+          type="number"
+          id="memberId"
+          placeholder="Contoh: 1"
+          min="1"
+        >
+
+        <label>Nama Member</label>
+        <input
+          type="text"
+          id="memberNama"
+          placeholder="Nama lengkap member"
+        >
+
+        <label>Foto Member</label>
+        <input
+          type="text"
+          id="memberFoto"
+          placeholder="images/members/member1.jpg"
+        >
+
+        <button type="button" onclick="tambahMember()">
+          + Tambah Member
+        </button>
+
+      </div>
+
+      <div id="memberList" class="member-list"></div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary" id="saveButton">
+          Simpan Jadwal
+        </button>
+        <button
+          type="button"
+          class="secondary"
+          id="cancelButton"
+          onclick="resetForm()"
+          style="display:none;margin-top:20px"
+        >
+          Batal
+        </button>
+      </div>
+
+    </form>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>Daftar Jadwal Tersimpan</h2>
+
+    <div id="scheduleList" class="schedule-list"></div>
+
+  </section>
+
+</div>
+ <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-"use strict";
+const firebaseConfig = {
+  apiKey: "AIzaSyDvHngeBgcjPgdIVtlR5w_3apGiornP-W4",
+  authDomain: "visioner48-9b51e.firebaseapp.com",
+  databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "visioner48-9b51e",
+  storageBucket: "visioner48-9b51e.firebasestorage.app",
+  messagingSenderId: "691930246088",
+  appId: "1:691930246088:web:efd50a623e8321d97feefd"
+};
 
-const KEY="sieshin48_schedules";
-const $=id=>document.getElementById(id);
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const scheduleRef = db.ref("visioner48_schedule");
 
-let schedules=[];
-let editingId=null;
+let schedules = [];
+let lineupSementara = [];
+let editId = null;
+const form = document.getElementById("scheduleForm");
 
-function newId(){
- return "sch-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+function aman(teks) {
+  return String(teks ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
 }
 
-function showStatus(message,type="ok"){
- const box=$("status");
- box.textContent=message;
- box.className="show "+type;
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function readData(){
- try{
-  const raw=localStorage.getItem(KEY);
-  if(!raw)return [];
-  const data=JSON.parse(raw);
-  return Array.isArray(data)?data:[];
- }catch(e){
-  showStatus("Gagal membaca data lokal. Periksa data browser.", "error");
-  return [];
- }
-}
-
-function saveData(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(schedules));
-  return true;
- }catch(e){
-  showStatus("Gagal menyimpan data. Penyimpanan browser mungkin penuh atau diblokir.", "error");
-  return false;
- }
-}
-
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function renderList(){
- const root=$("scheduleList");
-
- const sorted=[...schedules].sort((a,b)=>
-  String(a.date||"").localeCompare(String(b.date||""))
- );
-
- if(!sorted.length){
-  root.innerHTML='<div class="empty">Belum ada schedule.</div>';
-  return;
- }
-
- root.innerHTML=sorted.map(s=>`
-  <article class="schedule-row">
-   <h3>${esc(s.title||"Tanpa judul")}</h3>
-   <p>
-    ${esc(s.date||"Tanggal belum ditentukan")} · ${esc(s.time||"Waktu menyusul")} WIB<br>
-    ${esc(s.team||"JKT48")} · ${esc(s.type||"Show")}<br>
-    ${Array.isArray(s.lineup)?s.lineup.length:0} anggota
-   </p>
-   <div class="row-actions">
-    <button type="button" class="btn secondary" data-edit="${esc(s.id)}">Edit</button>
-    <button type="button" class="btn danger" data-delete="${esc(s.id)}">Hapus</button>
-   </div>
-  </article>
- `).join("");
-}
-
-function resetForm(){
- editingId=null;
- $("scheduleForm").reset();
- $("formTitle").textContent="Tambah Schedule";
- $("saveBtn").textContent="Simpan Schedule";
- $("cancelBtn").hidden=true;
-}
-
-function fieldValue(id){
- return $(id).value.trim();
-}
-
-function submitForm(event){
- event.preventDefault();
-
- const title=fieldValue("title");
- const date=fieldValue("date");
-
- if(!title||!date){
-  showStatus("Nama show dan tanggal wajib diisi.","error");
-  return;
- }
-
- const item={
-  id:editingId||newId(),
-  title,
-  date,
-  time:fieldValue("time"),
-  team:$("team").value,
-  type:$("type").value,
-  lineup:fieldValue("lineup")
-   .split(/\n/)
-   .map(name=>name.trim())
-   .filter(Boolean),
-  far:fieldValue("far"),
-  farEnd:fieldValue("farEnd"),
-  ofc:fieldValue("ofc"),
-  ofcEnd:fieldValue("ofcEnd"),
-  general:fieldValue("general"),
-  generalEnd:fieldValue("generalEnd")
- };
-
- if(item.lineup.length>100){
-  showStatus("Maksimal 100 nama anggota untuk satu jadwal.","error");
-  return;
- }
-
- const previous=schedules;
- if(editingId){
-  schedules=schedules.map(s=>String(s.id)===String(editingId)?item:s);
- }else{
-  schedules.push(item);
- }
-
- if(!saveData()){
-  schedules=previous;
-  return;
- }
-
- resetForm();
- renderList();
- showStatus(editingId?"Schedule berhasil diperbarui.":"Schedule berhasil ditambahkan.");
-}
-
-function editSchedule(id){
- const s=schedules.find(x=>String(x.id)===String(id));
- if(!s)return;
-
- editingId=s.id;
-
- $("title").value=s.title||"";
- $("date").value=s.date||"";
- $("time").value=s.time||"";
- $("team").value=s.team||"JKT48";
- $("type").value=s.type||"Show";
- $("lineup").value=Array.isArray(s.lineup)?s.lineup.join("\n"):"";
-
- ["far","farEnd","ofc","ofcEnd","general","generalEnd"].forEach(k=>{
-  $(k).value=s[k]||"";
- });
-
- $("formTitle").textContent="Edit Schedule";
- $("saveBtn").textContent="Simpan Perubahan";
- $("cancelBtn").hidden=false;
-
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function deleteSchedule(id){
- const s=schedules.find(x=>String(x.id)===String(id));
- if(!s)return;
-
- if(!confirm('Hapus schedule "'+s.title+'"?'))return;
-
- const previous=schedules;
- schedules=schedules.filter(x=>String(x.id)!==String(id));
-
- if(!saveData()){
-  schedules=previous;
-  return;
- }
-
- if(String(editingId)===String(id))resetForm();
-
- renderList();
- showStatus("Schedule berhasil dihapus.");
-}
-
-$("scheduleForm").addEventListener("submit",submitForm);
-$("cancelBtn").addEventListener("click",resetForm);
-
-$("scheduleList").addEventListener("click",event=>{
- const edit=event.target.closest("[data-edit]");
- const del=event.target.closest("[data-delete]");
-
- if(edit)editSchedule(edit.dataset.edit);
- if(del)deleteSchedule(del.dataset.delete);
+scheduleRef.on("value", snapshot => {
+  const value = snapshot.val() || {};
+  schedules = Object.entries(value).map(([key, item]) => ({...item, id: key}));
+  renderSchedules();
+}, error => {
+  console.error(error);
+  document.getElementById("scheduleList").innerHTML = '<p class="empty">Gagal membaca Firebase. Periksa Firebase Rules dan koneksi.</p>';
 });
 
-$("exportBtn").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify(schedules,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="sieshin48-schedule-backup.json";
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
- showStatus("Cadangan JSON dibuat. Simpan file tersebut di perangkat.");
-});
+function tambahMember() {
+  const id = document.getElementById("memberId").value.trim();
+  const nama = document.getElementById("memberNama").value.trim();
+  const foto = document.getElementById("memberFoto").value.trim();
+  if (!id || !nama || !foto) return alert("Isi ID, nama, dan foto member terlebih dahulu.");
+  if (lineupSementara.some(member => String(member.id) === String(id))) return alert("Member dengan ID tersebut sudah ada di lineup.");
+  lineupSementara.push({id: Number(id), nama, foto});
+  document.getElementById("memberId").value = "";
+  document.getElementById("memberNama").value = "";
+  document.getElementById("memberFoto").value = "";
+  renderLineup();
+}
 
-$("importBtn").addEventListener("click",()=>$("importFile").click());
+function hapusMember(index) {
+  lineupSementara.splice(index, 1);
+  renderLineup();
+}
 
-$("importFile").addEventListener("change",async event=>{
- const file=event.target.files[0];
- if(!file)return;
-
- try{
-  const parsed=JSON.parse(await file.text());
-  if(!Array.isArray(parsed)||parsed.some(s=>
-    !s||typeof s!=="object"||!s.id||!s.title||!s.date
-  )){
-   throw new Error("Format data tidak sesuai.");
+function renderLineup() {
+  const container = document.getElementById("memberList");
+  if (!lineupSementara.length) {
+    container.innerHTML = '<p class="empty">Belum ada member lineup.</p>';
+    return;
   }
+  container.innerHTML = lineupSementara.map((member,index) => `
+    <div class="member-item">
+      <img src="${aman(member.foto)}" alt="${aman(member.nama)}" onerror="this.style.display='none'">
+      <div class="member-text"><strong>${aman(member.nama)}</strong><small>ID Member: ${aman(member.id)}</small></div>
+      <button type="button" class="remove-member" onclick="hapusMember(${index})">Hapus</button>
+    </div>`).join("");
+}
 
-  if(!confirm("Impor akan mengganti seluruh daftar schedule saat ini. Lanjutkan?"))return;
-
-  const previous=schedules;
-  schedules=parsed;
-
-  if(!saveData()){
-   schedules=previous;
-   return;
+function renderSchedules() {
+  const container = document.getElementById("scheduleList");
+  if (!schedules.length) {
+    container.innerHTML = '<p class="empty">Belum ada jadwal tersimpan.</p>';
+    return;
   }
+  schedules.sort((a,b) => String(a.tanggal||"").localeCompare(String(b.tanggal||"")));
+  container.innerHTML = schedules.map(schedule => `
+    <div class="schedule-item">
+      <img src="${aman(schedule.foto)}" alt="${aman(schedule.nama)}" onerror="this.style.display='none'">
+      <div class="schedule-info">
+        <h3>${aman(schedule.nama)}</h3>
+        <p>Tim: ${aman(schedule.tim)}<br>Jenis: ${aman(schedule.jenis || "Show")}<br>Tanggal: ${aman(schedule.tanggal)}<br>Jam: ${aman(schedule.jam)}<br>Lineup: ${(schedule.lineup || []).length} member</p>
+        <div class="actions">
+          <button type="button" class="edit" onclick="editSchedule('${aman(schedule.id)}')">Edit</button>
+          <button type="button" class="danger" onclick="hapusSchedule('${aman(schedule.id)}')">Hapus</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
 
-  resetForm();
-  renderList();
-  showStatus("Data schedule berhasil diimpor.");
- }catch(e){
-  showStatus("Gagal impor: file JSON tidak valid atau strukturnya salah.","error");
- }finally{
-  event.target.value="";
- }
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const data = {
+    nama: document.getElementById("nama").value.trim(),
+    tim: document.getElementById("tim").value,
+    jenis: document.getElementById("jenis").value,
+    tanggal: document.getElementById("tanggal").value,
+    jam: document.getElementById("jam").value,
+    foto: document.getElementById("foto").value.trim(),
+    deskripsi: document.getElementById("deskripsi").value.trim(),
+    lineup: lineupSementara.map(member => ({...member})),
+    updatedAt: Date.now()
+  };
+  if (!data.nama || !data.tim || !data.tanggal || !data.jam || !data.foto) return alert("Lengkapi data jadwal terlebih dahulu.");
+  const saveButton = document.getElementById("saveButton");
+  saveButton.disabled = true;
+  saveButton.textContent = "Menyimpan...";
+  try {
+    if (editId) {
+      await scheduleRef.child(editId).update(data);
+    } else {
+      const newRef = scheduleRef.push();
+      await newRef.set({...data, createdAt: Date.now()});
+    }
+    resetForm();
+    alert("Jadwal berhasil disimpan ke Firebase!");
+  } catch (error) {
+    console.error(error);
+    alert("Gagal menyimpan jadwal: " + error.message);
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = editId ? "Simpan Perubahan" : "Simpan Jadwal";
+  }
 });
 
-schedules=readData();
-renderList();
+function editSchedule(id) {
+  const schedule = schedules.find(item => String(item.id) === String(id));
+  if (!schedule) return;
+  editId = schedule.id;
+  document.getElementById("nama").value = schedule.nama || "";
+  document.getElementById("tim").value = schedule.tim || "";
+  document.getElementById("jenis").value = schedule.jenis || "Show";
+  document.getElementById("tanggal").value = schedule.tanggal || "";
+  document.getElementById("jam").value = schedule.jam || "";
+  document.getElementById("foto").value = schedule.foto || "";
+  document.getElementById("deskripsi").value = schedule.deskripsi || "";
+  lineupSementara = Array.isArray(schedule.lineup) ? schedule.lineup.map(member => ({...member})) : [];
+  document.getElementById("formTitle").textContent = "Edit Jadwal";
+  document.getElementById("saveButton").textContent = "Simpan Perubahan";
+  document.getElementById("cancelButton").style.display = "block";
+  renderLineup();
+  tampilkanPreview();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+async function hapusSchedule(id) {
+  if (!confirm("Yakin ingin menghapus jadwal ini?")) return;
+  try {
+    await scheduleRef.child(id).remove();
+    if (String(editId) === String(id)) resetForm();
+    alert("Jadwal berhasil dihapus dari Firebase.");
+  } catch (error) {
+    console.error(error);
+    alert("Gagal menghapus jadwal: " + error.message);
+  }
+}
+
+function resetForm() {
+  form.reset();
+  editId = null;
+  lineupSementara = [];
+  document.getElementById("formTitle").textContent = "Tambah Jadwal Baru";
+  document.getElementById("saveButton").textContent = "Simpan Jadwal";
+  document.getElementById("cancelButton").style.display = "none";
+  renderLineup();
+  tampilkanPreview();
+}
+
+function tampilkanPreview() {
+  const foto = document.getElementById("foto").value.trim();
+  const preview = document.getElementById("previewFoto");
+  if (foto) { preview.src = foto; preview.style.display = "block"; }
+  else { preview.removeAttribute("src"); preview.style.display = "none"; }
+}
+
+document.getElementById("foto").addEventListener("input", tampilkanPreview);
+renderLineup();
+
 </script>
+
 </body>
 </html>

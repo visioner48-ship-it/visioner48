@@ -1,184 +1,409 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Detail Schedule - Sieshin48</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule Detail - Visioner48</title>
 
 <style>
-*{box-sizing:border-box}
-:root{--red:#df001b;--ink:#fff;--blue:rgba(251, 77, 77, 1);--pale:#rgba(112, 4, 4, 1)}
-body{margin:0;background:rgba(0, 0, 0, 0.89);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{height:76px;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;padding:0 18px;border-bottom:1px solid #eee;position:sticky;top:0;background:#df001b;z-index:2}
-.back{border:0;background:none;text-align:left;padding:8px 0;font-size:17px;color:#111;cursor:pointer;white-space:nowrap}
-.heading{text-align:center;font-size:20px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.login{justify-self:end;background:var(--red);color:white;border:0;border-radius:25px;padding:10px 18px;font-size:16px}
-main{max-width:850px;margin:0 auto;padding:25px 20px 45px}
-.teamline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.pill{background:#fbe7eb;color:#c60020;border-radius:20px;padding:7px 13px;font-size:14px}
-.section-title{font-size:21px;margin:18px 0 18px;font-weight:400}
-.period{margin:0 0 22px;padding-left:24px}
-.period li{padding-left:4px;margin-bottom:20px;font-size:18px;line-height:1.65}
-.period strong{font-weight:700}
-.members-title{font-size:21px;margin:22px 0 22px}
-.members{display:flex;flex-wrap:wrap;gap:9px 10px;margin-bottom:28px}
-.member{border:0;background:#fbe7eb;color:#c60020;border-radius:25px;padding:7px 14px;font-size:17px}
-.notice-title{background:var(--blue);color:#fff;font-size:20px;font-weight:700;padding:12px 14px}
-.notice{background:var(--pale);padding:13px 14px;font-size:17px;line-height:1.65}
-.notice ul{margin:0;padding-left:22px}
-.notice li{padding-left:2px;margin-bottom:7px}
-.info{margin-top:22px;border-top:1px solid #eee;padding-top:16px;font-size:15px;color:#666;line-height:1.6}
-.back-bottom{margin-top:25px;background:var(--red);color:#fff;border:0;border-radius:25px;padding:12px 22px;font-size:16px;cursor:pointer}
-.empty{text-align:center;padding:60px 15px}
-.empty h2{font-size:22px}
-.empty p{color:#666;line-height:1.6}
-@media(max-width:480px){
- header{height:62px;padding:0 12px;grid-template-columns:1fr 1.8fr 1fr}
- .back{font-size:15px}
- .heading{font-size:17px}
- .login{font-size:14px;padding:9px 14px}
- main{padding:22px 16px 35px}
- .section-title,.members-title{font-size:19px}
- .period li{font-size:17px;line-height:1.65;margin-bottom:18px}
- .member{font-size:16px;padding:7px 12px}
- .notice-title{font-size:19px}
- .notice{font-size:16px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, #29205e 0%, transparent 40%),
+    radial-gradient(circle at top right, #173c72 0%, transparent 35%),
+    #080b18;
+  color: white;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+
+/* BREADCRUMB */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0 22px;
+  font-size: 13px;
+  color: #aaaec5;
+}
+
+.breadcrumb a {
+  color: #8bbaff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.breadcrumb a:hover {
+  color: white;
+}
+
+.breadcrumb .current {
+  color: white;
+  font-weight: bold;
+}
+
+/* FOTO SHOW */
+.show-photo-wrap {
+  width: 100%;
+  height: 310px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+  background: linear-gradient(135deg, #24204d, #102d58);
+  border: 1px solid rgba(151, 174, 255, .2);
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+.show-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 8, 22, .9),
+    transparent 70%
+  );
+}
+
+.show-title {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+  z-index: 2;
+}
+
+.show-title h1 {
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.team-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(95, 130, 255, .25);
+  border: 1px solid rgba(145, 175, 255, .4);
+  font-size: 12px;
+}
+
+/* CARD */
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(23, 31, 59, .75);
+  border: 1px solid rgba(139, 165, 255, .17);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+  backdrop-filter: blur(15px);
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.info-item {
+  background: rgba(255,255,255,.055);
+  padding: 15px;
+  border-radius: 13px;
+}
+
+.info-label {
+  font-size: 11px;
+  color: #9ba9ce;
+  margin-bottom: 8px;
+}
+
+.info-value {
+  font-size: 14px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d4d9eb;
+  white-space: pre-wrap;
+}
+
+/* LINE UP */
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+}
+
+.member img {
+  width: 100%;
+  height: 190px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center top;
+  background: #242b48;
+}
+
+.member span {
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  color: #aeb7d0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media(max-width: 480px) {
+  .show-photo-wrap {
+    height: 250px;
+  }
+
+  .show-title h1 {
+    font-size: 22px;
+  }
+
+  .container {
+    padding: 13px;
+  }
+
+  .card {
+    padding: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
-<header>
-  <button class="back" onclick="goBack()"></button>
-  <div class="heading" id="headerTitle">Schedule</div>
-  <button class="login" onclick="alert('Fitur login belum diaktifkan.')"></button>
-</header>
 
-<main id="content"></main>
+<main class="container">
+
+  <nav class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    <a href="schedule.html">Schedule</a>
+    <span>/</span>
+    <span class="current" id="breadcrumbName">Detail Show</span>
+  </nav>
+
+  <div id="detailContent">
+    <p class="empty">Memuat schedule...</p>
+  </div>
+
+</main>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-const KEY="sieshin48_schedules";
-
-const fallbackSchedule={
- id:"show-love",
- date:"2026-10-02",
- team:"Team Love",
- type:"Show",
- title:"ITADAKI♥LOVE",
- time:"19:00 – 21:00",
- lineup:[
-  "Anindya Ramadhani","Aurellia","Aurhel Alana",
-  "Cynthia Yaputera","Fiony Alveria","Fritzy Rosmerian",
-  "Grace Octaviani","Indah Cahya","Jazlyn Trisha",
-  "Michelle Alexandra","Nayla Suji"
- ],
- far:"2026-09-27T21:45",
- farEnd:"2026-09-28T18:00",
- ofc:"2026-09-27T21:45",
- ofcEnd:"2026-09-29T18:00",
- general:"2026-09-28T18:00",
- generalEnd:"2026-09-30T18:00"
+const firebaseConfig = {
+  apiKey: "AIzaSyDvHngeBgcjPgdIVtlR5w_3apGiornP-W4",
+  authDomain: "visioner48-9b51e.firebaseapp.com",
+  databaseURL: "https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "visioner48-9b51e",
+  storageBucket: "visioner48-9b51e.firebasestorage.app",
+  messagingSenderId: "691930246088",
+  appId: "1:691930246088:web:efd50a623e8321d97feefd"
 };
 
-function getSchedule(){
- let data=[];
- try{
-  data=JSON.parse(localStorage.getItem(KEY)||"[]");
- }catch(e){}
- const id=new URLSearchParams(location.search).get("id");
- return data.find(s=>String(s.id)===id)||
-        (id===fallbackSchedule.id?fallbackSchedule:null);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
 }
 
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+const db = firebase.database();
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
-function formatDate(value){
- if(!value)return "Belum ditentukan";
- const d=new Date(value);
- if(isNaN(d.getTime()))return esc(value);
- return d.toLocaleString("id-ID",{
-  weekday:"long",day:"2-digit",month:"long",year:"numeric",
-  hour:"2-digit",minute:"2-digit",hour12:false
- }).replace(/\./g,":")+" WIB";
+function formatDate(date) {
+  if (!date) return "-";
+  const d = new Date(date + "T00:00:00");
+  if (isNaN(d.getTime())) return date;
+
+  return d.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
 }
 
-function periodItem(name,start,end){
- return `<li>${esc(name)}<br>
- ${formatDate(start)} – ${formatDate(end)}</li>`;
+function normalizeLineup(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value.filter(Boolean);
+  if (typeof value === "object") return Object.values(value).filter(Boolean);
+  return [];
 }
 
-function render(){
- const s=getSchedule();
- const content=document.getElementById("content");
+async function loadScheduleDetail() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const content = document.getElementById("detailContent");
 
- if(!s){
-  document.getElementById("headerTitle").textContent="Detail Schedule";
-  content.innerHTML=`
-   <div class="empty">
-    <h2>Schedule tidak ditemukan</h2>
-    <p>Jadwal ini tidak tersedia di penyimpanan browser. Kembali ke daftar schedule dan pilih jadwal yang tersedia.</p>
-    <button class="back-bottom" onclick="goBack()">Kembali ke Schedule</button>
-   </div>`;
-  return;
- }
+  if (!id) {
+    content.innerHTML = `
+      <div class="card">
+        <h2>ID Schedule tidak ditemukan</h2>
+        <p class="empty">Buka detail melalui tombol Lihat Detail pada halaman Schedule.</p>
+      </div>`;
+    return;
+  }
 
- document.title=s.title+" - Sieshin48";
- document.getElementById("headerTitle").textContent=s.title;
+  try {
+    const snapshot = await db.ref("visioner48_schedule").child(id).once("value");
+    const schedule = snapshot.val();
 
- const lineup=Array.isArray(s.lineup)?s.lineup:[];
- const periods=(s.far||s.farEnd||s.ofc||s.ofcEnd||s.general||s.generalEnd)
- ? periodItem("FAR",s.far,s.farEnd)+
-   periodItem("OFC",s.ofc,s.ofcEnd)+
-   periodItem("General",s.general,s.generalEnd)
- : `<li>Informasi periode pembelian tiket belum diumumkan.</li>`;
+    if (!schedule) {
+      content.innerHTML = `
+        <div class="card">
+          <h2>Schedule tidak ditemukan</h2>
+          <p class="empty">Data acara dengan ID tersebut tidak ditemukan di Firebase.</p>
+        </div>`;
+      return;
+    }
 
- content.innerHTML=`
-  <div class="teamline">
-   <span class="pill">${esc(s.team||"JKT48")}</span>
-   <span class="pill">${esc(s.type||"Show")}</span>
-   <span class="pill">${esc(s.date||"Tanggal menyusul")}</span>
-  </div>
+    const nama = schedule.nama || "Nama Show";
+    document.getElementById("breadcrumbName").textContent = nama;
 
-  <div class="section-title">Periode Pembelian</div>
-  <ul class="period">${periods}</ul>
+    const foto = schedule.foto || "";
+    const lineup = normalizeLineup(schedule.lineup);
 
-  <div class="members-title">Anggota yang tampil</div>
-  <div class="members">
-   ${lineup.length
-    ?lineup.map(name=>`<span class="member">${esc(name)}</span>`).join("")
-    :'<span>Daftar member belum diumumkan.</span>'}
-  </div>
+    const lineupHTML = lineup.length
+      ? lineup.map(member => {
+          if (typeof member === "string") {
+            member = { nama: member };
+          }
 
-  <div class="notice-title">Harap diperhatikan</div>
-  <div class="notice">
-   <ul>
-    <li>Satu email hanya berlaku untuk satu orang.</li>
-    <li>Pemesanan dapat dibatalkan apabila nama pada email pemesanan tidak sama dengan nama pada ID.</li>
-    <li>Pastikan datang sesuai jadwal dan ketentuan penyelenggara untuk pengambilan tiket.</li>
-    <li>Pendaftar perlu mengikuti ketentuan keanggotaan dan pembelian tiket yang berlaku.</li>
-    <li>Periksa pengumuman resmi JKT48 untuk informasi harga tiket, ketentuan masuk, dan perubahan jadwal.</li>
-   </ul>
-  </div>
+          const memberId = member.id || "";
+          const memberNama = member.nama || member.name || "Member";
+          const memberFoto = member.foto || member.photo || "";
 
-  <div class="info">
-   <strong>${esc(s.title)}</strong><br>
-   ${esc(s.date||"Tanggal menyusul")} · ${esc(s.time||"Waktu menyusul")} WIB<br>
-   Informasi periode dan ketentuan tiket pada halaman ini merupakan contoh yang dapat kamu sesuaikan.
-  </div>
+          const href = memberId
+            ? `member-detail.html?id=${encodeURIComponent(memberId)}`
+            : "javascript:void(0)";
 
-  <button class="back-bottom" onclick="goBack()">Kembali ke Schedule</button>
- `;
+          return `
+            <a class="member" href="${href}">
+              ${memberFoto ? `
+                <img src="${escapeHTML(memberFoto)}"
+                     alt="${escapeHTML(memberNama)}"
+                     onerror="this.style.display='none'">
+              ` : ""}
+              <span>${escapeHTML(memberNama)}</span>
+            </a>`;
+        }).join("")
+      : `<p class="empty">Line-up belum ditambahkan.</p>`;
+
+    content.innerHTML = `
+      <section class="show-photo-wrap">
+        ${foto ? `
+          <img class="show-photo"
+               src="${escapeHTML(foto)}"
+               alt="Foto ${escapeHTML(nama)}"
+               onerror="this.style.display='none'">
+        ` : ""}
+
+        <div class="photo-overlay"></div>
+
+        <div class="show-title">
+          <h1>${escapeHTML(nama)}</h1>
+          <span class="team-badge">${escapeHTML(schedule.tim || "JKT48")}</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Informasi Show</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Tanggal</div>
+            <div class="info-value">${escapeHTML(formatDate(schedule.tanggal))}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Waktu</div>
+            <div class="info-value">${escapeHTML(schedule.jam || "-")}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Tim</div>
+            <div class="info-value">${escapeHTML(schedule.tim || "JKT48")}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Jenis Acara</div>
+            <div class="info-value">${escapeHTML(schedule.jenis || "Show")}</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Deskripsi</h2>
+        <p class="description">${escapeHTML(schedule.deskripsi || "Belum ada deskripsi show.")}</p>
+      </section>
+
+      <section class="card">
+        <h2>Line-up Member</h2>
+        <div class="lineup">${lineupHTML}</div>
+      </section>
+    `;
+  } catch (error) {
+    console.error("Firebase Schedule Detail Error:", error);
+    content.innerHTML = `
+      <div class="card">
+        <h2>Gagal memuat schedule</h2>
+        <p class="empty">Periksa koneksi internet dan Firebase Rules untuk visioner48_schedule, lalu muat ulang halaman.</p>
+      </div>`;
+  }
 }
 
-function goBack(){
- location.href="schedule.html";
-}
-render();
+loadScheduleDetail();
 </script>
+
 </body>
 </html>
