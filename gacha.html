@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gacha JKT48 - Visioner48</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;color:white;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#10051c,#080b20,#160b29);
+}
+.container{max-width:850px;margin:auto}
+.nav{margin:10px 0 25px;color:#aaa;font-size:13px}
+.nav a{color:#aaa;text-decoration:none}
+.logo,.panel{
+ background:rgba(255,255,255,.055);
+ border:1px solid rgba(255,255,255,.1);
+ border-radius:20px;padding:18px;margin-bottom:18px;
+}
+.logo{display:flex;justify-content:space-between;align-items:center}
+.logo b{font-size:22px}
+.logo span{font-size:12px;color:#aaa}
+h1{text-align:center;color:#c084fc;margin-top:45px}
+.subtitle{text-align:center;color:#aaa;margin-bottom:30px}
+.stats{display:flex;justify-content:space-between;align-items:center}
+.points{font-size:27px;color:#facc15;font-weight:bold}
+.rarities{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.rarity{text-align:center;padding:17px 4px;border-radius:15px;background:#100e19}
+.rarity small{display:block;color:#aaa;margin-top:8px}
+.common{color:#4ade80}
+.rare{color:#60a5fa}
+.legendary{color:#e879f9}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{
+ padding:15px;border:0;border-radius:13px;color:white;
+ font-weight:bold;cursor:pointer;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.one{background:linear-gradient(100deg,#7138b8,#3158c9)}
+.ten{background:linear-gradient(100deg,#b52d9b,#642ac4)}
+.status{font-size:12px;color:#aaa;margin-top:12px}
+input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #444;background:#171326;color:white;
+}
+.results,.collection{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;
+}
+.card{
+ overflow:hidden;border-radius:17px;padding:7px;text-align:center;
+ background:#171326;border:2px solid #555;min-width:0;
+}
+.card img{
+ width:100%;aspect-ratio:3/4;object-fit:cover;
+ display:block;border-radius:11px;border:1px solid #ffffff33;
+}
+.card.common{border-color:#4ade80;box-shadow:0 0 12px #4ade8033}
+.card.rare{border-color:#60a5fa;box-shadow:0 0 14px #60a5fa44}
+.card.legendary{
+ border-color:#d879ff;
+ background:linear-gradient(145deg,#40136c,#171326,#552080);
+ box-shadow:0 0 18px #c026f355,inset 0 0 14px #d879ff33;
+}
+.card-info{padding:10px 3px 7px}
+.card-info b{font-size:13px;display:block}
+.card-info small{font-size:11px;color:#ccc;display:block;margin-top:6px}
+.rarity-label{
+ display:inline-block;margin-top:8px;padding:5px 9px;
+ border-radius:20px;background:#ffffff12;font-size:10px;font-weight:bold;
+}
+.common .rarity-label{color:#4ade80}
+.rare .rarity-label{color:#60a5fa}
+.legendary .rarity-label{color:#f0abfc}
+.empty{color:#888;text-align:center;padding:28px 5px;grid-column:1/-1}
+.blindbox{
+ cursor:pointer;text-align:center;min-width:0;
+ padding:10px;border-radius:16px;
+ background:#171326;border:1px solid #ffffff22;
+}
+.blindbox img{
+ width:100%;max-width:180px;aspect-ratio:1/1;
+ object-fit:contain;display:block;margin:auto;
+ animation:float 2s infinite ease-in-out;
+}
+.blindbox b{font-size:11px;color:#e9d5ff;display:block;margin-top:8px}
+.blindbox.opening img{animation:shake .55s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes shake{
+ 0%,100%{transform:rotate(0)}
+ 25%{transform:rotate(-12deg) scale(1.05)}
+ 50%{transform:rotate(12deg) scale(1.05)}
+ 75%{transform:rotate(-8deg)}
+}
+.reveal{animation:reveal .65s ease}
+@keyframes reveal{
+ from{opacity:0;transform:scale(.3)}
+ to{opacity:1;transform:scale(1)}
+}
+.history-item{
+ padding:12px 0;border-bottom:1px solid #292333;
+ font-size:13px;color:#ccc;overflow:hidden;
+}
+.leader-score{float:right;color:#facc15;font-weight:bold}
+@media(max-width:480px){
+ .results,.collection{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rarities{gap:5px}
+ .rarity{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="nav">
+<a href="index.html">Home</a> /
+<a href="game.html">Game</a> / Gacha JKT48
+</div>
+
+<div class="logo">
+<b>VISIONER<span style="color:#a78bfa">48</span></b>
+<span>GACHA JKT48</span>
+</div>
+
+<h1>GACHA JKT48</h1>
+<p class="subtitle">Kumpulkan kartu member favoritmu!</p>
+
+<div class="panel stats">
+ <div>
+  <small>PEMAIN</small>
+  <div id="playerName">Belum masuk</div>
+ </div>
+ <div style="text-align:right">
+  <small>TOTAL POIN</small>
+  <div class="points" id="points">0</div>
+ </div>
+</div>
+
+<div class="panel" id="loginPanel">
+ <h3>MASUK GAME</h3>
+ <input id="nameInput" placeholder="Masukkan nama pemain" maxlength="25">
+ <br><br>
+ <button class="one" style="width:100%" onclick="enterGame()">MASUK</button>
+ <p class="status" id="connection">Menyiapkan game...</p>
+</div>
+
+<div class="panel">
+ <h3>TINGKAT KELANGKAAN</h3>
+ <div class="rarities">
+  <div class="rarity common"><b>GAMPANG</b><small>70%</small><small>150 POIN</small></div>
+  <div class="rarity rare"><b>SEDANG</b><small>25%</small><small>500 POIN</small></div>
+  <div class="rarity legendary"><b>LANGKA</b><small>5%</small><small>1.000 POIN</small></div>
+ </div>
+</div>
+
+<div class="panel">
+ <h3>MULAI GACHA</h3>
+ <div class="buttons">
+  <button class="one" id="btnOne" onclick="doGacha(1)" disabled>GACHA 1X</button>
+  <button class="ten" id="btnTen" onclick="doGacha(10)" disabled>GACHA 10X</button>
+ </div>
+ <p id="dailyLimit" style="text-align:center;color:#facc15;font-weight:bold">
+  Kesempatan hari ini: 5/5
+ </p>
+ <p class="status" id="saveStatus">Masuk untuk mulai bermain.</p>
+</div>
+
+<div class="panel">
+ <h3>BLIND BOX</h3>
+ <div class="results" id="blindboxArea">
+  <div class="empty">Pilih Gacha untuk mendapatkan kartu.</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h3 id="collectionTitle">KOLEKSI KARTU (0/58)</h3>
+ <div class="collection" id="collection">
+  <div class="empty">Kamu belum memiliki kartu.</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h3>LEADERBOARD GACHA</h3>
+ <div id="gachaLeaderboard">
+  <div class="empty">Masuk untuk melihat leaderboard.</div>
+ </div>
+</div>
+
+<div class="panel">
+ <h3>RIWAYAT GACHA</h3>
+ <div id="history"><div class="empty">Belum ada riwayat.</div></div>
+</div>
+
+</div>
+
+<script>
+// FIREBASE CONFIG
+const firebaseConfig={
+ apiKey:"ISI_API_KEY_FIREBASE",
+ authDomain:"visioner48-9b51e.firebaseapp.com",
+ databaseURL:"https://visioner48-9b51e-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"visioner48-9b51e",
+ storageBucket:"visioner48-9b51e.firebasestorage.app",
+ messagingSenderId:"ISI_MESSAGING_SENDER_ID",
+ appId:"ISI_APP_ID"
+};
+
+let database=null;
+let firebaseReady=false;
+
+try{
+ if(firebaseConfig.apiKey!=="ISI_API_KEY_FIREBASE" &&
+ typeof firebase!=="undefined"){
+  firebase.initializeApp(firebaseConfig);
+  database=firebase.database();
+  firebaseReady=true;
+ }
+}catch(e){
+ console.error("Firebase init:",e);
+}
+
+// DATA 58 MEMBER
+const members=[];
+for(let i=1;i<=58;i++){
+ members.push({
+  id:i,
+  name:"Member "+i,
+  image:"images/members/member"+i+".jpg"
+ });
+}
+
+// IDENTITAS PEMAIN
+let playerId=localStorage.getItem("visioner48_gacha_id");
+
+if(!playerId){
+ playerId="player_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+ localStorage.setItem("visioner48_gacha_id",playerId);
+}
+
+let player=null;
+let playerRef=null;
+let busy=false;
+
+function loadLocal(){
+ try{
+  return JSON.parse(
+   localStorage.getItem("visioner48_gacha_data_"+playerId)
+  );
+ }catch(e){
+  return null;
+ }
+}
+
+function saveLocal(){
+ localStorage.setItem(
+  "visioner48_gacha_data_"+playerId,
+  JSON.stringify(player)
+ );
+}
+
+// BATAS 5X PER HARI
+const DAILY_LIMIT=5;
+
+function getToday(){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Asia/Jakarta",
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
+ }).formatToParts(new Date());
+
+ const data={};
+ parts.forEach(p=>data[p.type]=p.value);
+
+ return data.year+"-"+data.month+"-"+data.day;
+}
+
+function getDailyData(){
+ const key="visioner48_gacha_daily_"+playerId;
+ let data;
+
+ try{
+  data=JSON.parse(localStorage.getItem(key));
+ }catch(e){
+  data=null;
+ }
+
+ if(!data||data.date!==getToday()){
+  data={date:getToday(),used:0};
+  localStorage.setItem(key,JSON.stringify(data));
+ }
+
+ return data;
+}
+
+function updateDailyLimit(){
+ if(!player)return;
+
+ const daily=getDailyData();
+ const remaining=Math.max(0,DAILY_LIMIT-daily.used);
+
+ document.getElementById("dailyLimit").textContent=
+  "Kesempatan hari ini: "+remaining+"/"+DAILY_LIMIT;
+
+ document.getElementById("btnOne").disabled=busy||remaining<1;
+ document.getElementById("btnTen").disabled=true;
+}
+
+// SIMPAN SKOR LEADERBOARD
+async function updateGachaLeaderboard(){
+ if(!database||!firebaseReady||!player)return;
+
+ await database.ref(
+  "visioner48_leaderboard/gacha/"+playerId
+ ).set({
+  name:player.name,
+  points:Number(player.points)||0,
+  updatedAt:Date.now()
+ });
+}
+
+// TAMPILKAN LEADERBOARD
+function loadGachaLeaderboard(){
+ const area=document.getElementById("gachaLeaderboard");
+
+ if(!database||!firebaseReady){
+  area.innerHTML=
+   '<div class="empty">Leaderboard membutuhkan koneksi Firebase.</div>';
+  return;
+ }
+
+ database.ref("visioner48_leaderboard/gacha")
+ .orderByChild("points")
+ .limitToLast(20)
+ .on("value",snapshot=>{
+  const rows=[];
+
+  snapshot.forEach(child=>{
+   rows.push(child.val());
+  });
+
+  rows.sort((a,b)=>
+   (Number(b.points)||0)-(Number(a.points)||0)
+  );
+
+  area.innerHTML="";
+
+  if(!rows.length){
+   area.innerHTML=
+    '<div class="empty">Belum ada pemain di leaderboard.</div>';
+   return;
+  }
+
+  rows.forEach((item,index)=>{
+   const row=document.createElement("div");
+   row.className="history-item";
+
+   const name=document.createElement("b");
+   name.textContent=(index+1)+". "+(item.name||"Pemain");
+
+   const score=document.createElement("span");
+   score.className="leader-score";
+   score.textContent=
+    (Number(item.points)||0).toLocaleString("id-ID")+" poin";
+
+   row.append(name,score);
+   area.appendChild(row);
+  });
+ },error=>{
+  console.error("Leaderboard:",error);
+  area.innerHTML=
+   '<div class="empty">Gagal memuat leaderboard.</div>';
+ });
+}
+
+// MASUK GAME
+async function enterGame(){
+ const name=document.getElementById("nameInput").value.trim();
+
+ if(!name){
+  alert("Masukkan nama pemain!");
+  return;
+ }
+
+ document.getElementById("connection").textContent="Memuat pemain...";
+
+ player=loadLocal()||{
+  name:name,
+  points:0,
+  collection:{},
+  history:[]
+ };
+
+ player.name=name;
+ player.points=Number(player.points)||0;
+ player.collection=player.collection||{};
+ player.history=Array.isArray(player.history)?player.history:[];
+
+ if(firebaseReady){
+  try{
+   playerRef=database.ref("visioner48_gacha/players/"+playerId);
+   const snap=await playerRef.once("value");
+
+   if(snap.exists()){
+    const data=snap.val();
+
+    player={
+     name:name,
+     points:Number(data.points)||0,
+     collection:data.collection||{},
+     history:Array.isArray(data.history)?data.history:[]
+    };
+   }else{
+    await playerRef.set(player);
+   }
+
+   document.getElementById("connection").textContent=
+    "Firebase terhubung.";
+  }catch(error){
+   console.error("Firebase:",error);
+   playerRef=null;
+
+   document.getElementById("connection").textContent=
+    "Mode penyimpanan perangkat aktif.";
+  }
+ }else{
+  document.getElementById("connection").textContent=
+   "Mode penyimpanan perangkat aktif.";
+ }
+
+ saveLocal();
+
+ if(playerRef){
+  try{
+   await updateGachaLeaderboard();
+  }catch(error){
+   console.error("Leaderboard:",error);
+  }
+ }
+
+ loadGachaLeaderboard();
+
+ document.getElementById("playerName").textContent=name;
+ document.getElementById("loginPanel").style.display="none";
+
+ updateDisplay();
+ updateDailyLimit();
+}
+
+// KELANGKAAN
+function randomRarity(){
+ const n=Math.random()*100;
+
+ if(n<5){
+  return{name:"LANGKA",className:"legendary",points:1000};
+ }
+
+ if(n<30){
+  return{name:"SEDANG",className:"rare",points:500};
+ }
+
+ return{name:"GAMPANG",className:"common",points:150};
+}
+
+// GACHA
+async function doGacha(amount){
+ if(!player||busy)return;
+
+ const daily=getDailyData();
+
+ if(daily.used+amount>DAILY_LIMIT){
+  alert("Kesempatan Gacha hari ini tidak cukup! Maksimal 5x sehari.");
+  return;
+ }
+
+ daily.used+=amount;
+
+ localStorage.setItem(
+  "visioner48_gacha_daily_"+playerId,
+  JSON.stringify(daily)
+ );
+
+ busy=true;
+ updateDailyLimit();
+
+ const results=[];
+
+ for(let i=0;i<amount;i++){
+  const member=members[Math.floor(Math.random()*members.length)];
+  const rarity=randomRarity();
+
+  player.points+=rarity.points;
+
+  if(!player.collection[member.id]){
+   player.collection[member.id]={
+    count:0,
+    rarity:rarity.name,
+    points:rarity.points
+   };
+  }
+
+  player.collection[member.id].count++;
+
+  const result={
+   id:member.id,
+   name:member.name,
+   image:member.image,
+   rarity:rarity.name,
+   className:rarity.className,
+   points:rarity.points
+  };
+
+  results.push(result);
+  player.history.unshift(result);
+ }
+
+ player.history=player.history.slice(0,50);
+ saveLocal();
+
+ showBlindBoxes(results);
+ updateDisplay();
+
+ document.getElementById("saveStatus").textContent=
+  "Menyimpan data...";
+
+ if(playerRef){
+  try{
+   // SIMPAN DATA PEMAIN DAN LEADERBOARD
+   await playerRef.set(player);
+   await updateGachaLeaderboard();
+
+   document.getElementById("saveStatus").textContent=
+    "Data dan leaderboard berhasil disimpan ke Firebase.";
+  }catch(error){
+   console.error("Gagal menyimpan:",error);
+
+   document.getElementById("saveStatus").textContent=
+    "Data tersimpan di perangkat. Firebase gagal menyimpan.";
+  }
+ }else{
+  document.getElementById("saveStatus").textContent=
+   "Data tersimpan di perangkat. Leaderboard online tidak diperbarui.";
+ }
+
+ busy=false;
+ updateDailyLimit();
+}
+
+// KARTU MEMBER
+function createCard(item,count){
+ const card=document.createElement("div");
+ card.className="card "+item.className;
+
+ const img=document.createElement("img");
+ img.src=item.image;
+ img.alt=item.name;
+ img.onerror=()=>{img.style.display="none"};
+
+ const info=document.createElement("div");
+ info.className="card-info";
+
+ const name=document.createElement("b");
+ name.textContent=item.name;
+
+ const label=document.createElement("span");
+ label.className="rarity-label";
+ label.textContent=item.rarity;
+
+ const detail=document.createElement("small");
+ detail.textContent=count!==undefined?
+  "Dimiliki: "+count+"x":
+  "+"+(Number(item.points)||0).toLocaleString("id-ID")+" poin";
+
+ info.append(name,label,detail);
+ card.append(img,info);
+
+ return card;
+}
+
+// BLIND BOX
+function showBlindBoxes(results){
+ const box=document.getElementById("blindboxArea");
+ box.innerHTML="";
+
+ results.forEach(item=>{
+  const wrapper=document.createElement("div");
+  wrapper.className="blindbox";
+
+  const img=document.createElement("img");
+  img.src="images/blindbox.png";
+  img.alt="Blind Box";
+
+  const label=document.createElement("b");
+  label.textContent="TEKAN UNTUK MEMBUKA";
+
+  wrapper.append(img,label);
+
+  wrapper.onclick=()=>{
+   if(wrapper.dataset.opened==="yes")return;
+
+   wrapper.dataset.opened="yes";
+   wrapper.classList.add("opening");
+   label.textContent="MEMBUKA...";
+
+   setTimeout(()=>{
+    wrapper.className="reveal";
+    wrapper.innerHTML="";
+    wrapper.appendChild(createCard(item));
+   },600);
+  };
+
+  box.appendChild(wrapper);
+ });
+}
+
+// UPDATE TAMPILAN
+function updateDisplay(){
+ document.getElementById("points").textContent=
+  player.points.toLocaleString("id-ID");
+
+ const box=document.getElementById("collection");
+ box.innerHTML="";
+
+ const owned=Object.keys(player.collection||{});
+
+ document.getElementById("collectionTitle").textContent=
+  "KOLEKSI KARTU ("+owned.length+"/58)";
+
+ if(!owned.length){
+  box.innerHTML=
+   '<div class="empty">Kamu belum memiliki kartu.</div>';
+ }else{
+  owned.sort((a,b)=>Number(a)-Number(b)).forEach(id=>{
+   const member=members.find(m=>m.id===Number(id));
+   if(!member)return;
+
+   const data=player.collection[id];
+
+   const rarityClass=data.rarity==="LANGKA"?"legendary":
+    data.rarity==="SEDANG"?"rare":"common";
+
+   box.appendChild(createCard({
+    name:member.name,
+    image:member.image,
+    rarity:data.rarity||"GAMPANG",
+    className:rarityClass
+   },data.count));
+  });
+ }
+
+ const history=document.getElementById("history");
+ history.innerHTML="";
+
+ if(!player.history.length){
+  history.innerHTML=
+   '<div class="empty">Belum ada riwayat.</div>';
+ }else{
+  player.history.slice(0,20).forEach(item=>{
+   const row=document.createElement("div");
+   row.className="history-item";
+
+   row.textContent=
+    item.name+" — "+item.rarity+" — +"+item.points+" poin";
+
+   history.appendChild(row);
+  });
+ }
+}
+</script>
+</body>
+</html>
