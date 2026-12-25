@@ -294,6 +294,45 @@ margin-top:7px;
 .birthday-text h3{font-size:17px}
 .news-feature img{height:175px}
 }
+
+/* MY PAGE / MEMBER FAVORITE */
+.favorite-section{margin:0 0 48px}
+.favorite-card{
+  position:relative;display:grid;grid-template-columns:118px 1fr;gap:17px;
+  align-items:center;padding:14px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(125deg,rgba(87,33,138,.38),rgba(23,104,189,.25));
+  border:1px solid rgba(180,150,255,.25);
+  box-shadow:0 12px 35px rgba(20,10,50,.28);
+}
+.favorite-photo{width:118px;height:145px;object-fit:cover;border-radius:15px;background:#17102c}
+.favorite-kicker{font-size:9px;letter-spacing:2px;color:#c7a5ff;margin-bottom:8px}
+.favorite-name{font-size:19px;line-height:1.25;font-weight:900;margin-bottom:6px}
+.favorite-gen{font-size:11px;color:var(--muted);margin-bottom:14px}
+.favorite-change{
+ display:inline-block;border:1px solid rgba(190,160,255,.4);border-radius:999px;
+ padding:9px 13px;background:rgba(255,255,255,.08);color:white;font-size:10px;
+ font-weight:bold;cursor:pointer
+}
+.favorite-empty{padding:22px;border:1px dashed #574078;border-radius:18px;text-align:center;background:#100c24}
+.favorite-empty p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:13px}
+.favorite-picker{display:none;margin-top:14px;padding:16px;border-radius:18px;background:#100c24;border:1px solid #453064}
+.favorite-picker.show{display:block}
+.favorite-picker label{display:block;font-size:11px;color:#c7a5ff;margin-bottom:9px}
+.favorite-picker input,.favorite-picker select{
+ width:100%;padding:12px;border-radius:10px;border:1px solid #554174;
+ background:#080811;color:white;font-size:13px;outline:none;margin-bottom:10px
+}
+.favorite-picker select option{background:#100c24;color:white}
+.favorite-picker button{
+ width:100%;padding:12px;border:0;border-radius:10px;color:white;font-weight:bold;
+ background:linear-gradient(100deg,#57218a,#1768bd);cursor:pointer
+}
+@media(max-width:390px){
+ .favorite-card{grid-template-columns:100px 1fr;gap:12px;padding:11px}
+ .favorite-photo{width:100px;height:130px}
+ .favorite-name{font-size:16px}
+}
+
 </style>
 </head>
 
@@ -317,6 +356,27 @@ margin-top:7px;
 <div class="hero-line"></div>
 <span>01 / 48</span>
 </div>
+</section>
+
+
+<section class="section favorite-section">
+  <div class="section-top">
+    <div>
+      <div class="section-no">YOUR PERSONAL PROFILE</div>
+      <h2 class="section-title">My Page</h2>
+    </div>
+    <span class="more">MEMBER FAVORITE</span>
+  </div>
+  <div id="favoriteContent">
+    <div class="favorite-empty"><p>Memuat data member...</p></div>
+  </div>
+  <div class="favorite-picker" id="favoritePicker">
+    <label for="favoriteSearch">Cari nama member</label>
+    <input type="search" id="favoriteSearch" placeholder="Ketik nama member...">
+    <label for="favoriteSelect">Pilih member favorit</label>
+    <select id="favoriteSelect"><option value="">Memuat daftar member...</option></select>
+    <button type="button" id="saveFavorite">SIMPAN MEMBER FAVORIT</button>
+  </div>
 </section>
 
 <section class="section">
@@ -420,7 +480,7 @@ const birthdayData = [
   {
     id: "39",
     name: "Ribka Budiman",
-    date: "14 Januari",
+    date: "14 Desember",
     image: "images/members/member39.jpg"
   }, 
    {
@@ -458,6 +518,90 @@ function renderBirthday(){
     </a>
   `).join("");
 }
+
+
+// MY PAGE / MEMBER FAVORITE
+let favoriteMembers = {};
+const FAVORITE_KEY = "visioner48_member_favorite";
+
+async function loadFavoriteMembers(){
+  const content=document.getElementById("favoriteContent");
+  const select=document.getElementById("favoriteSelect");
+  try{
+    const response=await fetch("member-detail.html",{cache:"no-store"});
+    if(!response.ok) throw new Error("Tidak dapat membaca member-detail.html");
+    const html=await response.text();
+    const match=html.match(/const\s+members\s*=\s*(\{[\s\S]*?\n\};)/);
+    if(!match) throw new Error("Data member tidak ditemukan");
+    favoriteMembers=(new Function("return ("+match[1].replace(/;\s*$/,"")+")"))();
+    populateFavoriteOptions();
+    renderFavorite();
+  }catch(error){
+    console.error("Gagal memuat data member favorit:",error);
+    content.innerHTML='<div class="favorite-empty"><p>Data member gagal dimuat. Pastikan member-detail.html berada di folder yang sama dengan index.html.</p></div>';
+    select.innerHTML='<option value="">Data member tidak tersedia</option>';
+  }
+}
+
+function populateFavoriteOptions(filter=""){
+  const select=document.getElementById("favoriteSelect");
+  const current=select.value;
+  const entries=Object.entries(favoriteMembers).filter(([id,m])=>
+    String(m.nama||"").toLowerCase().includes(filter.toLowerCase())
+  );
+  select.innerHTML='<option value="">-- Pilih member --</option>'+
+    entries.map(([id,m])=>`<option value="${esc(id)}">${esc(m.nama||"Member "+id)}</option>`).join("");
+  if(current && entries.some(([id])=>id===current)) select.value=current;
+}
+
+function renderFavorite(){
+  const content=document.getElementById("favoriteContent");
+  let id=localStorage.getItem(FAVORITE_KEY);
+  const member=favoriteMembers[id];
+  if(!member){
+    content.innerHTML='<div class="favorite-empty"><p>Kamu belum memilih member favorit. Pilih satu member JKT48 untuk ditampilkan di My Page.</p><button class="favorite-change" type="button" id="chooseFavorite">♥ PILIH MEMBER FAVORIT</button></div>';
+    document.getElementById("chooseFavorite").addEventListener("click",openFavoritePicker);
+    return;
+  }
+  content.innerHTML=`
+    <div class="favorite-card">
+      <img class="favorite-photo" src="${esc(member.foto||"")}" alt="${esc(member.nama||"Member")}"
+        onerror="this.src='images/members/member${esc(id)}.jpg'">
+      <div>
+        <div class="favorite-kicker">♥ YOUR FAVORITE MEMBER</div>
+        <div class="favorite-name">${esc(member.nama||"Member")}</div>
+        <div class="favorite-gen">Generasi ${esc(member.generasi||"-")}</div>
+        <button class="favorite-change" type="button" id="changeFavorite">GANTI MEMBER ↗</button>
+      </div>
+    </div>`;
+  document.getElementById("changeFavorite").addEventListener("click",openFavoritePicker);
+}
+
+function openFavoritePicker(){
+  const picker=document.getElementById("favoritePicker");
+  picker.classList.add("show");
+  const saved=localStorage.getItem(FAVORITE_KEY)||"";
+  document.getElementById("favoriteSelect").value=saved;
+  picker.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+document.getElementById("favoriteSearch").addEventListener("input",e=>{
+  populateFavoriteOptions(e.target.value);
+});
+document.getElementById("saveFavorite").addEventListener("click",()=>{
+  const id=document.getElementById("favoriteSelect").value;
+  if(!id || !favoriteMembers[id]){
+    alert("Silakan pilih member terlebih dahulu.");
+    return;
+  }
+  localStorage.setItem(FAVORITE_KEY,id);
+  document.getElementById("favoritePicker").classList.remove("show");
+  document.getElementById("favoriteSearch").value="";
+  populateFavoriteOptions();
+  renderFavorite();
+});
+loadFavoriteMembers();
+
 
 function parseScheduleDate(value){
   if(!value) return null;
