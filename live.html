@@ -5,499 +5,553 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live Member - Visioner48</title>
-
 <style>
 :root{
-  --bg:#080811;
-  --panel:#100c24;
-  --purple:#57218a;
-  --blue:#1768bd;
-  --muted:#aaa5bb;
-  --line:rgba(174,130,255,.24);
+--bg:#080811;--panel:#100c24;--purple:#57218a;
+--light:#7736c9;--blue:#1768bd;--muted:#aaa5bb;
+--line:rgba(174,130,255,.2)
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  padding:0 0 105px;
-  background:
-    radial-gradient(circle at 10% 0%,#25113d 0,transparent 30%),
-    radial-gradient(circle at 100% 20%,#10294a 0,transparent 28%),
-    var(--bg);
-  color:white;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+margin:0;padding:0 0 110px;min-height:100vh;color:white;
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at 5% 0%,#281344,transparent 32%),
+radial-gradient(circle at 100% 15%,#10294a,transparent 30%),var(--bg)
+}
+.hero{padding:27px 19px 28px;background:linear-gradient(125deg,#291344,#10294a);border-bottom:1px solid var(--line)}
+.hero-inner,.container{max-width:1050px;margin:auto}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
+.eyebrow{margin-top:7px;color:#c5a9f5;font-size:10px;letter-spacing:2px}
+.hero h1{margin:25px 0 9px;font-size:clamp(29px,6vw,43px)}
+.hero p{max-width:570px;margin:0;color:#d0c7df;font-size:13px;line-height:1.7}
+.container{padding:20px 16px}
+.tabs{display:flex;gap:9px;padding:6px;margin-bottom:22px;border:1px solid var(--line);border-radius:16px;background:#100c24c9}
+.tab{flex:1;padding:12px 8px;border:0;border-radius:11px;color:var(--muted);background:transparent;font-size:13px;font-weight:bold}
+.tab.active{color:white;background:linear-gradient(110deg,var(--purple),var(--blue))}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.section-head h2{margin:0;font-size:19px}
+.count{color:#c4a3ff;font-size:10px;letter-spacing:1px}
+.info{margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#19102f,#0c182b)}
+.live-card{display:grid;grid-template-columns:120px minmax(0,1fr);min-height:170px}
+.photo-wrap{min-height:170px;background:#17102d}
+.photo{display:block;width:100%;height:100%;min-height:170px;object-fit:cover}
+.card-content{padding:13px;min-width:0}
+.live-label{display:inline-block;padding:6px 9px;border-radius:30px;background:#a9234c;font-size:9px;font-weight:bold}
+.platform,.recent-platform{margin-top:10px;color:#c4a3ff;font-size:10px;font-weight:bold;letter-spacing:.7px}
+.member-name,.recent-name{margin:8px 0;font-size:16px;font-weight:bold;line-height:1.4;overflow-wrap:anywhere}
+.caption{margin:0;color:#c9c2d7;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.watch{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:11px 13px;border-radius:10px;color:white;background:linear-gradient(110deg,var(--purple),var(--blue));text-decoration:none;font-size:11px;font-weight:bold}
+.recent-card{display:flex;min-height:140px;cursor:pointer}
+.recent-photo{width:112px;min-width:112px;height:140px;object-fit:cover;background:#211638}
+.recent-body{flex:1;min-width:0;padding:12px}
+.recent-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.recent-top .recent-platform{margin:0}
+.recent-date{color:var(--muted);font-size:9px;text-align:right;line-height:1.4}
+.recent-name{margin:12px 0 7px}
+.recent-meta{color:var(--muted);font-size:11px;line-height:1.6}
+.recent-open{display:block;margin-top:12px;color:#c5a9f5;font-size:10px;font-weight:bold}
+.empty{grid-column:1/-1;padding:30px 17px;border:1px dashed #604783;border-radius:16px;background:#100c24cc;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+.hidden{display:none!important}
+
+/* DETAIL */
+.detail-panel{
+  margin-top:18px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#19102f,#0c182b);
+  scroll-margin-top:12px
+}
+.back-btn{
+  margin:0 0 17px;padding:0;border:0;
+  color:#c5a9f5;background:transparent;
+  font-size:12px;font-weight:bold
+}
+.detail-member{
+  display:flex;align-items:center;gap:14px;
+  padding:13px;margin-bottom:14px;
+  border:1px solid var(--line);border-radius:14px;
+  background:#08081166
+}
+.detail-member-photo{
+  width:90px;height:105px;flex-shrink:0;
+  object-fit:cover;border-radius:11px;background:#211638
+}
+.detail-member-info{min-width:0}
+.detail-title{
+  margin:0 0 7px;font-size:20px;
+  line-height:1.35;overflow-wrap:anywhere
+}
+.detail-platform{color:#c4a3ff;font-size:11px;font-weight:bold}
+
+/* DUA KOLOM TERPISAH */
+.detail-columns{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:14px;
+  align-items:start
+}
+.detail-column{
+  min-width:0;
+  padding:12px;
+  border:1px solid rgba(174,130,255,.3);
+  border-radius:14px;
+  background:linear-gradient(145deg,#100c24,#080811);
+}
+.detail-column h3{margin:0 0 12px;font-size:14px}
+.detail-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.detail-box{
+  min-width:0;padding:11px;
+  border:1px solid var(--line);border-radius:11px;
+  background:#08081166
+}
+.detail-box small{
+  display:block;margin-bottom:6px;
+  color:var(--muted);font-size:10px
+}
+.detail-box strong{
+  font-size:12px;overflow-wrap:anywhere;line-height:1.5
+}
+.detail-section{margin-top:17px}
+.gift-summary{
+  display:inline-block;padding:7px 10px;margin-bottom:12px;
+  border-radius:9px;background:#57218a55;color:#d8baff;
+  font-size:10px;font-weight:bold
 }
 
-.hero{
-  padding:30px 20px;
-  background:linear-gradient(120deg,#291344e8,#10294ae8);
-  border-bottom:1px solid var(--line);
-}
-
-.hero-inner{max-width:1050px;margin:auto}
-.brand{font-size:26px;font-weight:900;letter-spacing:2px}
-.eyebrow{color:#c4a6f3;font-size:11px;letter-spacing:2px;margin-top:8px}
-
-.hero h1{
-  font-size:clamp(28px,6vw,44px);
-  margin:24px 0 9px;
-}
-
-.hero p{
-  max-width:560px;
-  color:#d0c7df;
-  font-size:14px;
-  line-height:1.7;
-  margin:0;
-}
-
-.container{
-  max-width:1050px;
-  margin:auto;
-  padding:24px 18px;
-}
-
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:8px 0 17px;
-}
-
-.section-head h2{font-size:20px;margin:0}
-
-.section-head span{
-  font-size:11px;
-  color:#bda5df;
-  letter-spacing:1px;
-}
-
-.refresh-info{
-  color:var(--muted);
-  font-size:11px;
-  margin:0 0 16px;
-}
-
-.grid{
+/* GIFT BISA DISCROLL SENDIRI */
+.gift-list{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
+  gap:9px;
+  max-height:300px;
+  overflow-y:auto;
+  padding-right:4px
 }
-
-.card{
-  display:grid;
-  grid-template-columns:145px minmax(0,1fr);
-  overflow:hidden;
-  border:1px solid var(--line);
-  border-radius:20px;
+.gift-card{
+  display:flex;flex-direction:column;align-items:center;
+  gap:8px;min-width:0;padding:10px 7px;
+  border:1px solid var(--line);border-radius:12px;
   background:linear-gradient(145deg,#19102f,#0c182b);
-  box-shadow:0 12px 30px #0003;
-  min-height:190px;
+  text-align:center
+}
+.gift-image{
+  width:55px;height:55px;object-fit:contain;
+  border-radius:9px;background:#211638
+}
+.gift-info{width:100%;min-width:0}
+.gift-name{font-size:11px;font-weight:bold;overflow-wrap:anywhere}
+.gift-meta{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
+.gift-empty,.leaderboard-empty{
+  padding:12px;border-radius:10px;background:#08081166;
+  color:var(--muted);font-size:11px;line-height:1.6
 }
 
-.photo-wrap{
-  position:relative;
-  min-height:190px;
-  background:#17102d;
-}
-
-.member-photo{
-  width:100%;
-  height:100%;
-  min-height:190px;
-  object-fit:cover;
-  display:block;
-}
-
-.card-content{
-  padding:16px;
+/* LEADERBOARD TAMPIL 10 PENGGUNA */
+.leaderboard-list{
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
-  min-width:0;
+  gap:8px;
+  max-height:none;
+  overflow:visible
+}
+.leaderboard-item{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  padding:9px;border:1px solid var(--line);
+  border-radius:11px;background:#08081166
+}
+.leaderboard-rank{
+  width:22px;flex-shrink:0;
+  font-size:14px;font-weight:bold;text-align:center
+}
+.leaderboard-avatar{
+  width:36px;height:36px;flex-shrink:0;
+  border-radius:50%;object-fit:cover;background:#211638
+}
+.leaderboard-user{flex:1;min-width:0}
+.leaderboard-name{font-size:11px;font-weight:bold;overflow-wrap:anywhere}
+.leaderboard-score{
+  margin-top:4px;color:#c5a9f5;
+  font-size:10px;font-weight:bold
 }
 
-.live-label{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:6px 10px;
-  background:#a9234c;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
+@media(max-width:390px){
+  .detail-panel{padding:10px}
+  .detail-columns{gap:8px}
+  .detail-column{padding:7px}
+  .detail-column h3{font-size:12px}
+  .detail-member-photo{width:75px;height:90px}
+  .detail-title{font-size:17px}
+  .gift-list{grid-template-columns:1fr;max-height:250px}
+  .leaderboard-item{gap:5px;padding:7px}
+  .leaderboard-avatar{width:29px;height:29px}
+  .leaderboard-rank{width:18px;font-size:12px}
+  .leaderboard-name{font-size:10px}
+  .leaderboard-score{font-size:9px}
 }
-
-.live-dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 0 9px white;
+@media(max-width:310px){
+  .detail-columns{grid-template-columns:1fr}
 }
-
-.platform{
-  color:#c4a3ff;
-  font-size:11px;
-  margin-top:13px;
-}
-
-.member-name{
-  font-size:19px;
-  font-weight:bold;
-  margin:6px 0 9px;
-  line-height:1.25;
-}
-
-.caption{
-  font-size:13px;
-  line-height:1.55;
-  color:#d0c8df;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  margin:0;
-}
-
-.watch{
-  display:inline-block;
-  text-align:center;
-  padding:11px 14px;
-  border-radius:11px;
-  background:linear-gradient(100deg,var(--purple),var(--blue));
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-  font-size:12px;
-  margin-top:18px;
-}
-
-.empty{
-  grid-column:1/-1;
-  padding:38px 18px;
-  text-align:center;
-  color:var(--muted);
-  background:#100c24cc;
-  border-radius:18px;
-  border:1px dashed #604783;
-  line-height:1.6;
-}
-
 .bottom-nav{
-  position:fixed;
-  bottom:12px;
-  left:4%;
-  width:92%;
-  height:72px;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  background:rgba(35,32,85,.75);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(160,150,255,.25);
-  border-radius:24px;
-  box-shadow:0 8px 35px rgba(60,90,220,.2);
-  z-index:9999;
+position:fixed;bottom:10px;left:3%;z-index:999;
+display:flex;align-items:center;justify-content:space-around;
+width:94%;height:69px;border:1px solid rgba(160,150,255,.25);
+border-radius:22px;background:rgba(35,32,85,.88);
+backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+box-shadow:0 8px 35px rgba(60,90,220,.2)
 }
-
-.nav-item{
-  flex:1;
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:5px;
-  color:rgba(210,215,255,.7);
-  text-decoration:none;
-  font-size:11px;
-  font-weight:600;
+.nav-item{display:flex;flex:1;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:rgba(210,215,255,.7);text-decoration:none;font-size:9px;font-weight:600}
+.nav-icon{font-size:20px}
+.nav-item.active{color:#a99cff}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+@media(max-width:390px){
+.live-card{grid-template-columns:100px minmax(0,1fr)}
+.recent-photo{width:95px;min-width:95px}
+.card-content{padding:10px}
+.member-name,.recent-name{font-size:14px}
+.detail-panel{padding:11px}
+.detail-columns{gap:8px}
+.detail-column{padding:8px}
+.detail-member-photo{width:75px;height:90px}
+.detail-title{font-size:17px}
+.gift-list{grid-template-columns:1fr}
 }
-
-.nav-icon{font-size:23px}
-
-.nav-item.active{
-  color:#a99cff;
-  text-shadow:0 0 14px rgba(130,145,255,.8);
-}
-
-@media(max-width:760px){
-  .grid{grid-template-columns:1fr}
-  .card{grid-template-columns:125px minmax(0,1fr)}
-  .member-photo,.photo-wrap{min-height:185px}
-  .member-name{font-size:18px}
-}
-
-@media(max-width:380px){
-  .card{grid-template-columns:105px minmax(0,1fr)}
-  .card-content{padding:12px}
-  .member-name{font-size:16px}
-  .caption{font-size:12px}
-}
+@media(max-width:310px){.detail-columns{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <header class="hero">
-  <div class="hero-inner">
-    <div class="brand">VISIONER48</div>
-    <div class="eyebrow">COMMUNITY / LIVE MEMBER</div>
-    <h1>Live sekarang.</h1>
-    <p>Ikuti siaran member favoritmu dan temukan kabar terbaru mereka melalui live yang sedang berlangsung.</p>
-  </div>
+<div class="hero-inner">
+<div class="brand">VISIONER48</div>
+<div class="eyebrow">COMMUNITY / LIVE MEMBER</div>
+<h1>Live & Recent.</h1>
+<p>Live menampilkan sesi yang sedang berlangsung. Recent menampilkan rekap sesi yang sudah tersimpan.</p>
+</div>
 </header>
 
 <main class="container">
+<div class="tabs">
+<button class="tab active" id="liveTab" onclick="showTab('live')">🔴 LIVE</button>
+<button class="tab" id="recentTab" onclick="showTab('recent')">▤ RECENT</button>
+</div>
 
-  <div class="section-head">
-    <h2>🔴 Member Sedang Live</h2>
-    <span id="liveCount">MEMUAT...</span>
-  </div>
+<section id="liveSection">
+<div class="section-head"><h2>Member Sedang Live</h2><span class="count" id="liveCount">MEMUAT</span></div>
+<p class="info" id="liveInfo">Menghubungkan ke server live...</p>
+<div class="grid" id="liveList"><div class="empty">Memuat live member...</div></div>
+</section>
 
-  <p class="refresh-info" id="refreshInfo">
-    Menghubungkan ke server live...
-  </p>
+<section id="recentSection" class="hidden">
+<div class="section-head"><h2>Live Terbaru</h2><span class="count" id="recentCount">MEMUAT</span></div>
+<p class="info" id="recentInfo">Memuat riwayat sesi...</p>
+<div class="grid" id="recentList"><div class="empty">Memuat recent...</div></div>
+</section>
 
-  <div class="grid" id="liveList">
-    <div class="empty">Memuat live member...</div>
-  </div>
-
+<section id="detailPanel" class="detail-panel hidden">
+<button class="back-btn" onclick="closeDetail()">← KEMBALI KE RECENT</button>
+<div id="detailContent"></div>
+</section>
 </main>
 
 <nav class="bottom-nav">
-  <a href="index.html" class="nav-item">
-    <span class="nav-icon">⌂</span>
-    <span>Home</span>
-  </a>
-
-  <a href="member.html" class="nav-item">
-    <span class="nav-icon">♙</span>
-    <span>Member</span>
-  </a>
-
-  <a href="game.html" class="nav-item">
-    <span class="nav-icon">🎮</span>
-    <span>Game</span>
-  </a>
-
-  <a href="schedule.html" class="nav-item">
-    <span class="nav-icon">▦</span>
-    <span>Schedule</span>
-  </a>
-
-  <a href="news.html" class="nav-item">
-    <span class="nav-icon">▤</span>
-    <span>News</span>
-  </a>
-
-  <a href="live.html" class="nav-item active">
-    <span class="nav-icon">📡</span>
-    <span>Live</span>
-  </a>
+<a href="index.html" class="nav-item"><span class="nav-icon">⌂</span><span>Home</span></a>
+<a href="member.html" class="nav-item"><span class="nav-icon">♙</span><span>Member</span></a>
+<a href="game.html" class="nav-item"><span class="nav-icon">🎮</span><span>Game</span></a>
+<a href="schedule.html" class="nav-item"><span class="nav-icon">▦</span><span>Schedule</span></a>
+<a href="news.html" class="nav-item"><span class="nav-icon">▤</span><span>News</span></a>
+<a href="live.html" class="nav-item active"><span class="nav-icon">🔸</span><span>Live</span></a>
 </nav>
 
 <script>
-const WORKER_URL =
-  "https://visioner48-live.48visioner.workers.dev/";
+const WORKER_URL="https://visioner48-live.48visioner.workers.dev/";
+const liveList=document.getElementById("liveList");
+const recentList=document.getElementById("recentList");
+let recentLoaded=false;
+let detailRequest=0;
 
-const REFRESH_INTERVAL = 60000;
-
-const liveList = document.getElementById("liveList");
-const liveCount = document.getElementById("liveCount");
-const refreshInfo = document.getElementById("refreshInfo");
-
-function getCaption(item){
-  let caption = item.notification_caption || "";
-
-  caption = caption.replace(
-    /https?:\/\/\S+/gi,
-    ""
-  ).trim();
-
-  return caption || "Sedang live sekarang. Yuk bergabung!";
+async function api(action,params={}){
+const url=new URL(WORKER_URL);
+url.searchParams.set("action",action);
+Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+const response=await fetch(url.toString(),{cache:"no-store"});
+if(!response.ok)throw new Error("HTTP "+response.status);
+return response.json();
+}
+function first(...values){return values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=="")}
+function getName(item){
+const m=item.member||item.member_info||item.profile||{};
+const u=item.user||{};
+return first(item.member_name,item.name,item.nickname,item.username,m.name,m.full_name,m.nickname,m.nick_name,u.name,u.nickname,u.username)||"Nama member tidak tersedia";
+}
+function getPhoto(item){
+const m=item.member||item.member_info||item.profile||{};
+const u=item.user||{};
+return first(item.img,item.img_alt,item.image,item.photo,item.thumbnail,item.profile_image,item.image_url,item.avatar,m.img,m.img_alt,m.image,m.photo,m.image_url,m.profile_image,m.avatar_url,u.img,u.image,u.avatar,u.profile_image)||"";
+}
+function getPlatform(item){
+const type=String(first(item.type,item.platform,"live")).toLowerCase();
+if(type.includes("idn"))return "IDN LIVE";
+if(type.includes("showroom"))return "SHOWROOM";
+return type.toUpperCase();
+}
+function getLiveUrl(item){
+const live=item.live_info||{},user=item.user||{},member=item.member||item.member_info||{},idn=item.idn||{};
+return first(item.live_url,item.url,item.link,item.share_url,item.room_url,item.room_link,item.idn_url,item.showroom_url,item.web_url,live.live_url,live.url,live.link,user.live_url,user.url,member.live_url,member.url,idn.url,idn.live_url)||"";
+}
+function getDate(item){
+const date=item.live_info?.date||{};
+return first(date.start,item.started_at,item.created_at,item.date);
+}
+function formatDate(value){
+if(!value)return "Tidak tersedia";
+const d=new Date(value);
+if(Number.isNaN(d.getTime()))return String(value);
+return d.toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function formatDuration(value){
+if(value===undefined||value===null)return "Tidak tersedia";
+const ms=Number(value);
+if(!Number.isFinite(ms))return String(value);
+const seconds=Math.floor(ms/1000),h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;
+if(h)return `${h} jam ${m} menit`;
+if(m)return `${m} menit ${s} detik`;
+return `${s} detik`;
+}
+function getArray(data,type){
+if(Array.isArray(data))return data;
+if(type==="live")return data.data||data.lives||data.now_live||[];
+return data.recents||data.data||data.recent||[];
+}
+function safeLink(url,label){
+if(!url)return null;
+try{
+const parsed=new URL(url);
+if(!["https:","http:"].includes(parsed.protocol))return null;
+const a=document.createElement("a");
+a.className="watch";a.href=parsed.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;
+return a;
+}catch{return null}
+}
+function setImage(img,url){
+if(url){img.src=url;img.onerror=()=>{img.style.display="none"}}
+else img.style.display="none";
 }
 
-function getWatchUrl(item){
-  const notification = item.notification_caption || "";
-  const match = notification.match(/https?:\/\/\S+/i);
-
-  if(match){
-    return match[0].replace(/[),.]+$/, "");
-  }
-
-  if(item.url_key && item.slug){
-    return "https://www.idn.app/" +
-      encodeURIComponent(item.url_key) +
-      "/live/" +
-      encodeURIComponent(item.slug);
-  }
-
-  return "";
-}
-
-function makeCard(item){
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const wrap = document.createElement("div");
-  wrap.className = "photo-wrap";
-
-  const img = document.createElement("img");
-  img.className = "member-photo";
-  img.src = item.img_alt || item.img || "";
-  img.alt = item.name || "Member JKT48";
-  img.loading = "lazy";
-
-  img.onerror = function(){
-    this.style.display = "none";
-    wrap.textContent = "Foto tidak tersedia";
-    wrap.style.display = "flex";
-    wrap.style.alignItems = "center";
-    wrap.style.justifyContent = "center";
-    wrap.style.color = "#aaa5bb";
-    wrap.style.fontSize = "12px";
-  };
-
-  wrap.appendChild(img);
-
-  const content = document.createElement("div");
-  content.className = "card-content";
-
-  const label = document.createElement("span");
-  label.className = "live-label";
-
-  const dot = document.createElement("span");
-  dot.className = "live-dot";
-
-  label.append(dot, document.createTextNode(" SEDANG LIVE"));
-
-  const platform = document.createElement("div");
-  platform.className = "platform";
-  platform.textContent = (item.type || "IDN").toUpperCase();
-
-  const name = document.createElement("div");
-  name.className = "member-name";
-  name.textContent = item.name || "Member JKT48";
-
-  const caption = document.createElement("p");
-  caption.className = "caption";
-  caption.textContent = getCaption(item);
-
-  content.append(label, platform, name, caption);
-
-  const watchUrl = getWatchUrl(item);
-
-  if(watchUrl){
-    try{
-      const parsed = new URL(watchUrl);
-
-      if(parsed.protocol === "https:" ||
-         parsed.protocol === "http:"){
-
-        const a = document.createElement("a");
-        a.className = "watch";
-        a.href = parsed.href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "▶ TONTON DI IDN";
-
-        content.appendChild(a);
-      }
-    }catch(error){
-      console.warn("URL live tidak valid", error);
-    }
-  }
-
-  card.append(wrap, content);
-  return card;
-}
-
-function getLiveArray(data){
-  if(Array.isArray(data)) return data;
-  if(Array.isArray(data.data)) return data.data;
-  if(Array.isArray(data.lives)) return data.lives;
-  if(Array.isArray(data.now_live)) return data.now_live;
-
-  return [];
+function makeLiveCard(item){
+const card=document.createElement("article");card.className="card live-card";
+const wrap=document.createElement("div");wrap.className="photo-wrap";
+const img=document.createElement("img");img.className="photo";img.alt=getName(item);img.loading="lazy";setImage(img,getPhoto(item));wrap.appendChild(img);
+const content=document.createElement("div");content.className="card-content";
+const badge=document.createElement("span");badge.className="live-label";badge.textContent="● SEDANG LIVE";
+const platform=document.createElement("div");platform.className="platform";platform.textContent=getPlatform(item);
+const name=document.createElement("div");name.className="member-name";name.textContent=getName(item);
+const caption=document.createElement("p");caption.className="caption";caption.textContent=first(item.notification_caption,item.caption,item.title)||"Sesi live member JKT48.";
+content.append(badge,platform,name,caption);
+const link=safeLink(getLiveUrl(item),"▶ TONTON LIVE");
+if(link)content.appendChild(link);
+card.append(wrap,content);
+return card;
 }
 
 async function loadLive(){
-  try{
-    refreshInfo.textContent = "Memeriksa live member...";
-
-    const response = await fetch(
-      WORKER_URL + "?t=" + Date.now(),
-      {
-        method:"GET",
-        cache:"no-store"
-      }
-    );
-
-    if(!response.ok){
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-    const lives = getLiveArray(data);
-
-    const activeLives = lives.filter(item =>
-      item &&
-      item.name &&
-      item.type === "idn" &&
-      item.group === "jkt48" &&
-      !item.is_graduate
-    );
-
-    liveList.replaceChildren();
-
-    activeLives.forEach(item => {
-      liveList.appendChild(makeCard(item));
-    });
-
-    liveCount.textContent =
-      activeLives.length + " LIVE AKTIF";
-
-    if(activeLives.length === 0){
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent =
-        "Belum ada member yang sedang live. Cek kembali nanti, ya!";
-
-      liveList.appendChild(empty);
-    }
-
-    refreshInfo.textContent =
-      "Terakhir diperbarui: " +
-      new Date().toLocaleTimeString("id-ID") +
-      " • Pembaruan otomatis setiap 60 detik";
-
-  }catch(error){
-    console.error("Live API error:", error);
-
-    liveCount.textContent = "KONEKSI ERROR";
-
-    refreshInfo.textContent =
-      "Gagal menghubungkan ke server live.";
-
-    liveList.replaceChildren();
-
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "Gagal memuat live member. Periksa koneksi internet atau server.";
-
-    liveList.appendChild(empty);
-  }
+const info=document.getElementById("liveInfo"),count=document.getElementById("liveCount");
+try{
+info.textContent="Memeriksa sesi live...";
+const data=await api("live");
+const lives=getArray(data,"live");
+liveList.replaceChildren();
+lives.filter(item=>!item.is_graduate&&!item.member?.is_graduate).forEach(item=>liveList.appendChild(makeLiveCard(item)));
+count.textContent=liveList.children.length+" LIVE";
+if(!liveList.children.length)liveList.innerHTML='<div class="empty">Tidak ada sesi live yang sedang berlangsung.</div>';
+info.textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");
+}catch(error){
+console.error(error);count.textContent="ERROR";info.textContent="Gagal memuat data live.";
+liveList.innerHTML='<div class="empty">Tidak dapat terhubung ke server live. Periksa Worker Cloudflare.</div>';
+}
 }
 
-loadLive();
-setInterval(loadLive, REFRESH_INTERVAL);
-</script>
+function makeRecentCard(item){
+const card=document.createElement("article");card.className="card recent-card";
+const img=document.createElement("img");img.className="recent-photo";img.alt=getName(item);img.loading="lazy";setImage(img,getPhoto(item));
+const body=document.createElement("div");body.className="recent-body";
+const top=document.createElement("div");top.className="recent-top";
+const platform=document.createElement("span");platform.className="recent-platform";platform.textContent=getPlatform(item);
+const date=document.createElement("span");date.className="recent-date";date.textContent=formatDate(getDate(item));
+top.append(platform,date);
+const name=document.createElement("div");name.className="recent-name";name.textContent=getName(item);
+const meta=document.createElement("div");meta.className="recent-meta";meta.textContent="Durasi: "+formatDuration(item.live_info?.duration);
+const open=document.createElement("span");open.className="recent-open";open.textContent="LIHAT DETAIL →";
+body.append(top,name,meta,open);card.append(img,body);
+card.addEventListener("click",()=>{if(!item.data_id){alert("data_id tidak tersedia pada sesi ini.");return}loadDetail(item.data_id,item)});
+return card;
+}
 
+async function loadRecent(){
+const info=document.getElementById("recentInfo"),count=document.getElementById("recentCount");
+try{
+info.textContent="Memuat rekap sesi...";
+const data=await api("recent",{page:1,perpage:20});
+const recents=getArray(data,"recent");
+recentList.replaceChildren();
+recents.forEach(item=>recentList.appendChild(makeRecentCard(item)));
+count.textContent=recents.length+" SESI";
+if(!recents.length)recentList.innerHTML='<div class="empty">Belum ada sesi recent yang tersimpan.</div>';
+info.textContent="Rekap sesi live yang sudah tersimpan.";
+recentLoaded=true;
+}catch(error){
+console.error(error);count.textContent="ERROR";info.textContent="Gagal memuat rekap sesi.";
+recentList.innerHTML='<div class="empty">Recent gagal dimuat. Periksa koneksi Worker.</div>';
+}
+}
+
+function addBox(parent,label,value){
+const box=document.createElement("div");box.className="detail-box";
+const small=document.createElement("small");small.textContent=label;
+const strong=document.createElement("strong");strong.textContent=value||"Tidak tersedia";
+box.append(small,strong);parent.appendChild(box);
+}
+
+function renderGiftSection(parent,giftData){
+const section=document.createElement("section");section.className="detail-section";
+const heading=document.createElement("h3");heading.textContent="🎁 Rincian Gift";section.appendChild(heading);
+const summary=document.createElement("div");summary.className="gift-summary";summary.textContent="DATA GIFT";section.appendChild(summary);
+const logs=Array.isArray(giftData?.log)?giftData.log:[];
+const grouped=new Map();
+logs.forEach(log=>{
+const entries=Array.isArray(log.gifts)?log.gifts:[];
+entries.forEach(gift=>{
+const key=String(gift.id||gift.name||"unknown");
+if(!grouped.has(key))grouped.set(key,{name:gift.name||"Gift",img:gift.img,available:gift.image_available,point:gift.point,count:0});
+const saved=grouped.get(key);
+const amount=Number(gift.send_count??gift.num??0);
+if(Number.isFinite(amount))saved.count+=amount;
+});
+});
+if(!grouped.size){
+const empty=document.createElement("div");empty.className="gift-empty";empty.textContent="Tidak ada rincian gift pada data sesi ini.";section.appendChild(empty);parent.appendChild(section);return;
+}
+const list=document.createElement("div");list.className="gift-list";
+grouped.forEach(gift=>{
+const card=document.createElement("div");card.className="gift-card";
+if(gift.img&&gift.available){
+const image=document.createElement("img");image.className="gift-image";image.alt=gift.name;image.loading="lazy";setImage(image,gift.img);card.appendChild(image);
+}
+const info=document.createElement("div");info.className="gift-info";
+const name=document.createElement("div");name.className="gift-name";name.textContent=gift.name;
+const quantity=document.createElement("div");quantity.className="gift-meta";quantity.textContent="Terkirim: "+gift.count;
+const points=document.createElement("div");points.className="gift-meta";points.textContent="Poin per gift: "+(gift.point!==undefined?gift.point:"Tidak tersedia");
+info.append(name,quantity,points);card.appendChild(info);list.appendChild(card);
+});
+section.appendChild(list);parent.appendChild(section);
+}
+
+async function renderLeaderboard(parent,detail){
+const section=document.createElement("section");section.className="detail-section";
+const heading=document.createElement("h3");heading.textContent="🏆 Leaderboard";section.appendChild(heading);
+const loading=document.createElement("div");loading.className="leaderboard-empty";loading.textContent="Memuat peringkat pengguna...";
+section.appendChild(loading);parent.appendChild(section);
+try{
+const response=await api("leaderboard",{data_id:detail.data_id});
+const users=response.leaderboard||[];
+loading.remove();
+if(!users.length){
+const empty=document.createElement("div");empty.className="leaderboard-empty";empty.textContent="Data leaderboard belum tersedia.";section.appendChild(empty);return;
+}
+const list=document.createElement("div");list.className="leaderboard-list";
+users.sort((a,b)=>Number(a.rank||999)-Number(b.rank||999)).slice(0,10).forEach((user,index)=>{
+const item=document.createElement("div");item.className="leaderboard-item";
+const rank=document.createElement("div");rank.className="leaderboard-rank";rank.textContent=["🥇","🥈","🥉"][index]||(index+1)+".";
+const avatar=document.createElement("img");avatar.className="leaderboard-avatar";avatar.alt="";avatar.loading="lazy";setImage(avatar,user.avatar_url||"");
+const info=document.createElement("div");info.className="leaderboard-user";
+const name=document.createElement("div");name.className="leaderboard-name";name.textContent=user.name||"Pengguna";
+const score=document.createElement("div");score.className="leaderboard-score";score.textContent=Number(user.gold||0).toLocaleString("id-ID")+" IDN Gold";
+info.append(name,score);item.append(rank,avatar,info);list.appendChild(item);
+});
+section.appendChild(list);
+}catch(error){
+console.error("Leaderboard:",error);loading.textContent="Leaderboard gagal dimuat.";
+}
+}
+
+async function loadDetail(dataId,original){
+const requestId=++detailRequest;
+const panel=document.getElementById("detailPanel");
+const content=document.getElementById("detailContent");
+panel.classList.remove("hidden");
+content.innerHTML='<div class="empty">Memuat detail sesi...</div>';
+panel.scrollIntoView({behavior:"smooth",block:"start"});
+try{
+const response=await api("detail",{data_id:dataId});
+if(requestId!==detailRequest)return;
+const detail=response.detail||response.data||response;
+const live=detail.live_info||{},date=live.date||{};
+content.replaceChildren();
+
+/* Header member: foto kiri, nama di samping */
+const memberHead=document.createElement("div");memberHead.className="detail-member";
+const photo=document.createElement("img");photo.className="detail-member-photo";photo.alt=getName(detail);photo.loading="lazy";
+setImage(photo,getPhoto(detail)||getPhoto(original));
+const memberInfo=document.createElement("div");memberInfo.className="detail-member-info";
+const title=document.createElement("h2");title.className="detail-title";
+title.textContent=getName(detail)==="Nama member tidak tersedia"?getName(original):getName(detail);
+const platform=document.createElement("div");platform.className="detail-platform";platform.textContent=getPlatform(detail);
+memberInfo.append(title,platform);memberHead.append(photo,memberInfo);content.appendChild(memberHead);
+
+/* Kolom kiri: informasi sesi + gift. Kolom kanan: leaderboard */
+const columns=document.createElement("div");columns.className="detail-columns";
+const left=document.createElement("div");left.className="detail-column";
+const right=document.createElement("div");right.className="detail-column";
+
+const infoHeading=document.createElement("h3");infoHeading.textContent="📋 Informasi Live";left.appendChild(infoHeading);
+const grid=document.createElement("div");grid.className="detail-grid";
+addBox(grid,"Platform",getPlatform(detail));
+addBox(grid,"Mulai",formatDate(date.start));
+addBox(grid,"Selesai",formatDate(date.end));
+addBox(grid,"Durasi",formatDuration(live.duration));
+left.appendChild(grid);
+
+renderGiftSection(left,live.gift);
+const leaderboardHeading=document.createElement("h3");leaderboardHeading.textContent="🏆 Leaderboard";right.appendChild(leaderboardHeading);
+columns.append(left,right);content.appendChild(columns);
+
+/* Leaderboard dimuat ke kolom kanan */
+await renderLeaderboard(right,detail);
+
+/* Jangan tampilkan data teknis rekaman mentah */
+const playback=detail.playback;
+const playbackUrl=typeof playback==="string"?playback:first(playback?.url,playback?.playback_url,playback?.stream_url,playback?.youtube_url);
+if(playbackUrl){
+const section=document.createElement("section");section.className="detail-section";
+const heading=document.createElement("h3");heading.textContent="▶ Replay";section.appendChild(heading);
+const link=safeLink(playbackUrl,"BUKA REPLAY");if(link)section.appendChild(link);
+content.appendChild(section);
+}
+requestAnimationFrame(()=>panel.scrollIntoView({behavior:"smooth",block:"start"}));
+}catch(error){
+if(requestId!==detailRequest)return;
+console.error(error);
+content.innerHTML='<div class="empty">Detail sesi gagal dimuat. Coba buka kembali.</div>';
+}
+}
+
+function closeDetail(){
+detailRequest++;
+document.getElementById("detailPanel").classList.add("hidden");
+}
+function showTab(tab){
+const isLive=tab==="live";
+document.getElementById("liveSection").classList.toggle("hidden",!isLive);
+document.getElementById("recentSection").classList.toggle("hidden",isLive);
+document.getElementById("detailPanel").classList.add("hidden");
+document.getElementById("liveTab").classList.toggle("active",isLive);
+document.getElementById("recentTab").classList.toggle("active",!isLive);
+if(!isLive&&!recentLoaded)loadRecent();
+}
+loadLive();
+setInterval(loadLive,60000);
+</script>
 </body>
 </html>
