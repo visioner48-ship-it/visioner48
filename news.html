@@ -405,29 +405,6 @@ header p {
   overflow-wrap: anywhere;
 }
 
-.detail-images {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.detail-images img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 2px solid #171020;
-  border-radius: 12px;
-  background: #e9dcff;
-}
-
-.image-caption {
-  text-align: center;
-  color: #685777;
-  font-size: 11px;
-  font-weight: bold;
-}
-
 .modal-loading {
   text-align: center;
   padding: 35px 10px;
@@ -604,19 +581,12 @@ header p {
 </div>
 
 <script>
-/* ===================================
-   KONFIGURASI API
-=================================== */
+/* KONFIGURASI API */
 
-const API_BASE =
-  "https://visioner48-api.48visioner.workers.dev";
-
-const NEWS_URL =
-  API_BASE + "/api/news?page=1&perpage=30";
+const API_BASE = "https://visioner48-api.48visioner.workers.dev";
+const NEWS_URL = API_BASE + "/api/news?page=1&perpage=30";
 
 let newsData = [];
-let currentDetailId = null;
-let refreshTimer = null;
 
 const months = [
   "JAN", "FEB", "MAR", "APR", "MEI", "JUN",
@@ -629,9 +599,7 @@ const fullMonths = [
   "September", "Oktober", "November", "Desember"
 ];
 
-/* ===================================
-   HELPER
-=================================== */
+/* HELPER */
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -643,24 +611,12 @@ function esc(value) {
   })[c]);
 }
 
-function safeImageUrl(value) {
-  if (!value) return "";
-
-  try {
-    const url = new URL(String(value));
-    return url.protocol === "https:" ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
 function getField(item, fields) {
   for (const field of fields) {
     if (item && item[field] !== undefined && item[field] !== null) {
       return item[field];
     }
   }
-
   return "";
 }
 
@@ -750,9 +706,7 @@ function dateOf(value) {
 
   const d = new Date(value);
 
-  if (!isNaN(d.getTime())) return d;
-
-  return null;
+  return isNaN(d.getTime()) ? null : d;
 }
 
 function formatDate(value) {
@@ -772,9 +726,7 @@ function getDateParts(value) {
   };
 }
 
-/* ===================================
-   AMBIL DAFTAR BERITA
-=================================== */
+/* AMBIL DAFTAR BERITA */
 
 async function fetchNews() {
   const info = document.getElementById("refreshInfo");
@@ -795,12 +747,7 @@ async function fetchNews() {
     const result = await response.json();
     const items = extractNews(result);
 
-    if (!Array.isArray(items)) {
-      throw new Error("Format daftar berita tidak dikenali");
-    }
-
     newsData = items;
-
     renderNews();
 
     info.textContent =
@@ -813,6 +760,7 @@ async function fetchNews() {
 
     if (!newsData.length) {
       document.getElementById("featuredArea").innerHTML = "";
+
       document.getElementById("newsList").innerHTML = `
         <div class="empty">
           Gagal memuat berita dari JKT48Connect.<br><br>
@@ -823,9 +771,7 @@ async function fetchNews() {
   }
 }
 
-/* ===================================
-   TAMPILKAN BERITA
-=================================== */
+/* TAMPILKAN BERITA */
 
 function renderNews() {
   const keyword = (
@@ -926,17 +872,13 @@ function renderNews() {
   }).join("");
 }
 
-/* ===================================
-   DETAIL BERITA
-=================================== */
+/* DETAIL BERITA TANPA GAMBAR */
 
 async function openDetail(id) {
   if (!id) {
     alert("ID berita tidak tersedia.");
     return;
   }
-
-  currentDetailId = String(id);
 
   const modal = document.getElementById("newsModal");
   const content = document.getElementById("modalContent");
@@ -973,7 +915,6 @@ async function openDetail(id) {
       throw new Error("Detail berita tidak ditemukan");
     }
 
-    // Jika detail API membungkus berita dalam properti news
     const item = detail.news && !Array.isArray(detail.news)
       ? detail.news
       : detail;
@@ -982,36 +923,11 @@ async function openDetail(id) {
     const date = formatDate(getDate(item));
     const rawContent = getContent(item);
 
-    const imageData = item.news_image || detail.news_image || {};
-
-    let images = [];
-
-    if (Array.isArray(imageData.images)) {
-      images = imageData.images.map(img => {
-        if (typeof img === "string") return img;
-        return img?.url || img?.image_url || img?.src || "";
-      });
-    }
-
-    if (!images.length && imageData.url) {
-      images = [imageData.url];
-    }
-
-    if (!images.length && item.image_url) {
-      images = [item.image_url];
-    }
-
-    if (!images.length && item.image) {
-      images = [item.image];
-    }
-
-    images = [...new Set(images.map(safeImageUrl).filter(Boolean))];
-
-    // Konten dibuat aman sebelum ditampilkan
     const textContent = String(rawContent || "")
       .replace(/<br\s*\/?>/gi, "\n")
       .replace(/<\/p>/gi, "\n\n")
       .replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/gi, " ")
       .trim();
 
     content.innerHTML = `
@@ -1024,28 +940,6 @@ async function openDetail(id) {
       <div class="detail-text">
         ${esc(textContent || "Isi berita tidak tersedia.")}
       </div>
-
-      ${
-        images.length
-          ? `
-            <div class="detail-images">
-              ${images.map((src, index) => `
-                <div>
-                  <img
-                    src="${esc(src)}"
-                    alt="Foto berita halaman ${index + 1}"
-                    loading="lazy"
-                    onerror="this.parentElement.style.display='none'"
-                  >
-                  <div class="image-caption">
-                    Halaman ${index + 1} dari ${images.length}
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          `
-          : ""
-      }
     `;
 
   } catch (error) {
@@ -1063,12 +957,9 @@ async function openDetail(id) {
 function closeDetail() {
   document.getElementById("newsModal").classList.remove("show");
   document.body.style.overflow = "";
-  currentDetailId = null;
 }
 
-/* ===================================
-   EVENT
-=================================== */
+/* EVENT */
 
 document.getElementById("searchNews")
   .addEventListener("input", renderNews);
@@ -1086,14 +977,10 @@ document.addEventListener("keydown", function(event) {
   }
 });
 
-/* ===================================
-   MULAI
-=================================== */
+/* MULAI */
 
 fetchNews();
-
-refreshTimer = setInterval(fetchNews, 15000);
-
+setInterval(fetchNews, 15000);
 </script>
 
 <nav class="bottom-nav">
