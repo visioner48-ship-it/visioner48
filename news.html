@@ -1,170 +1,1144 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8b45e8">
 <title>News - Visioner48</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 10% 0%,#482080,transparent 35%),radial-gradient(ellipse at 90% 40%,#063b80,transparent 35%),#080812;
- color:white;padding-bottom:105px;min-height:100vh
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header{
- padding:22px 18px;text-align:center;
- background:rgba(15,12,35,.8);
- backdrop-filter:blur(20px);
- border-bottom:1px solid #ffffff18
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  color: #171020;
+  padding-bottom: 110px;
+  background:
+    radial-gradient(circle at 10% 5%, #c99cff 0, transparent 35%),
+    radial-gradient(circle at 95% 25%, #8dbbff 0, transparent 35%),
+    linear-gradient(145deg, #eee0ff, #d9c3ff, #c8dcff);
 }
-header h2{font-size:22px;letter-spacing:1px}
-header p{font-size:11px;color:#aaa6c8;margin-top:5px}
-.container{max-width:750px;margin:auto;padding:20px 15px}
-.search-box{
- background:rgba(35,29,75,.65);
- border:1px solid #ae91ff40;
- border-radius:18px;padding:13px;
- backdrop-filter:blur(20px)
+
+header {
+  padding: 27px 18px 24px;
+  text-align: center;
+  background: linear-gradient(120deg, #7736c9, #1768bd);
+  color: white;
+  border-bottom: 3px solid #171020;
+  box-shadow: 0 5px 0 #171020;
+  animation: fadeDown .6s ease;
 }
-.search-box input{
- width:100%;padding:13px 14px;border-radius:12px;
- background:#17152e;border:1px solid #ae91ff40;
- color:white;font-size:14px;outline:none
+
+header h2 {
+  font-size: 27px;
+  font-weight: 1000;
+  letter-spacing: 2px;
 }
-.search-box input::placeholder{color:#aaa6c8}
-.section-title{font-size:16px;margin:23px 0 13px}
-.featured{
- background:linear-gradient(135deg,#7135c733,#1557a633);
- border:1px solid #ae91ff55;
- border-radius:19px;padding:15px;
- backdrop-filter:blur(20px)
+
+header p {
+  font-size: 11px;
+  margin-top: 7px;
+  font-weight: bold;
+  opacity: .9;
 }
-.feature-main{display:flex;gap:15px;align-items:center}
-.date-feature{
- width:72px;min-width:72px;height:75px;
- border-radius:14px;background:linear-gradient(135deg,#7135c7,#1557a6);
- display:flex;flex-direction:column;align-items:center;justify-content:center
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 22px 15px;
 }
-.date-feature strong{font-size:24px}
-.date-feature span{font-size:11px;margin-top:4px}
-.feature-info{flex:1;min-width:0}
-.tag{display:inline-block;font-size:10px;font-weight:bold;padding:6px 10px;border-radius:20px;background:#7135c7;color:white;margin-bottom:10px}
-.feature-info h3{font-size:17px;line-height:1.4;margin-bottom:9px}
-.meta{font-size:12px;color:#aaa6c8;line-height:1.8}
-.detail-btn{
- display:block;text-align:center;text-decoration:none;
- background:linear-gradient(110deg,#7135c7,#1557a6);
- color:white;padding:14px;border-radius:12px;
- margin-top:15px;font-weight:bold
+
+.search-box {
+  background: #f9f4ff;
+  border: 3px solid #171020;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 5px 5px 0 #171020;
+  animation: fadeUp .5s ease;
 }
-.news-list{display:flex;flex-direction:column;gap:11px}
-.news-card{
- display:flex;align-items:center;gap:13px;
- padding:12px;border-radius:16px;
- background:rgba(35,29,75,.65);
- border:1px solid #ae91ff35;
- backdrop-filter:blur(15px);cursor:pointer;
- text-decoration:none;color:white;transition:.2s
+
+.search-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background: #e9dcff;
+  border: 2px solid #171020;
+  color: #171020;
+  font-size: 14px;
+  font-weight: bold;
+  outline: none;
 }
-.news-card:active{transform:scale(.985)}
-.date-box{
- width:72px;min-width:72px;height:73px;
- border-radius:13px;background:#7135c733;
- border:1px solid #ae91ff40;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center
+
+.search-box input:focus {
+  background: white;
+  border-color: #7736c9;
 }
-.date-box strong{font-size:23px;color:#c6a7ff}
-.date-box span{font-size:11px;color:#aaa6c8;margin-top:4px}
-.card-content{flex:1;min-width:0}
-.card-content .tag{margin-bottom:2px}
-.card-content h3{font-size:15px;line-height:1.4;margin:7px 0}
-.card-content p{font-size:12px;color:#aaa6c8;line-height:1.5}
-.arrow{
- width:44px;height:44px;min-width:44px;
- border:1px solid #ae91ff55;border-radius:12px;
- display:grid;place-items:center;color:#c6a7ff;font-size:24px
+
+.search-box input::placeholder {
+  color: #806b91;
 }
-.empty{
- text-align:center;padding:40px 15px;
- border-radius:16px;background:#231d4b88;color:#aaa6c8
+
+.section-title {
+  font-size: 17px;
+  font-weight: 1000;
+  margin: 27px 0 15px;
+  color: #57218a;
+  letter-spacing: .5px;
 }
-.loading{text-align:center;padding:35px;color:#aaa6c8}
-@media(max-width:380px){
- .date-box,.date-feature{width:62px;min-width:62px}
- .card-content h3{font-size:14px}
+
+/* FEATURED */
+.featured {
+  background: #f9f4ff;
+  border: 3px solid #171020;
+  border-radius: 19px;
+  padding: 16px;
+  box-shadow: 6px 6px 0 #171020;
+  animation: fadeUp .6s ease;
 }
+
+.feature-main {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.date-feature {
+  width: 76px;
+  min-width: 76px;
+  height: 80px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7736c9, #1768bd);
+  border: 2px solid #171020;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 #171020;
+}
+
+.date-feature strong {
+  font-size: 27px;
+  font-weight: 1000;
+}
+
+.date-feature span {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+.feature-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 1000;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #7736c9;
+  color: white;
+  border: 1.5px solid #171020;
+  margin-bottom: 9px;
+}
+
+.feature-info h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+  font-weight: 1000;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  font-size: 12px;
+  color: #685777;
+  line-height: 1.8;
+  font-weight: bold;
+}
+
+.detail-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(110deg, #7736c9, #1768bd);
+  color: white;
+  padding: 14px;
+  border: 2px solid #171020;
+  border-radius: 11px;
+  margin-top: 17px;
+  font-weight: 1000;
+  box-shadow: 3px 3px 0 #171020;
+  cursor: pointer;
+}
+
+.detail-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* NEWS LIST */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.news-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #f9f4ff;
+  border: 3px solid #171020;
+  box-shadow: 5px 5px 0 #171020;
+  color: #171020;
+  cursor: pointer;
+  transition: .2s;
+  animation: fadeUp .5s ease both;
+  min-width: 0;
+}
+
+.news-card:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 #171020;
+}
+
+.date-box {
+  width: 72px;
+  min-width: 72px;
+  height: 76px;
+  border-radius: 12px;
+  background: #e9dcff;
+  border: 2px solid #171020;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.date-box strong {
+  font-size: 25px;
+  color: #57218a;
+  font-weight: 1000;
+}
+
+.date-box span {
+  font-size: 11px;
+  color: #685777;
+  margin-top: 4px;
+  font-weight: bold;
+}
+
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-content .tag {
+  margin-bottom: 2px;
+}
+
+.card-content h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 7px 0;
+  font-weight: 1000;
+  overflow-wrap: anywhere;
+}
+
+.card-content p {
+  font-size: 12px;
+  color: #685777;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-weight: bold;
+}
+
+.arrow {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  border: 2px solid #171020;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #e9dcff;
+  color: #57218a;
+  font-size: 25px;
+  font-weight: 1000;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 35px 15px;
+  border-radius: 16px;
+  background: #f9f4ff;
+  border: 3px solid #171020;
+  box-shadow: 5px 5px 0 #171020;
+  color: #685777;
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: bold;
+}
+
+.loading {
+  text-align: center;
+  padding: 30px;
+  color: #57218a;
+  font-weight: bold;
+}
+
+.loading::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #d9c3ff;
+  border-top-color: #7736c9;
+  border-radius: 50%;
+  margin: 13px auto 0;
+  animation: spin .8s linear infinite;
+}
+
+/* DETAIL POPUP */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(12, 5, 25, .78);
+  backdrop-filter: blur(8px);
+  padding: 18px 12px;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  animation: fadeUp .25s ease;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 650px;
+  background: #f9f4ff;
+  border: 3px solid #171020;
+  border-radius: 19px;
+  box-shadow: 6px 6px 0 #171020;
+  overflow: hidden;
+  margin: auto;
+}
+
+.modal-header {
+  padding: 17px;
+  background: linear-gradient(120deg, #7736c9, #1768bd);
+  color: white;
+  border-bottom: 3px solid #171020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 1000;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border: 2px solid #171020;
+  border-radius: 10px;
+  background: white;
+  color: #57218a;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content {
+  padding: 17px;
+}
+
+.detail-title {
+  font-size: 21px;
+  line-height: 1.4;
+  color: #171020;
+  font-weight: 1000;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+
+.detail-date {
+  font-size: 12px;
+  color: #685777;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.detail-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #30243a;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.detail-text a {
+  color: #57218a;
+  overflow-wrap: anywhere;
+}
+
+.detail-images {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.detail-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #171020;
+  border-radius: 12px;
+  background: #e9dcff;
+}
+
+.image-caption {
+  text-align: center;
+  color: #685777;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.modal-loading {
+  text-align: center;
+  padding: 35px 10px;
+  color: #57218a;
+  font-weight: bold;
+}
+
+.refresh-info {
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #685777;
+  margin-top: 12px;
+}
+
 /* BOTTOM NAVIGATION */
-.bottom-nav{
- position:fixed;bottom:12px;left:4%;width:92%;height:72px;
- display:flex;justify-content:space-around;align-items:center;
- background:rgba(35,32,85,.48);backdrop-filter:blur(22px);
- -webkit-backdrop-filter:blur(22px);
- border:1px solid rgba(160,150,255,.25);border-radius:24px;
- box-shadow:0 8px 35px rgba(60,90,220,.2);z-index:9999
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 4%;
+  width: 92%;
+  height: 72px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(249,244,255,.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 3px solid #171020;
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 #171020;
+  z-index: 9999;
 }
-.nav-item{
- flex:1;height:100%;display:flex;flex-direction:column;
- justify-content:center;align-items:center;gap:5px;
- color:rgba(210,215,255,.7);text-decoration:none;
- font-size:11px;font-weight:600;transition:.25s
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: #776588;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 1000;
+  transition: .2s;
 }
-.nav-icon{font-size:23px}
-.nav-item.active{color:#a99cff;text-shadow:0 0 14px rgba(130,145,255,.8)}
+
+.nav-icon {
+  font-size: 22px;
+}
+
+.nav-item.active {
+  color: #7736c9;
+  transform: translateY(-3px);
+}
+
+.nav-item.active .nav-icon {
+  filter: drop-shadow(2px 2px 0 #c99cff);
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media(max-width:380px) {
+  .date-box,
+  .date-feature {
+    width: 62px;
+    min-width: 62px;
+  }
+
+  .card-content h3 {
+    font-size: 14px;
+  }
+
+  .news-card {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .arrow {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+  }
+
+  .nav-item {
+    font-size: 9px;
+  }
+
+  .nav-icon {
+    font-size: 20px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
- <h2>VISIONER48</h2>
- <p>Informasi terbaru dan berita seputar JKT48</p>
+  <h2>VISIONER48</h2>
+  <p>Informasi terbaru dan berita seputar JKT48</p>
 </header>
+
 <main class="container">
- <div class="search-box">
-  <input id="searchNews" type="search" placeholder="Cari berita..." oninput="renderNews()">
- </div>
- <h3 class="section-title">✦ BERITA TERBARU</h3>
- <div id="featuredArea"><div class="loading">Memuat berita...</div></div>
- <h3 class="section-title">SEMUA BERITA</h3>
- <div class="news-list" id="newsList"><div class="loading">Menyiapkan berita...</div></div>
+
+  <div class="search-box">
+    <input
+      id="searchNews"
+      type="search"
+      placeholder="Cari berita..."
+    >
+  </div>
+
+  <h3 class="section-title">✦ BERITA TERBARU</h3>
+
+  <div id="featuredArea">
+    <div class="loading">Memuat berita...</div>
+  </div>
+
+  <h3 class="section-title">SEMUA BERITA</h3>
+
+  <div class="news-list" id="newsList">
+    <div class="loading">Menyiapkan berita...</div>
+  </div>
+
+  <div class="refresh-info" id="refreshInfo">
+    Menghubungkan ke JKT48Connect...
+  </div>
+
 </main>
+
+<!-- DETAIL POPUP -->
+<div class="modal" id="newsModal">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h3>VISIONER48 NEWS</h3>
+      <button class="close-btn" onclick="closeDetail()">×</button>
+    </div>
+
+    <div class="modal-content" id="modalContent">
+      <div class="modal-loading">Memuat berita...</div>
+    </div>
+
+  </div>
+</div>
+
 <script>
-const STORAGE_KEY="visioner48_news";
-function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);}
-function getNews(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[];}catch{return [];}}
-function dateOf(value){if(!value)return null;const d=new Date(value+"T00:00:00");return isNaN(d.getTime())?null:d;}
-const months=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
-const fullMonths=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-function formatDate(value){const d=dateOf(value);return d?`${d.getDate()} ${fullMonths[d.getMonth()]} ${d.getFullYear()}`:(value||"Tanggal tidak tersedia");}
-function openNews(id){location.href="news-detail.html?id="+encodeURIComponent(String(id));}
-function renderNews(){
- const keyword=(document.getElementById("searchNews").value||"").trim().toLowerCase();
- const news=getNews().filter(item=>item&&String(item.judul||"").toLowerCase().includes(keyword)).reverse();
- const featuredArea=document.getElementById("featuredArea");
- const list=document.getElementById("newsList");
- if(!news.length){featuredArea.innerHTML="";list.innerHTML='<div class="empty">Belum ada berita tersedia.</div>';return;}
- const first=news[0];const d=dateOf(first.tanggal);
- let dateNumber=d?d.getDate():"—";let month=d?months[d.getMonth()] : "NEWS";
- featuredArea.innerHTML=`<div class="featured"><div class="feature-main"><div class="date-feature"><strong>${dateNumber}</strong><span>${month}</span></div><div class="feature-info"><span class="tag">✦ BERITA TERBARU</span><h3>${esc(first.judul||"Tanpa judul")}</h3><div class="meta">▦ ${esc(formatDate(first.tanggal))}</div></div></div><a class="detail-btn" href="news-detail.html?id=${encodeURIComponent(String(first.id??""))}">Baca Berita →</a></div>`;
- list.innerHTML=news.slice(1).map(item=>{
-  const date=dateOf(item.tanggal);const day=date?date.getDate():"—";const mon=date?months[date.getMonth()] : "NEWS";
-  const preview=String(item.isi||"").slice(0,110);
-  return `<a class="news-card" href="news-detail.html?id=${encodeURIComponent(String(item.id??""))}"><div class="date-box"><strong>${day}</strong><span>${mon}</span></div><div class="card-content"><span class="tag">BERITA JKT48</span><h3>${esc(item.judul||"Tanpa judul")}</h3><p>${esc(preview)}${String(item.isi||"").length>110?"...":""}</p><p style="margin-top:5px">▦ ${esc(formatDate(item.tanggal))}</p></div><div class="arrow">›</div></a>`;
- }).join("");
+/* ===================================
+   KONFIGURASI API
+=================================== */
+
+const API_BASE =
+  "https://visioner48-api.48visioner.workers.dev";
+
+const NEWS_URL =
+  API_BASE + "/api/news?page=1&perpage=30";
+
+let newsData = [];
+let currentDetailId = null;
+let refreshTimer = null;
+
+const months = [
+  "JAN", "FEB", "MAR", "APR", "MEI", "JUN",
+  "JUL", "AGU", "SEP", "OKT", "NOV", "DES"
+];
+
+const fullMonths = [
+  "Januari", "Februari", "Maret", "April",
+  "Mei", "Juni", "Juli", "Agustus",
+  "September", "Oktober", "November", "Desember"
+];
+
+/* ===================================
+   HELPER
+=================================== */
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[c]);
 }
-renderNews();
-window.addEventListener("storage",e=>{if(e.key===STORAGE_KEY)renderNews();});
+
+function safeImageUrl(value) {
+  if (!value) return "";
+
+  try {
+    const url = new URL(String(value));
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function getField(item, fields) {
+  for (const field of fields) {
+    if (item && item[field] !== undefined && item[field] !== null) {
+      return item[field];
+    }
+  }
+
+  return "";
+}
+
+function unwrapObject(data) {
+  let result = data;
+
+  for (let i = 0; i < 3; i++) {
+    if (
+      result &&
+      !Array.isArray(result) &&
+      typeof result === "object" &&
+      result.data &&
+      !Array.isArray(result.news)
+    ) {
+      result = result.data;
+    } else {
+      break;
+    }
+  }
+
+  return result;
+}
+
+function extractNews(data) {
+  if (Array.isArray(data)) return data;
+
+  const result = unwrapObject(data);
+
+  if (Array.isArray(result)) return result;
+
+  const candidates = [
+    result?.news,
+    result?.items,
+    result?.results,
+    result?.data
+  ];
+
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate)) return candidate;
+  }
+
+  return [];
+}
+
+function getTitle(item) {
+  return getField(item, [
+    "title",
+    "judul",
+    "name",
+    "news_title"
+  ]) || "Tanpa judul";
+}
+
+function getId(item) {
+  return getField(item, [
+    "id",
+    "news_id",
+    "newsId",
+    "_id"
+  ]);
+}
+
+function getDate(item) {
+  return getField(item, [
+    "published_at",
+    "publishedAt",
+    "created_at",
+    "createdAt",
+    "date",
+    "tanggal"
+  ]);
+}
+
+function getContent(item) {
+  return getField(item, [
+    "content",
+    "body",
+    "description",
+    "isi",
+    "deskripsi",
+    "text"
+  ]);
+}
+
+function dateOf(value) {
+  if (!value) return null;
+
+  const d = new Date(value);
+
+  if (!isNaN(d.getTime())) return d;
+
+  return null;
+}
+
+function formatDate(value) {
+  const d = dateOf(value);
+
+  return d
+    ? `${d.getDate()} ${fullMonths[d.getMonth()]} ${d.getFullYear()}`
+    : "Tanggal tidak tersedia";
+}
+
+function getDateParts(value) {
+  const d = dateOf(value);
+
+  return {
+    day: d ? d.getDate() : "—",
+    month: d ? months[d.getMonth()] : "NEWS"
+  };
+}
+
+/* ===================================
+   AMBIL DAFTAR BERITA
+=================================== */
+
+async function fetchNews() {
+  const info = document.getElementById("refreshInfo");
+
+  try {
+    const response = await fetch(NEWS_URL, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        "Accept": "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("API HTTP " + response.status);
+    }
+
+    const result = await response.json();
+    const items = extractNews(result);
+
+    if (!Array.isArray(items)) {
+      throw new Error("Format daftar berita tidak dikenali");
+    }
+
+    newsData = items;
+
+    renderNews();
+
+    info.textContent =
+      "Terhubung ke JKT48Connect • Pembaruan otomatis setiap 15 detik";
+
+  } catch (error) {
+    console.error("Gagal mengambil berita:", error);
+
+    info.textContent = "Gagal memperbarui berita. Mencoba kembali...";
+
+    if (!newsData.length) {
+      document.getElementById("featuredArea").innerHTML = "";
+      document.getElementById("newsList").innerHTML = `
+        <div class="empty">
+          Gagal memuat berita dari JKT48Connect.<br><br>
+          Silakan periksa koneksi internet dan coba lagi.
+        </div>
+      `;
+    }
+  }
+}
+
+/* ===================================
+   TAMPILKAN BERITA
+=================================== */
+
+function renderNews() {
+  const keyword = (
+    document.getElementById("searchNews").value || ""
+  ).trim().toLowerCase();
+
+  const news = newsData.filter(item => {
+    const title = getTitle(item).toLowerCase();
+    const content = String(getContent(item)).toLowerCase();
+
+    return title.includes(keyword) || content.includes(keyword);
+  });
+
+  const featuredArea = document.getElementById("featuredArea");
+  const list = document.getElementById("newsList");
+
+  if (!news.length) {
+    featuredArea.innerHTML = "";
+    list.innerHTML = `
+      <div class="empty">
+        Tidak ada berita yang ditemukan.
+      </div>
+    `;
+    return;
+  }
+
+  const first = news[0];
+  const firstDate = getDateParts(getDate(first));
+
+  featuredArea.innerHTML = `
+    <div class="featured">
+
+      <div class="feature-main">
+
+        <div class="date-feature">
+          <strong>${esc(firstDate.day)}</strong>
+          <span>${esc(firstDate.month)}</span>
+        </div>
+
+        <div class="feature-info">
+          <span class="tag">✦ BERITA TERBARU</span>
+
+          <h3>${esc(getTitle(first))}</h3>
+
+          <div class="meta">
+            ▦ ${esc(formatDate(getDate(first)))}
+          </div>
+        </div>
+
+      </div>
+
+      <button
+        class="detail-btn"
+        onclick="openDetail('${esc(getId(first))}')"
+      >
+        Baca Berita →
+      </button>
+
+    </div>
+  `;
+
+  list.innerHTML = news.slice(1).map((item, index) => {
+    const date = getDateParts(getDate(item));
+    const content = String(getContent(item) || "");
+    const preview = content.replace(/<[^>]*>/g, "").slice(0, 110);
+    const id = String(getId(item) ?? "");
+
+    return `
+      <div
+        class="news-card"
+        style="animation-delay:${Math.min(index * 0.06, .5)}s"
+        onclick="openDetail('${esc(id)}')"
+      >
+
+        <div class="date-box">
+          <strong>${esc(date.day)}</strong>
+          <span>${esc(date.month)}</span>
+        </div>
+
+        <div class="card-content">
+          <span class="tag">BERITA JKT48</span>
+
+          <h3>${esc(getTitle(item))}</h3>
+
+          <p>
+            ${esc(preview)}${content.length > 110 ? "..." : ""}
+          </p>
+
+          <p style="margin-top:5px">
+            ▦ ${esc(formatDate(getDate(item)))}
+          </p>
+        </div>
+
+        <div class="arrow">›</div>
+
+      </div>
+    `;
+  }).join("");
+}
+
+/* ===================================
+   DETAIL BERITA
+=================================== */
+
+async function openDetail(id) {
+  if (!id) {
+    alert("ID berita tidak tersedia.");
+    return;
+  }
+
+  currentDetailId = String(id);
+
+  const modal = document.getElementById("newsModal");
+  const content = document.getElementById("modalContent");
+
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+
+  content.innerHTML = `
+    <div class="modal-loading">
+      Memuat detail berita...
+    </div>
+  `;
+
+  try {
+    const response = await fetch(
+      API_BASE + "/api/news/" + encodeURIComponent(id),
+      {
+        method: "GET",
+        cache: "no-store",
+        headers: {
+          "Accept": "application/json"
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("API HTTP " + response.status);
+    }
+
+    const result = await response.json();
+    const detail = unwrapObject(result);
+
+    if (!detail || typeof detail !== "object") {
+      throw new Error("Detail berita tidak ditemukan");
+    }
+
+    // Jika detail API membungkus berita dalam properti news
+    const item = detail.news && !Array.isArray(detail.news)
+      ? detail.news
+      : detail;
+
+    const title = getTitle(item);
+    const date = formatDate(getDate(item));
+    const rawContent = getContent(item);
+
+    const imageData = item.news_image || detail.news_image || {};
+
+    let images = [];
+
+    if (Array.isArray(imageData.images)) {
+      images = imageData.images.map(img => {
+        if (typeof img === "string") return img;
+        return img?.url || img?.image_url || img?.src || "";
+      });
+    }
+
+    if (!images.length && imageData.url) {
+      images = [imageData.url];
+    }
+
+    if (!images.length && item.image_url) {
+      images = [item.image_url];
+    }
+
+    if (!images.length && item.image) {
+      images = [item.image];
+    }
+
+    images = [...new Set(images.map(safeImageUrl).filter(Boolean))];
+
+    // Konten dibuat aman sebelum ditampilkan
+    const textContent = String(rawContent || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/p>/gi, "\n\n")
+      .replace(/<[^>]*>/g, "")
+      .trim();
+
+    content.innerHTML = `
+      <h2 class="detail-title">${esc(title)}</h2>
+
+      <div class="detail-date">
+        ▦ ${esc(date)}
+      </div>
+
+      <div class="detail-text">
+        ${esc(textContent || "Isi berita tidak tersedia.")}
+      </div>
+
+      ${
+        images.length
+          ? `
+            <div class="detail-images">
+              ${images.map((src, index) => `
+                <div>
+                  <img
+                    src="${esc(src)}"
+                    alt="Foto berita halaman ${index + 1}"
+                    loading="lazy"
+                    onerror="this.parentElement.style.display='none'"
+                  >
+                  <div class="image-caption">
+                    Halaman ${index + 1} dari ${images.length}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `
+          : ""
+      }
+    `;
+
+  } catch (error) {
+    console.error("Gagal membuka detail:", error);
+
+    content.innerHTML = `
+      <div class="empty">
+        Gagal memuat detail berita.<br><br>
+        Silakan tutup popup dan coba lagi.
+      </div>
+    `;
+  }
+}
+
+function closeDetail() {
+  document.getElementById("newsModal").classList.remove("show");
+  document.body.style.overflow = "";
+  currentDetailId = null;
+}
+
+/* ===================================
+   EVENT
+=================================== */
+
+document.getElementById("searchNews")
+  .addEventListener("input", renderNews);
+
+document.getElementById("newsModal")
+  .addEventListener("click", function(event) {
+    if (event.target === this) {
+      closeDetail();
+    }
+  });
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeDetail();
+  }
+});
+
+/* ===================================
+   MULAI
+=================================== */
+
+fetchNews();
+
+refreshTimer = setInterval(fetchNews, 15000);
+
 </script>
+
 <nav class="bottom-nav">
- <a href="index.html" class="nav-item" data-page="index.html"><span class="nav-icon">⌂</span><span>Home</span></a>
- <a href="member.html" class="nav-item" data-page="member.html"><span class="nav-icon">♙</span><span>Member</span></a>
- <a href="game.html" class="nav-item" data-page="game.html"><span class="nav-icon">🎮</span><span>Game</span></a>
- <a href="schedule.html" class="nav-item" data-page="schedule.html"><span class="nav-icon">▦</span><span>Schedule</span></a>
- <a href="news.html" class="nav-item" data-page="news.html"><span class="nav-icon">▤</span><span>News</span></a>
- <a href="live.html" class="nav-item active"><span class="nav-icon">🔸</span><span>Live</span></a>
+
+  <a href="index.html" class="nav-item" data-page="index.html">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </a>
+
+  <a href="member.html" class="nav-item" data-page="member.html">
+    <span class="nav-icon">♙</span>
+    <span>Member</span>
+  </a>
+
+  <a href="game.html" class="nav-item" data-page="game.html">
+    <span class="nav-icon">🎮</span>
+    <span>Game</span>
+  </a>
+
+  <a href="schedule.html" class="nav-item" data-page="schedule.html">
+    <span class="nav-icon">▦</span>
+    <span>Schedule</span>
+  </a>
+
+  <a href="news.html" class="nav-item" data-page="news.html">
+    <span class="nav-icon">▤</span>
+    <span>News</span>
+  </a>
+
+  <a href="live.html" class="nav-item" data-page="live.html">
+    <span class="nav-icon">🔸</span>
+    <span>Live</span>
+  </a>
+
 </nav>
+
 <script>
-const currentPage=location.pathname.split("/").pop()||"index.html";
-document.querySelectorAll(".nav-item").forEach(item=>{if(item.dataset.page===currentPage)item.classList.add("active");});
+const currentPage = location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  if (item.dataset.page === currentPage) {
+    item.classList.add("active");
+  }
+});
 </script>
+
 </body>
 </html>
